@@ -1,0 +1,2794 @@
+{
+  "area": "i1-team-core",
+  "pages": [
+    {
+      "id": "team-home",
+      "title": "AI Team",
+      "kind": "screen",
+      "file": "lib/ui/screens/team/team_home_screen.dart",
+      "widget": "TeamHomeScreen",
+      "presentedBy": [],
+      "line": 110,
+      "purpose": "The one AI Team page while the team is on (P3.4, TeamPage), the work only: where it runs in the subtitle, one status line (the heat guard's line instead while it holds the team), then ONE task list by urgency: a task that needs the person shows its question inline and opens the Gate sheet, working tasks show their steps, done ones come last. Its top bar holds the board, Team settings and a menu with Refresh; Give the team a task is pinned below. Setup lives in team-settings.",
+      "reachedFrom": [
+        {
+          "page": "settings",
+          "element": "settings-search"
+        }
+      ],
+      "gates": [
+        "TeamPage shows it while ConnectionController.orchestration is the connected profile's team (profile.orchestration != null); off, the same page is team-intro"
+      ],
+      "elements": [
+        {
+          "id": "team-home-refresh",
+          "type": "menu-item",
+          "label": "Refresh",
+          "key": "team-home-refresh",
+          "line": 459,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": "OrchestrationController.refresh",
+          "effect": "Top bar menu: refetches every scope from the host (pull to refresh does the same on a phone).",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-home-start-run",
+          "type": "fab",
+          "label": "Start a run",
+          "key": "team-home-start-run",
+          "line": 532,
+          "action": "open-sheet",
+          "target": "start-run-sheet",
+          "targetWidget": "showStartRunSheet",
+          "effect": "_startRun(): showStartRunSheet(context, controller), then switches the segment back to Runs.",
+          "gates": [
+            "controller.capabilities.controlMessage && controller.phase == OrchestrationPhase.ready && controller.snapshot.hasData"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-home-error-retry",
+          "type": "button",
+          "label": "Try again",
+          "key": null,
+          "file": "lib/ui/screens/team/team_home_screen.dart",
+          "line": 313,
+          "action": "mutate",
+          "target": null,
+          "effect": "ProductErrorState.onRetry -> _refresh(): controller.retry() when phase == failed, else controller.refresh().",
+          "gates": [
+            "shown when `controller.phase == OrchestrationPhase.failed || (controller.phase == OrchestrationPhase.ready && !snapshot.hasData && controller.lastError != null)`"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-home-error-report-bug",
+          "type": "button",
+          "label": "Report a bug",
+          "key": "product-error-report-bug",
+          "file": "lib/ui/widgets/product_states.dart",
+          "line": 248,
+          "action": "other",
+          "target": null,
+          "targetWidget": "openBugReport",
+          "effect": "ProductErrorState's shared affordance: openBugReport(context) (owned by product_states.dart / a-shell).",
+          "gates": [
+            "shown when `controller.phase == OrchestrationPhase.failed || (controller.phase == OrchestrationPhase.ready && !snapshot.hasData && controller.lastError != null)`"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-home-planning-card",
+          "type": "card",
+          "label": "[Planning\u2026 (Mayor) card per pending Start-a-run request]",
+          "key": null,
+          "file": "lib/ui/screens/team/start_run_sheet.dart",
+          "line": 299,
+          "action": "other",
+          "target": null,
+          "targetWidget": "TeamPlanningCard",
+          "effect": "TeamPlanningCard (start_run_sheet.dart:463, owned by i2) per pending planning request; its own controls are recorded by i2.",
+          "gates": [
+            "_segment == TeamHomeSegment.runs",
+            "one per `teamPendingPlanning(controller, _now)`"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-home-board",
+          "type": "icon-button",
+          "label": "Board",
+          "key": "team-home-board",
+          "line": 450,
+          "action": "navigate",
+          "target": "team-board",
+          "targetWidget": "TeamBoardScreen",
+          "effect": "openTeamBoard(context, controller, now: widget.now): pushes the board.",
+          "gates": [
+            "ready (controller.phase == OrchestrationPhase.ready && snapshot.hasData)"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-home-settings",
+          "type": "icon-button",
+          "label": "Team settings",
+          "key": "team-home-settings",
+          "line": 383,
+          "action": "navigate",
+          "target": "team-settings",
+          "targetWidget": null,
+          "effect": "Opens Team settings (agents, spend, how it runs, Turn off).",
+          "gates": [
+            "ready (controller.phase == OrchestrationPhase.ready && snapshot.hasData)"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-home-pull",
+          "type": "gesture",
+          "label": "[pull to refresh]",
+          "key": "team-home-pull",
+          "line": 975,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": "OrchestrationController.refresh",
+          "effect": "Pull to refresh (retry when the probe failed).",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-home-runs-filter-menu",
+          "type": "icon-button",
+          "label": "Filters \u00b7 <current filter>",
+          "key": "team-home-filter-menu",
+          "line": 573,
+          "action": "other",
+          "target": null,
+          "effect": "Opens overflow menu (_CompactChoice PopupMenuButton, line 462) with the four filters.",
+          "gates": [
+            "AppTheme.stackedActions(context) (large text)"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-home-runs-filter-menu-item",
+          "type": "menu-item",
+          "label": "Active | Blocked | Completed | All",
+          "key": "team-home-filter-<name>",
+          "line": 561,
+          "action": "other",
+          "target": null,
+          "effect": "CheckedPopupMenuItem; onSelected -> onFilter -> setState(_filter = f).",
+          "gates": [
+            "AppTheme.stackedActions(context)"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-home-runs-search",
+          "type": "text-field",
+          "label": "Search runs by title",
+          "key": "team-home-search",
+          "line": 571,
+          "action": "other",
+          "target": null,
+          "effect": "TextEditingController listener -> setState; filters rows by run.title substring (local).",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-home-runs-search-clear",
+          "type": "icon-button",
+          "label": "Clear search",
+          "key": "team-home-search-clear",
+          "line": 572,
+          "action": "other",
+          "target": null,
+          "effect": "search.clear().",
+          "gates": [
+            "search.text.isNotEmpty"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-home-runs-row",
+          "type": "list-tile",
+          "label": "<run title> \u00b7 <kind> \u00b7 {done} of {total} done \u00b7 <state word> [Needs you]",
+          "key": "team-home-run-<run.id>",
+          "line": 756,
+          "action": "navigate",
+          "target": "team-conversation",
+          "targetWidget": "TeamConversationScreen",
+          "effect": "onOpenRun(run): widget.onOpenRun ?? _openRun -> TeamConversation.open(context, controller, runId: run.id) (P0.3). Opened from a conversation, the row for that same task pops back to it instead of stacking a second copy.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-home-needs-you-gate-row",
+          "type": "list-tile",
+          "label": "<gate title> \u00b7 <kind word> \u00b7 <run/work link> \u00b7 <age>",
+          "key": "team-home-gate-<gate.id>",
+          "line": 895,
+          "action": "open-sheet",
+          "target": "gate-sheet",
+          "targetWidget": "showGateSheet",
+          "effect": "showGateSheet(context, controller, gate.id, now: () => now) (line 1124).",
+          "gates": [
+            "row shown while `!teamGateAnswered(controller, gate)`"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-home-needs-you-gate-receipt-chip",
+          "type": "chip",
+          "label": "Sent | Unconfirmed | Not accepted",
+          "key": "team-home-gate-<gate.id>-receipt",
+          "line": 749,
+          "action": "open-sheet",
+          "target": "gate-sheet",
+          "targetWidget": "showGateSheet",
+          "effect": "TeamReceiptChip (team_receipt.dart) ActionChip.onPressed -> onOpen = the row's onTap -> showGateSheet(...), where the retry lives.",
+          "gates": [
+            "`record case final record? when record.status != MutationStatus.confirmed` (teamGateMutation(controller, gate)); replaces the chevron"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-home-completed-more",
+          "type": "list-tile",
+          "label": "Show {n} more",
+          "key": "team-home-completed-more",
+          "line": 906,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Shows the finished tasks past the first three, in the same list.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "team-settings",
+      "title": "Team settings",
+      "kind": "screen",
+      "file": "lib/ui/screens/team/team_settings_screen.dart",
+      "widget": "TeamSettingsScreen",
+      "presentedBy": [],
+      "line": 72,
+      "purpose": "How the AI Team is set up, off the work page: agents, what it spent today, the host's upkeep in words, the phone team's controls, Change address, Details (speed; the address and engine, where Gas City is named) and Turn off the AI Team.",
+      "reachedFrom": [
+        {
+          "page": "team-home",
+          "element": "team-home-settings"
+        },
+        {
+          "page": "settings",
+          "element": "settings-ai-team"
+        }
+      ],
+      "gates": [
+        "only while the team is on; off, Settings \u203a AI Team opens team-intro",
+        "Change address needs a team found at an address; phone controls only on the phone's Termux team"
+      ],
+      "elements": [
+        {
+          "id": "team-home-change-address",
+          "type": "list-tile",
+          "label": "Change address",
+          "key": "team-home-change-address",
+          "line": 337,
+          "action": "open-sheet",
+          "target": "team-host-sheet",
+          "targetWidget": "editTeamAddress",
+          "effect": "Top bar menu: the address form prefilled with the saved address; a saved change replaces this team (saveTeamHost).",
+          "gates": [
+            "the connected profile owns this team and it is not the team inside the app (BuiltinTeam.isBuiltinConfig)"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-home-phone-controls",
+          "type": "list-tile",
+          "label": "Keep it running, stop it or remove it",
+          "key": "team-home-phone-controls",
+          "line": 328,
+          "action": "open-sheet",
+          "target": null,
+          "targetWidget": "TeamPhoneSection",
+          "effect": "Top bar menu: a kit sheet holding the phone Termux team's own controls (embedded-team-phone-section), in every state of the page.",
+          "gates": [
+            "teamPhoneProfile(connection.profile)"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-home-turn-off",
+          "type": "list-tile",
+          "label": "Turn off",
+          "key": "team-home-turn-off",
+          "line": 367,
+          "action": "open-sheet",
+          "target": "team-turn-off-sheet",
+          "targetWidget": "showTeamTurnOffSheet",
+          "effect": "Top bar menu: asks first; turnOffTeam stops the team inside the app (BuiltinTeam.turnOff) when it is that one, drops the cache and the config; TeamPage then shows the off state (team-intro) on the same page. A failed stop keeps it on and says so (team-home-turn-off-failed).",
+          "gates": [
+            "the connected profile owns this team"
+          ],
+          "destructive": true
+        },
+        {
+          "id": "team-home-host-row",
+          "type": "list-tile",
+          "label": "Technical details \u00b7 <how fast it runs there>",
+          "key": "team-home-host-row",
+          "line": 344,
+          "action": "open-sheet",
+          "target": "team-host-details-sheet",
+          "targetWidget": "showTeamHostDetailsSheet",
+          "effect": "How it runs where it runs (teamHostDisclaimer), opening the host's Technical details (address, version, access, terms).",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-home-upkeep-row",
+          "type": "list-tile",
+          "label": "Team upkeep \u00b7 {kind} \u00d7{count} \u00b7 {state}",
+          "key": "team-home-upkeep-row",
+          "line": 309,
+          "action": "other",
+          "target": null,
+          "effect": "Informational row in the team panel (slice-P5.2): the host's own upkeep runs in words, duplicates collapsed (teamUpkeepLine). Replaces the 'Show team upkeep' switch and its rows of engine names.",
+          "gates": [
+            "upkeep.isNotEmpty (teamUpkeepRuns(snapshot.runs))"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-home-runs-agents-row",
+          "type": "list-tile",
+          "label": "Agents \u00b7 {n} roles",
+          "key": "team-home-agents-row",
+          "line": 296,
+          "action": "navigate",
+          "target": "team-agents",
+          "targetWidget": "TeamAgentsScreen",
+          "effect": "The Agents page (the team's roles). The row's supporting line: Who does the work, and how each one works.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "team-task-details",
+      "title": "Task details",
+      "kind": "sheet",
+      "file": "lib/ui/screens/team/task_details_sheet.dart",
+      "widget": "TeamTaskDetails",
+      "presentedBy": [
+        "showTeamTaskDetails"
+      ],
+      "line": 45,
+      "purpose": "Task details (P3.5, replaces team-run and its four tabs): the task's state word, steps done and elapsed time, the four-stage line, the steps as a dependency graph in rows (each opens its Work sheet), the agents on the task (each opens its page), the step counts, today's team usage and the host's policy, then one Technical details fold with the raw values and what the host reported (the event log).",
+      "reachedFrom": [
+        {
+          "page": "team-conversation",
+          "element": "team-conversation-menu-details"
+        }
+      ],
+      "gates": [
+        "run != null"
+      ],
+      "elements": [
+        {
+          "id": "team-task-details-step",
+          "type": "list-tile",
+          "label": "<step title>",
+          "key": "team-task-details-step-<workId>",
+          "file": "lib/ui/kit/kit_work_graph.dart",
+          "line": 660,
+          "action": "open-sheet",
+          "target": "work-sheet",
+          "targetWidget": "showWorkSheet",
+          "effect": "KitWorkGraph(rows).onOpen -> showWorkSheet(context, controller, id).",
+          "gates": [
+            "the task tracks work"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-task-details-agent",
+          "type": "list-tile",
+          "label": "<agent name>",
+          "key": "team-task-details-agent-<agentId>",
+          "file": "lib/ui/widgets/team_agent_row.dart",
+          "line": 60,
+          "action": "navigate",
+          "target": "team-agent",
+          "targetWidget": "AgentScreen",
+          "effect": "TeamAgentRow.onTap: pushes AgentScreen (nudge, restart, stop live there).",
+          "gates": [
+            "agents on the task"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-task-details-technical",
+          "type": "toggle",
+          "label": "Technical details",
+          "key": "team-task-details-technical",
+          "file": "lib/ui/kit/kit_details_fold.dart",
+          "line": 1,
+          "action": "other",
+          "target": null,
+          "effect": "KitDetailsFold: unfolds the raw values (each copyable, redacted) and what the host reported.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "team-agents",
+      "title": "Agents",
+      "kind": "screen",
+      "file": "lib/ui/screens/team/team_agents_screen.dart",
+      "widget": "TeamAgentsScreen",
+      "presentedBy": [],
+      "line": 1,
+      "purpose": "The team's roles (Product, Frontend, Backend, Tester, General and the person's own), one list by urgency: a role a live worker is working for now first (\"Working on <task> \u00b7 4 min\"), then the rest (\"Uses <model> \u00b7 3 tasks\"). Live workers are not rows of their own: a worker shows as the role its task was given to, or as Worker when that is unknown. A row opens the role page; the pinned New role opens it in create mode.",
+      "reachedFrom": [
+        {
+          "page": "team-settings",
+          "element": "team-home-runs-agents-row"
+        }
+      ],
+      "gates": [
+        "ConnectionController.orchestration != null (lib/state/connection.dart:712); same AI Team availability gate as team-home"
+      ],
+      "elements": [
+        {
+          "id": "team-agents-role-row",
+          "type": "list-tile",
+          "label": "<role> \u00b7 Working on <task> \u00b7 <age> / Uses <model> \u00b7 <n> tasks",
+          "key": "team-role-<role.id>",
+          "line": 1,
+          "action": "navigate",
+          "target": "team-role",
+          "effect": "Opens the role page (openTeamRole): edit, model, recent tasks, Give a task.",
+          "gates": [],
+          "destructive": false,
+          "targetWidget": "RoleScreen"
+        },
+        {
+          "id": "team-agents-worker-row",
+          "type": "list-tile",
+          "label": "Worker \u00b7 Working on <task> \u00b7 <age>",
+          "key": "team-role-worker-<agent.id>",
+          "line": 1,
+          "action": "navigate",
+          "target": "chat",
+          "targetWidget": "openTeamAgentConversation",
+          "effect": "A live worker whose task's role is unknown: openTeamAgentConversation (its conversation in watching mode).",
+          "gates": [
+            "a live worker on a task without a remembered role"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-agents-new-role",
+          "type": "button",
+          "label": "New role",
+          "key": "team-roles-new",
+          "line": 1,
+          "action": "navigate",
+          "target": "team-role",
+          "effect": "Opens the role page in create mode (starter template and example chips).",
+          "gates": [],
+          "destructive": false,
+          "targetWidget": "RoleScreen"
+        },
+        {
+          "id": "team-agents-error-retry",
+          "type": "button",
+          "label": "Try again",
+          "key": "team-agents-retry",
+          "file": "lib/ui/screens/team/team_states.dart",
+          "line": 41,
+          "action": "mutate",
+          "target": null,
+          "effect": "teamScreenState's KitStateView primary (and the not-answering state's secondary, same key) -> onRetry -> _refresh(): controller.retry() when phase == failed, else controller.refresh().",
+          "gates": [
+            "teamScreenFailed(controller), or the not-answering state after 8s of teamScreenLoading(controller)"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-agents-status-retry",
+          "type": "button",
+          "label": "Try again",
+          "key": "team-agents-status-retry",
+          "file": "lib/ui/screens/team/team_states.dart",
+          "line": 125,
+          "action": "mutate",
+          "target": null,
+          "effect": "teamStatusLine's KitStatusLine action (stale or refresh-failed line) -> onRetry -> _refresh().",
+          "gates": [
+            "controller.isStale, or controller.lastError?.kind == OrchestrationErrorKind.readFailed && lastRefreshedAt != null"
+          ],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "team-role",
+      "title": "<role name> | New role",
+      "kind": "screen",
+      "file": "lib/ui/screens/team/role_screen.dart",
+      "widget": "RoleScreen",
+      "presentedBy": [],
+      "line": 1,
+      "purpose": "One role of the AI Team: name, what it is for, instructions and model, plus (edit mode) the live worker wearing it, the tasks it was given and Give a task. Create mode (roleId null) starts from a short template with three example chips. Saving is explicit (pinned Save / Create role); Reset (built-in) and Delete (own) ask first, naming the role. The worker's generated name sits under Details.",
+      "reachedFrom": [
+        {
+          "page": "team-agents",
+          "element": "team-agents-role-row"
+        },
+        {
+          "page": "team-agents",
+          "element": "team-agents-new-role"
+        }
+      ],
+      "gates": [
+        "ConnectionController.orchestration != null; same AI Team availability gate as team-home"
+      ],
+      "elements": [
+        {
+          "id": "team-role-example",
+          "type": "chip",
+          "label": "Docs writer / Security reviewer / Designer",
+          "key": "team-role-example-<docs|security|designer>",
+          "line": 1,
+          "action": "other",
+          "target": null,
+          "effect": "Fills the name, purpose and instructions fields (create mode only).",
+          "gates": [
+            "create mode"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-role-model",
+          "type": "list-tile",
+          "label": "Model \u00b7 <model or Team's model>",
+          "key": "team-role-model",
+          "line": 1,
+          "action": "other",
+          "target": null,
+          "effect": "showTeamModelSheet: pick a model or the team's model; not editable on a team on a computer (The computer's model).",
+          "gates": [
+            "not a team on a computer",
+            "a connection for the catalog"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-role-live-task",
+          "type": "list-tile",
+          "label": "Working on <task>",
+          "key": "team-role-live-task",
+          "line": 1,
+          "action": "navigate",
+          "target": "team-conversation",
+          "targetWidget": "TeamConversation",
+          "effect": "TeamConversation.open for the task the live worker of this role is on.",
+          "gates": [
+            "a live worker wears this role"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-role-live-open",
+          "type": "list-tile",
+          "label": "Open its conversation",
+          "key": "team-role-live-open",
+          "line": 1,
+          "action": "navigate",
+          "target": "chat",
+          "targetWidget": "openTeamAgentConversation",
+          "effect": "openTeamAgentConversation for the live worker of this role.",
+          "gates": [
+            "a live worker wears this role"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-role-task",
+          "type": "list-tile",
+          "label": "<task title>",
+          "key": "team-role-task-<run.id>",
+          "line": 1,
+          "action": "navigate",
+          "target": "team-conversation",
+          "targetWidget": "TeamConversation",
+          "effect": "TeamConversation.open for a recent task given to this role.",
+          "gates": [
+            "edit mode"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-role-save",
+          "type": "button",
+          "label": "Save / Create role",
+          "key": "team-role-save",
+          "line": 1,
+          "action": "submit",
+          "target": null,
+          "effect": "TeamRolesController.update (edit) or add (create), then closes. Enabled once something changed; a missing name is said under the field.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-role-give-task",
+          "type": "button",
+          "label": "Give <role> a task",
+          "key": "team-role-give-task",
+          "line": 1,
+          "action": "open-sheet",
+          "target": "start-run-sheet",
+          "targetWidget": "TeamConversation.start",
+          "effect": "Saves pending edits, then TeamConversation.start(roleId): the start-task sheet with this role chosen.",
+          "gates": [
+            "edit mode"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-role-reset",
+          "type": "button",
+          "label": "Reset <role>",
+          "key": "team-role-reset",
+          "line": 1,
+          "action": "mutate",
+          "target": null,
+          "effect": "showKitConfirm naming the role, then TeamRolesController.reset (the built-in goes back to how it shipped).",
+          "gates": [
+            "built-in role"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-role-delete",
+          "type": "button",
+          "label": "Delete <role>",
+          "key": "team-role-delete",
+          "line": 1,
+          "action": "mutate",
+          "target": null,
+          "destructive": true,
+          "effect": "showKitConfirm naming the role, then TeamRolesController.remove; tasks it did keep its name.",
+          "gates": [
+            "the person's own role"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "team-agent",
+      "title": "<agent name> (Agent \u00b7 session {id})",
+      "kind": "screen",
+      "file": "lib/ui/screens/team/agent_screen.dart",
+      "widget": "AgentScreen",
+      "presentedBy": [],
+      "line": 54,
+      "purpose": "Agent detail, a short status page (slice-P3.6): state from its session, what it works on, the newest step, capability-gated controls in the overflow and technical details. Its one pinned action, Open conversation, opens the worker's conversation in watching mode (chat), or the same watching page drawn from the team's live output (chat-watching-live) when the connected server cannot read the session; messaging the worker happens in that conversation's composer.",
+      "reachedFrom": [
+        {
+          "page": "?",
+          "element": null,
+          "widget": "showGateSheet (onOpenAgent)",
+          "file": "lib/ui/screens/team/gate_sheet.dart",
+          "line": 79
+        },
+        {
+          "page": "team-task-details",
+          "element": "team-task-details-agent"
+        }
+      ],
+      "gates": [
+        "ConnectionController.orchestration != null (lib/state/connection.dart:712); _syncOrchestration (connection.dart:746) returns without building the controller when `config == null || selected == null || isIsolated || _disposed`, where `config = selected?.orchestration` (the connected ServerProfile's AI Team plugin config)"
+      ],
+      "elements": [
+        {
+          "id": "team-agent-open-conversation",
+          "type": "button",
+          "label": "Open conversation",
+          "key": "team-agent-open-conversation",
+          "line": 454,
+          "action": "navigate",
+          "target": "chat",
+          "targetWidget": "openTeamAgentConversation",
+          "effect": "_openConversation(agent): openTeamAgentConversation(context, agent, team, lookup: _lookup, details: false) pushes ChatScreen(sessionID, watch: teamAgentWatch(...)) in watching mode, or TeamWatchLiveScreen (chat-watching-live) with a note saying why when the agent's session is not on the connected server. details: false, so the watching page offers no way back to this page (Back returns here).",
+          "gates": [
+            "the agent is listed and the team screen state is ready"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-agent-refresh",
+          "type": "icon-button",
+          "label": "Refresh",
+          "key": "team-agent-refresh",
+          "line": 198,
+          "action": "mutate",
+          "target": null,
+          "effect": "_refresh(): controller.retry() when phase == failed, else controller.refresh().",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-agent-error-retry",
+          "type": "button",
+          "label": "Try again",
+          "key": null,
+          "file": "lib/ui/screens/team/agent_screen.dart",
+          "line": 174,
+          "action": "mutate",
+          "target": null,
+          "effect": "ProductErrorState.onRetry -> _refresh(): controller.retry() when phase == failed, else controller.refresh().",
+          "gates": [
+            "shown when `controller.phase == OrchestrationPhase.failed || (controller.phase == OrchestrationPhase.ready && !snapshot.hasData && controller.lastError != null)`"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-agent-error-report-bug",
+          "type": "button",
+          "label": "Report a bug",
+          "key": "product-error-report-bug",
+          "file": "lib/ui/widgets/product_states.dart",
+          "line": 248,
+          "action": "other",
+          "target": null,
+          "targetWidget": "openBugReport",
+          "effect": "ProductErrorState's shared affordance: openBugReport(context) (owned by product_states.dart / a-shell).",
+          "gates": [
+            "shown when `controller.phase == OrchestrationPhase.failed || (controller.phase == OrchestrationPhase.ready && !snapshot.hasData && controller.lastError != null)`"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-agent-missing-back",
+          "type": "button",
+          "label": "Back",
+          "key": null,
+          "file": "lib/ui/widgets/product_states.dart",
+          "line": 188,
+          "action": "dismiss",
+          "target": null,
+          "effect": "ProductEmptyState action (agent_screen.dart:261): Navigator.of(context).maybePop().",
+          "gates": [
+            "agent == null while the controller is ready"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-agent-pull",
+          "type": "gesture",
+          "label": "[pull to refresh]",
+          "key": "team-agent-pull",
+          "line": 284,
+          "action": "mutate",
+          "target": null,
+          "effect": "RefreshIndicator.onRefresh -> _refresh().",
+          "gates": [
+            "agent != null && controller.phase == OrchestrationPhase.ready && snapshot.hasData"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-agent-control-nudge",
+          "type": "button",
+          "label": "Nudge",
+          "key": "team-agent-control-nudge",
+          "line": 773,
+          "action": "mutate",
+          "target": null,
+          "effect": "_nudge(): controller.controlAgent(agent.id, AgentControlAction.nudge).",
+          "gates": [
+            "controller.capabilities.controlAgent"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-agent-control-resume",
+          "type": "button",
+          "label": "Resume",
+          "key": "team-agent-control-resume",
+          "line": 780,
+          "action": "mutate",
+          "target": null,
+          "effect": "_resume(): controller.controlAgent(agent.id, AgentControlAction.resume).",
+          "gates": [
+            "controller.capabilities.controlAgent",
+            "`stopped`: agent.state == AgentState.stopped || agent.state == AgentState.crashed"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-agent-control-pause",
+          "type": "button",
+          "label": "Pause",
+          "key": "team-agent-control-pause",
+          "line": 787,
+          "action": "mutate",
+          "target": null,
+          "effect": "_pause(): controller.controlAgent(agent.id, AgentControlAction.pause).",
+          "gates": [
+            "controller.capabilities.controlAgent",
+            "`!stopped` (agent not stopped/crashed)"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-agent-control-stop",
+          "type": "button",
+          "label": "Stop",
+          "key": "team-agent-control-stop",
+          "line": 794,
+          "action": "open-sheet",
+          "target": "team-agent-stop-confirm-sheet",
+          "targetWidget": "confirmTeamControl",
+          "effect": "_stop(): confirmTeamControl(...); on confirm controller.controlAgent(agent.id, AgentControlAction.stop).",
+          "gates": [
+            "controller.capabilities.controlAgent",
+            "`!stopped`"
+          ],
+          "destructive": true
+        },
+        {
+          "id": "team-agent-control-restart",
+          "type": "button",
+          "label": "Restart",
+          "key": "team-agent-control-restart",
+          "line": 801,
+          "action": "open-sheet",
+          "target": "team-agent-restart-confirm-sheet",
+          "targetWidget": "confirmTeamControl",
+          "effect": "_restart(): confirmTeamControl(...); on confirm controller.controlAgent(agent.id, AgentControlAction.restart).",
+          "gates": [
+            "controller.capabilities.controlAgent"
+          ],
+          "destructive": true
+        },
+        {
+          "id": "team-agent-receipt-retry",
+          "type": "button",
+          "label": "Retry",
+          "key": "team-receipt-retry (inside team-agent-receipt)",
+          "file": "lib/ui/widgets/team_controls.dart",
+          "line": 129,
+          "action": "mutate",
+          "target": null,
+          "effect": "TeamReceiptChip.onRetry -> _retry(record): controller.retryMutation(record.key) for the newest controlAgent/message record.",
+          "gates": [
+            "Controls section shown when `controller.capabilities.controlMessage || controller.capabilities.controlAgent || controller.capabilities.controlAssign`",
+            "_receipt != null && record.canRetry"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-agent-assign-receipt-retry",
+          "type": "button",
+          "label": "Retry",
+          "key": "team-receipt-retry (inside team-agent-assign-receipt)",
+          "file": "lib/ui/widgets/team_controls.dart",
+          "line": 129,
+          "action": "mutate",
+          "target": null,
+          "effect": "TeamReceiptChip.onRetry -> _retry(assign): controller.retryMutation(record.key) for the newest assign record onto this agent.",
+          "gates": [
+            "Controls section shown when `controller.capabilities.controlMessage || controller.capabilities.controlAgent || controller.capabilities.controlAssign`",
+            "_assignReceipt != null && record.canRetry"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-agent-technical",
+          "type": "list-tile",
+          "label": "Technical details",
+          "key": "team-agent-technical",
+          "line": 642,
+          "action": "other",
+          "target": null,
+          "effect": "ExpansionTile: expands the raw provider fields inline.",
+          "gates": [
+            "agent != null && controller.phase == OrchestrationPhase.ready && snapshot.hasData"
+          ],
+          "destructive": false,
+          "file": "lib/ui/screens/team/agent_screen.dart"
+        },
+        {
+          "id": "team-agent-technical-copy-value",
+          "type": "icon-button",
+          "label": "Copy",
+          "key": null,
+          "file": "lib/ui/widgets/team_technical_details.dart",
+          "line": 229,
+          "action": "copy",
+          "target": null,
+          "effect": "TeamTechnicalValue: Clipboard.setData(value) + 'Copied' snackbar; one per raw field.",
+          "gates": [
+            "ExpansionTile expanded",
+            "value.isNotEmpty"
+          ],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "team-agent-stop-confirm-sheet",
+      "title": "Stop {agent}?",
+      "kind": "sheet",
+      "file": "lib/ui/screens/team/agent_screen.dart",
+      "widget": "_stop",
+      "presentedBy": [
+        "confirmTeamControl",
+        "showConfirmSheet"
+      ],
+      "line": 682,
+      "purpose": "Two-step confirmation before stopping an agent.",
+      "reachedFrom": [
+        {
+          "page": "team-agent",
+          "element": "team-agent-control-stop"
+        }
+      ],
+      "gates": [
+        "controller.capabilities.controlAgent"
+      ],
+      "elements": [
+        {
+          "id": "team-agent-stop-confirm-sheet-confirm",
+          "type": "button",
+          "label": "Stop agent",
+          "key": "team-agent-stop-confirm-action",
+          "file": "lib/ui/kit/kit_confirm_sheet.dart",
+          "line": 68,
+          "action": "mutate",
+          "target": null,
+          "effect": "Pops true; _stop then calls controller.controlAgent(agent.id, AgentControlAction.stop).",
+          "gates": [],
+          "destructive": true
+        },
+        {
+          "id": "team-agent-stop-confirm-sheet-keep",
+          "type": "button",
+          "label": "Keep going",
+          "key": null,
+          "file": "lib/ui/kit/kit_confirm_sheet.dart",
+          "line": 85,
+          "action": "dismiss",
+          "target": null,
+          "effect": "Navigator.pop(context, false); nothing is sent.",
+          "gates": [],
+          "destructive": false
+        }
+      ],
+      "sheetKey": "team-agent-stop-confirm"
+    },
+    {
+      "id": "team-agent-restart-confirm-sheet",
+      "title": "Restart {agent}?",
+      "kind": "sheet",
+      "file": "lib/ui/screens/team/agent_screen.dart",
+      "widget": "_restart",
+      "presentedBy": [
+        "confirmTeamControl",
+        "showConfirmSheet"
+      ],
+      "line": 698,
+      "purpose": "Two-step confirmation before restarting an agent.",
+      "reachedFrom": [
+        {
+          "page": "team-agent",
+          "element": "team-agent-control-restart"
+        }
+      ],
+      "gates": [
+        "controller.capabilities.controlAgent"
+      ],
+      "elements": [
+        {
+          "id": "team-agent-restart-confirm-sheet-confirm",
+          "type": "button",
+          "label": "Restart agent",
+          "key": "team-agent-restart-confirm-action",
+          "file": "lib/ui/kit/kit_confirm_sheet.dart",
+          "line": 68,
+          "action": "mutate",
+          "target": null,
+          "effect": "Pops true; _restart then calls controller.controlAgent(agent.id, AgentControlAction.restart).",
+          "gates": [],
+          "destructive": true
+        },
+        {
+          "id": "team-agent-restart-confirm-sheet-keep",
+          "type": "button",
+          "label": "Keep going",
+          "key": null,
+          "file": "lib/ui/kit/kit_confirm_sheet.dart",
+          "line": 85,
+          "action": "dismiss",
+          "target": null,
+          "effect": "Navigator.pop(context, false); nothing is sent.",
+          "gates": [],
+          "destructive": false
+        }
+      ],
+      "sheetKey": "team-agent-restart-confirm"
+    },
+    {
+      "id": "embedded-team-receipt-chip",
+      "title": "[Gate answer receipt chip]",
+      "kind": "overlay",
+      "file": "lib/ui/widgets/team_receipt.dart",
+      "widget": "teamGateReceiptSpan",
+      "presentedBy": [],
+      "line": 86,
+      "purpose": "Trailing KitReceipt on a needs-you gate row once an answer left this phone: Sending / Not confirmed yet / Not accepted (teamGateRowReceipt; the TeamReceiptChip wrapper is deleted).",
+      "reachedFrom": [],
+      "gates": [
+        "ConnectionController.orchestration != null (lib/state/connection.dart:712); _syncOrchestration (connection.dart:746) returns without building the controller when `config == null || selected == null || isIsolated || _disposed`, where `config = selected?.orchestration` (the connected ServerProfile's AI Team plugin config)"
+      ],
+      "elements": [
+        {
+          "id": "embedded-team-receipt-chip-open",
+          "type": "chip",
+          "label": "Sent | Unconfirmed | Not accepted",
+          "key": "activity-team-gate-<gate.id>-receipt",
+          "line": 104,
+          "action": "open-sheet",
+          "target": "gate-sheet",
+          "targetWidget": "showGateSheet",
+          "effect": "ActionChip.onPressed -> onOpen; in ActivityGateTile that is showGateSheet(context, team, gate.id) (activity_screen.dart:861), where the retry lives.",
+          "gates": [
+            "`record == null || record.status == MutationStatus.confirmed` is false (teamGateMutation(team, gate))"
+          ],
+          "destructive": false,
+          "file": "lib/ui/widgets/team_receipt.dart"
+        }
+      ],
+      "embeddedIn": [
+        "ActivityGateTile"
+      ],
+      "hostNotes": "Host: lib/ui/screens/activity_screen.dart:868 (ActivityGateTile inside ActivityScreen). The same widget on the AI Team home is recorded as team-home-needs-you-gate-receipt-chip."
+    },
+    {
+      "id": "team-intro",
+      "title": "AI Team",
+      "kind": "screen",
+      "file": "lib/ui/screens/team/team_intro_screen.dart",
+      "widget": "TeamIntroScreen",
+      "presentedBy": [],
+      "line": 59,
+      "purpose": "The one AI Team page while the team is off (P3.4: team-intro merged into team-home; TeamPage shows it in that page's place): a drawing, what the team does in four steps, what it needs on this kind of server, why nothing was found on a computer (TeamDiscovery.miss), and one primary action for that kind's set-up; Enter its address on a computer either way. Once the team is on, the same page is the team (no hop back).",
+      "reachedFrom": [
+        {
+          "page": "settings",
+          "element": "settings-ai-team"
+        }
+      ],
+      "gates": [
+        "TeamPage while connection.profile?.orchestration == null (openTeamPage from Settings \u203a AI Team, Plugins, search, New conversation's Team)",
+        "the server kind (teamServerKindOf): OpenCode inside the app, OpenCode in Termux (the phone's pre-flight decides between set-up and 'cannot run it'), or a computer (TeamDiscovery probes the host)"
+      ],
+      "elements": [
+        {
+          "id": "team-intro-set-up",
+          "type": "button",
+          "label": "Set it up",
+          "key": "team-intro-set-up",
+          "line": 223,
+          "action": "navigate",
+          "target": "team-intro",
+          "targetWidget": "PluginsSettingsScreen",
+          "effect": "The one primary. OpenCode inside the app: pushReplacement(PluginsSettingsScreen), where BuiltinTeamSection adds, turns on and starts the team. Termux: reopens the phone offer (PhoneOffer.open) and pushReplacement(ThisPhoneScreen(kind: termux)), whose Add tools sheet holds the AI Team block. A computer without Gas City found: showTeamHostGuideSheet, then looks again when it closes.",
+          "gates": [
+            "in-app: always; Termux: supportsAiTeam; a computer: TeamDiscovery found nothing (yet)"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-intro-turn-on",
+          "type": "button",
+          "label": "Turn on",
+          "key": "team-intro-turn-on",
+          "line": 232,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "TeamDiscovery.turnOn(): saves the found host's config on the profile and syncs the plugin, then pops back (the Work tab's TeamCard takes the entry's place).",
+          "gates": [
+            "a computer, and TeamDiscovery found Gas City on the server's host"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-intro-address",
+          "type": "button",
+          "label": "Enter its address",
+          "key": "team-intro-address",
+          "line": 247,
+          "action": "open-sheet",
+          "target": "team-host-sheet",
+          "targetWidget": "showTeamHostSheet",
+          "effect": "editTeamAddress: the address form (prefilled with what discovery found, else the server's host); a saved address turns the team on and the same page becomes the team's.",
+          "gates": [
+            "a computer, and nothing found"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-intro-on-computer",
+          "type": "button",
+          "label": "Run it on a computer",
+          "key": "team-intro-on-computer",
+          "line": 383,
+          "action": "open-sheet",
+          "target": null,
+          "targetWidget": "showTeamHostGuideSheet",
+          "effect": "The host guide: how to run Gas City on a computer.",
+          "gates": [
+            "Termux on a phone whose runtime cannot run a team (the 'This phone can't run the AI Team' notice)"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-intro-set-up-termux",
+          "type": "button",
+          "label": "Set it up",
+          "key": "team-intro-set-up",
+          "line": 223,
+          "action": "navigate",
+          "target": "termux-setup-installed",
+          "targetWidget": "ThisPhoneScreen",
+          "effect": "_openTermuxSetup: reopens the phone offer (PhoneOffer.open), then pushReplacement(KitPageRoute(ThisPhoneScreen(kind: termux))).",
+          "gates": [
+            "TeamServerKind.termux && supportsAiTeam"
+          ],
+          "destructive": false,
+          "file": "lib/ui/screens/team/team_intro_screen.dart"
+        },
+        {
+          "id": "team-intro-project-demo",
+          "type": "button",
+          "label": "Try AI Team demo",
+          "key": null,
+          "line": 1,
+          "action": "navigate",
+          "target": "team-projects",
+          "targetWidget": null,
+          "effect": "Enables explicit fixture only if no existing engine; otherwise opens isolated preview.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "team-board",
+      "title": "Board",
+      "kind": "screen",
+      "file": "lib/ui/screens/team/team_board_screen.dart",
+      "widget": "TeamBoardScreen",
+      "presentedBy": [
+        "openTeamBoard"
+      ],
+      "line": 75,
+      "purpose": "The AI Team's board (docs/design/team-board-2026-09-26.md): a project's tasks in five columns (Backlog/Ready/Working/Review/Done), one page at a time; a card opens its conversation (or its Work sheet when it belongs to no task), its \u22ef or a long press opens the move sheet.",
+      "reachedFrom": [
+        {
+          "page": "team-home",
+          "element": "team-home-board"
+        },
+        {
+          "page": "team-home",
+          "element": "team-home-board"
+        }
+      ],
+      "gates": [
+        "ConnectionController.orchestration != null (as team-home, connection.dart:712)"
+      ],
+      "elements": [
+        {
+          "id": "team-board-project",
+          "type": "icon-button",
+          "label": "Choose project",
+          "key": "team-board-project",
+          "line": 392,
+          "action": "other",
+          "target": null,
+          "effect": "_ProjectSwitcher: PopupMenuButton opener; opens the project menu (shown only when the host reports more than one project).",
+          "gates": [
+            "projects.length > 1"
+          ],
+          "destructive": false,
+          "file": "lib/ui/screens/team/team_board_screen.dart"
+        },
+        {
+          "id": "team-board-project-item",
+          "type": "menu-item",
+          "label": "<project name>",
+          "key": "team-board-project-<id>",
+          "line": 233,
+          "action": "other",
+          "target": null,
+          "effect": "_ProjectSwitcher.onSelect(id): setState(() => _project = id); clears pending moves and their hold timers.",
+          "gates": [
+            "projects.length > 1"
+          ],
+          "destructive": false,
+          "file": "lib/ui/screens/team/team_board_screen.dart"
+        },
+        {
+          "id": "team-board-add",
+          "type": "icon-button",
+          "label": "Give the team a task",
+          "key": "team-board-add",
+          "line": 404,
+          "action": "open-sheet",
+          "target": "start-run-sheet",
+          "targetWidget": "TeamConversation.start",
+          "effect": "_add(): TeamConversation.start(offerBacklog: true, projectId: the board's project) opens the one 'Give the team a task' sheet (P3.5: the board's own add sheet is gone). Start now opens the task's conversation; Keep in backlog makes the task, given to no one, and selects the Backlog column.",
+          "gates": [
+            "canAdd (ready && edits.canCreate && board != null && !board.isEmpty)"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-board-failure-dismiss",
+          "type": "icon-button",
+          "label": "Dismiss",
+          "key": "kit-notice-dismiss",
+          "file": "lib/ui/kit/kit_notice.dart",
+          "line": 140,
+          "action": "other",
+          "target": null,
+          "effect": "KitNotice.onDismiss -> setState(() => _failure = null): clears the move-failed notice (team-board-failure).",
+          "gates": [
+            "a move was refused by the host (_failure != null)"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-board-retry",
+          "type": "button",
+          "label": "Try again",
+          "key": "team-board-retry",
+          "line": 490,
+          "action": "mutate",
+          "target": null,
+          "effect": "KitAction onPressed -> _refresh(): controller.retry() when failed, else controller.refresh().",
+          "gates": [
+            "the first answer is overdue (GraceTimer, 8 s) while board == null"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-board-empty-add",
+          "type": "button",
+          "label": "Give the team a task",
+          "key": "team-board-empty-add",
+          "line": 533,
+          "action": "open-sheet",
+          "target": "start-run-sheet",
+          "targetWidget": "TeamConversation.start",
+          "effect": "_add(): TeamConversation.start(offerBacklog: true, projectId: the board's project) opens the one 'Give the team a task' sheet (P3.5: the board's own add sheet is gone). Start now opens the task's conversation; Keep in backlog makes the task, given to no one, and selects the Backlog column.",
+          "gates": [
+            "board != null && board.isEmpty && edits.canCreate"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-board-card",
+          "type": "card",
+          "label": "<task title>",
+          "key": "team-board-card-<id>",
+          "file": "lib/ui/screens/team/team_board_screen.dart",
+          "line": 274,
+          "action": "navigate",
+          "target": "team-conversation",
+          "targetWidget": "TeamConversation.open",
+          "effect": "TeamBoardCardView.onOpen -> _open(card) -> openTeamBoardCard: opens the task's conversation (TeamConversation.open) when card.runId != null, else the card's Work sheet (showWorkSheet, work-sheet) for a card that belongs to no task.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-board-card-moves",
+          "type": "icon-button",
+          "label": "Move or change",
+          "key": "team-board-card-more-<id>",
+          "file": "lib/ui/widgets/team_board_card.dart",
+          "line": 227,
+          "action": "open-sheet",
+          "target": "team-board-move-sheet",
+          "targetWidget": "showTeamBoardMoveSheet",
+          "effect": "TeamBoardCardView.onMoves -> _showMoves(card): showTeamBoardMoveSheet.",
+          "gates": [
+            "edits.movesFor(card) is not empty (hidden when the host allows no moves for this card)"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-board-card-long-press",
+          "type": "gesture",
+          "label": "[long press on a card]",
+          "key": "team-board-card-<id>",
+          "file": "lib/ui/screens/team/team_board_screen.dart",
+          "line": 262,
+          "action": "open-sheet",
+          "target": "team-board-move-sheet",
+          "targetWidget": "showTeamBoardMoveSheet",
+          "effect": "GestureDetector.onLongPress -> _showMoves(card): showTeamBoardMoveSheet (same sheet as the card's \u22ef button; unconditional, even when onMoves is hidden, in which case the sheet only offers Open conversation/details and says why there are no moves).",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "team-board-move-sheet",
+      "title": "<task title>",
+      "kind": "sheet",
+      "file": "lib/ui/widgets/team_board_move_sheet.dart",
+      "widget": "showTeamBoardMoveSheet",
+      "presentedBy": [
+        "showTeamBoardMoveSheet"
+      ],
+      "line": 48,
+      "purpose": "The moves available for one card (start now, back to backlog, change priority, reopen, cancel) plus Open conversation/Open details; no gesture moves a card by itself.",
+      "reachedFrom": [
+        {
+          "page": "team-board",
+          "element": "team-board-card-moves"
+        },
+        {
+          "page": "team-board",
+          "element": "team-board-card-long-press"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "team-board-move-startNow",
+          "type": "list-tile",
+          "label": "Start now",
+          "key": "team-board-move-startNow",
+          "line": 125,
+          "action": "mutate",
+          "target": null,
+          "effect": "row(TeamBoardMove.startNow) onTap: pops TeamBoardChoseMove(startNow); the board's _move() then calls edits.run(startNow, card) directly.",
+          "gates": [
+            "moves.contains(TeamBoardMove.startNow)"
+          ],
+          "destructive": false,
+          "file": "lib/ui/widgets/team_board_move_sheet.dart"
+        },
+        {
+          "id": "team-board-move-backToBacklog",
+          "type": "list-tile",
+          "label": "Back to backlog",
+          "key": "team-board-move-backToBacklog",
+          "line": 125,
+          "action": "mutate",
+          "target": null,
+          "effect": "row(TeamBoardMove.backToBacklog) onTap: pops TeamBoardChoseMove(backToBacklog); the board's _move() then calls edits.run directly.",
+          "gates": [
+            "moves.contains(TeamBoardMove.backToBacklog)"
+          ],
+          "destructive": false,
+          "file": "lib/ui/widgets/team_board_move_sheet.dart"
+        },
+        {
+          "id": "team-board-move-priority",
+          "type": "list-tile",
+          "label": "Change priority",
+          "key": "team-board-move-priority",
+          "line": 125,
+          "action": "open-sheet",
+          "target": "team-board-priority-sheet",
+          "targetWidget": "showTeamBoardPrioritySheet",
+          "effect": "row(TeamBoardMove.priority) onTap: pops TeamBoardChoseMove(priority); the board's _move() then opens showTeamBoardPrioritySheet before calling edits.run(priority, card, priority: chosen).",
+          "gates": [
+            "moves.contains(TeamBoardMove.priority)"
+          ],
+          "destructive": false,
+          "file": "lib/ui/widgets/team_board_move_sheet.dart"
+        },
+        {
+          "id": "team-board-move-reopen",
+          "type": "list-tile",
+          "label": "Reopen",
+          "key": "team-board-move-reopen",
+          "line": 125,
+          "action": "mutate",
+          "target": null,
+          "effect": "row(TeamBoardMove.reopen) onTap: pops TeamBoardChoseMove(reopen); the board's _move() then calls edits.run directly.",
+          "gates": [
+            "moves.contains(TeamBoardMove.reopen)"
+          ],
+          "destructive": false,
+          "file": "lib/ui/widgets/team_board_move_sheet.dart"
+        },
+        {
+          "id": "team-board-move-open",
+          "type": "list-tile",
+          "label": "Open conversation | Open details",
+          "key": "team-board-move-open",
+          "line": 177,
+          "action": "navigate",
+          "target": "team-conversation",
+          "targetWidget": "TeamConversation.open",
+          "effect": "onTap: pops TeamBoardChoseOpen(); the board's _showMoves() then calls _open(card) -> openTeamBoardCard, same target as the card's own tap (team-board-card).",
+          "gates": [],
+          "destructive": false,
+          "file": "lib/ui/widgets/team_board_move_sheet.dart"
+        },
+        {
+          "id": "team-board-move-cancel",
+          "type": "list-tile",
+          "label": "Cancel task",
+          "key": "team-board-move-cancel",
+          "line": 125,
+          "action": "open-sheet",
+          "target": "team-board-cancel-confirm-sheet",
+          "targetWidget": "confirmTeamBoardCancel",
+          "effect": "row(TeamBoardMove.cancel) onTap (styled error, set apart with a divider): pops TeamBoardChoseMove(cancel); the board's _move() then calls confirmTeamBoardCancel before edits.run(cancel, card).",
+          "gates": [
+            "moves.contains(TeamBoardMove.cancel)"
+          ],
+          "destructive": true,
+          "file": "lib/ui/widgets/team_board_move_sheet.dart"
+        }
+      ]
+    },
+    {
+      "id": "team-board-priority-sheet",
+      "title": "Priority",
+      "kind": "sheet",
+      "file": "lib/ui/widgets/team_board_move_sheet.dart",
+      "widget": "showTeamBoardPrioritySheet",
+      "presentedBy": [
+        "showTeamBoardPrioritySheet"
+      ],
+      "line": 191,
+      "purpose": "The priority choice for one card, current level checked.",
+      "reachedFrom": [
+        {
+          "page": "team-board-move-sheet",
+          "element": "team-board-move-priority"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "team-board-priority-sheet-row",
+          "type": "list-tile",
+          "label": "<priority>",
+          "key": "team-board-priority-<priority>",
+          "line": 194,
+          "action": "mutate",
+          "target": null,
+          "effect": "KitRow onTap: pops the tapped priority (null when tapping the current one); the board's _move() then calls edits.run(TeamBoardMove.priority, card, priority: priority).",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "team-board-cancel-confirm-sheet",
+      "title": "Cancel \u201c{title}\u201d?",
+      "kind": "sheet",
+      "file": "lib/ui/widgets/team_board_move_sheet.dart",
+      "widget": "confirmTeamBoardCancel",
+      "presentedBy": [
+        "confirmTeamBoardCancel",
+        "showConfirmSheet"
+      ],
+      "line": 206,
+      "purpose": "Confirms before cancelling a backlog/ready task (\u00a72: destructive, confirmed).",
+      "reachedFrom": [
+        {
+          "page": "team-board-move-sheet",
+          "element": "team-board-move-cancel"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "team-board-cancel-confirm-sheet-confirm",
+          "type": "button",
+          "label": "Cancel task",
+          "key": "team-board-cancel-confirm",
+          "file": "lib/ui/kit/kit_confirm_sheet.dart",
+          "line": 68,
+          "action": "mutate",
+          "target": null,
+          "effect": "Pops true; the board's _move() then calls edits.run(TeamBoardMove.cancel, card).",
+          "gates": [],
+          "destructive": true
+        },
+        {
+          "id": "team-board-cancel-confirm-sheet-keep",
+          "type": "button",
+          "label": "Keep it",
+          "key": null,
+          "file": "lib/ui/kit/kit_confirm_sheet.dart",
+          "line": 85,
+          "action": "dismiss",
+          "target": null,
+          "effect": "Navigator.pop(context, false); nothing changes.",
+          "gates": [],
+          "destructive": false
+        }
+      ],
+      "sheetKey": "team-board-cancel-confirm"
+    },
+    {
+      "id": "team-conversation",
+      "title": "<task title>",
+      "kind": "screen",
+      "file": "lib/ui/screens/chat/team_conversation_view.dart",
+      "widget": "TeamConversationScreen",
+      "presentedBy": [
+        "TeamConversation.open",
+        "TeamConversation.start"
+      ],
+      "line": 37,
+      "purpose": "The AI Team task as a conversation (docs/design/team-conversation-2026-09-26.md): the task's prompt, the lead's narrated reply (a step that is the task itself is 'it', never its words again), the agent strip under the header, tappable steps, gate cards, a 'No progress for \u2026' notice with Nudge/Restart/Report when the task has stalled, the merge section, and a composer that messages the worker (or planner) through the team's own message control. Task details (menu) holds what the retired run page showed.",
+      "reachedFrom": [
+        {
+          "page": "team-board",
+          "element": "team-board-card"
+        },
+        {
+          "page": "team-board-move-sheet",
+          "element": "team-board-move-open"
+        },
+        {
+          "page": "team-home",
+          "element": "team-home-runs-row"
+        },
+        {
+          "page": "system",
+          "element": null,
+          "trigger": "team deep link / notification tap with TeamLinkKind.run: _pushTeamDestination (lib/main.dart) pushes TeamConversation.route(team, runId: link.id) when `_controller.orchestration != null` (else plain ActivityScreen)"
+        },
+        {
+          "page": "?",
+          "element": null,
+          "widget": "_TeamHomeScreenState._startRun",
+          "file": "lib/ui/screens/team/team_home_screen.dart"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "team-conversation-team-page",
+          "type": "icon-button",
+          "label": "AI Team",
+          "key": "team-conversation-team-page",
+          "line": 284,
+          "action": "navigate",
+          "target": "team-home",
+          "targetWidget": "TeamHomeScreen",
+          "effect": "_openTeamPage(): pushes TeamHomeScreen(controller: team, onOpenRun: ...); its row for this same task pops back to this conversation, another task opens its own conversation (P0.3).",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-conversation-menu",
+          "type": "icon-button",
+          "label": "[opens overflow menu]",
+          "key": "team-conversation-menu",
+          "line": 290,
+          "action": "other",
+          "target": null,
+          "effect": "KitRowMenu opener: Refresh always; Task details and Stop task (while the task runs and the host takes cancelRun) once the task is listed.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-conversation-menu-refresh",
+          "type": "menu-item",
+          "label": "Refresh",
+          "key": "team-conversation-refresh",
+          "line": 420,
+          "action": "mutate",
+          "target": null,
+          "effect": "_refresh(): team.retry() when the team failed, else team.refresh() (a computer has no pull gesture; the run page's Refresh moved here).",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-conversation-menu-details",
+          "type": "menu-item",
+          "label": "Task details",
+          "key": "team-conversation-details",
+          "line": 292,
+          "action": "open-sheet",
+          "target": "team-task-details",
+          "targetWidget": "showTeamTaskDetails",
+          "effect": "Selecting 'Task details' -> _openDetails(run.id): showTeamTaskDetails(context, team, run.id) (P3.5: replaces the run page).",
+          "gates": [
+            "run != null"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-conversation-menu-stop",
+          "type": "menu-item",
+          "label": "Stop task",
+          "key": "team-conversation-stop",
+          "line": 349,
+          "action": "open-sheet",
+          "target": "team-conversation-stop-confirm-sheet",
+          "targetWidget": "showConfirmSheet",
+          "effect": "_stop(run): opens the confirm sheet 'Stop this task?' (P0.4); the receipt 'Stop task \u00b7 Sent / Confirmed / Refused' then shows in the conversation (key team-conversation-stop-receipt).",
+          "gates": [
+            "run != null",
+            "team.capabilities.controlCancelRun",
+            "run.state not completed/cancelled/failed"
+          ],
+          "destructive": true
+        },
+        {
+          "id": "team-conversation-lead-earlier",
+          "type": "list-tile",
+          "label": "Earlier ({count})",
+          "key": "team-conversation-lead-earlier",
+          "line": 88,
+          "action": "other",
+          "target": null,
+          "effect": "_FoldLine.onTap: toggles expansion[_TeamLeadReply._storeKey], folding/unfolding the lead's earlier lines.",
+          "gates": [
+            "more than 3 lead lines"
+          ],
+          "destructive": false,
+          "file": "lib/ui/screens/chat/team_conversation_parts.dart"
+        },
+        {
+          "id": "team-conversation-family-agent",
+          "type": "chip",
+          "label": "<agent short name>",
+          "key": "team-conversation-family-<agentId>",
+          "line": 840,
+          "action": "navigate",
+          "target": "chat",
+          "targetWidget": "ChatScreen",
+          "effect": "_TeamFamilyStrip chip onTap -> onOpen(agent) -> _openAgent(agent) -> openTeamAgentConversation: pushes ChatScreen(sessionID, watch: teamAgentWatch(...)) in watching mode, or TeamWatchLiveScreen (chat-watching-live), the same watching page drawn from the team's live output, when the agent's own OpenCode session cannot be found on the connected server.",
+          "gates": [
+            "run != null && agents.isNotEmpty"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-conversation-agent-line",
+          "type": "list-tile",
+          "label": "<agent title>",
+          "key": "team-conversation-agent-<agentId>",
+          "line": 967,
+          "action": "navigate",
+          "target": "chat",
+          "targetWidget": "ChatScreen",
+          "effect": "_TeamAgentLine InkWell.onTap -> onOpen -> _openAgent(agent): same as the family strip's chip, shown again inline with the reply's own steps.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-conversation-retry",
+          "type": "button",
+          "label": "Try again",
+          "key": "team-conversation-retry",
+          "line": 307,
+          "action": "mutate",
+          "target": null,
+          "effect": "KitAction onPressed: team.phase == failed ? team.retry() : team.refresh().",
+          "gates": [
+            "the team is overdue (GraceTimer, 8 s) and not answering"
+          ],
+          "destructive": false,
+          "file": "lib/ui/screens/chat/chat_history.dart"
+        },
+        {
+          "id": "team-conversation-merge-section",
+          "type": "card",
+          "label": "[Merge section]",
+          "key": null,
+          "file": "lib/ui/screens/team/merge_section.dart",
+          "line": 410,
+          "action": "other",
+          "target": null,
+          "targetWidget": "TeamMergeSection",
+          "effect": "Embeds TeamMergeSection(controller, run) (merge_section.dart, owned by i2); same widget as team-run-overview-merge-section.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-conversation-field",
+          "type": "text-field",
+          "label": "Message the team\u2026",
+          "key": "team-conversation-field",
+          "line": 735,
+          "action": "submit",
+          "target": null,
+          "effect": "TeamComposerField onSend -> _send(recipient): team.messageAgent(recipient.id, text).",
+          "gates": [
+            "canMessage && recipient != null"
+          ],
+          "destructive": false,
+          "file": "lib/ui/screens/chat/team_conversation_actions.dart"
+        },
+        {
+          "id": "team-conversation-send",
+          "type": "button",
+          "label": "Send",
+          "key": "team-conversation-send",
+          "line": 736,
+          "action": "submit",
+          "target": null,
+          "effect": "Same as the field's onSend: _send(recipient) -> team.messageAgent(recipient.id, text).",
+          "gates": [
+            "canMessage && recipient != null"
+          ],
+          "destructive": false,
+          "file": "lib/ui/screens/chat/team_conversation_actions.dart"
+        },
+        {
+          "id": "team-conversation-step",
+          "type": "list-tile",
+          "label": "<step title>",
+          "key": "team-conversation-step-<workId>",
+          "line": 613,
+          "action": "open-sheet",
+          "target": "work-sheet",
+          "targetWidget": "showWorkSheet",
+          "effect": "_TeamSteps KitToolRow.onOpen -> showWorkSheet(context, team, item.id): the step's Work sheet (owner, age, what it waits on, why). Not listed when the task's one step is the task itself.",
+          "gates": [
+            "work.isNotEmpty and not a sole step equal to the task"
+          ],
+          "destructive": false,
+          "file": "lib/ui/screens/chat/team_conversation_actions.dart"
+        },
+        {
+          "id": "team-conversation-no-progress-nudge",
+          "type": "button",
+          "label": "Nudge <agent>",
+          "key": "team-conversation-no-progress-nudge",
+          "line": 363,
+          "action": "mutate",
+          "target": null,
+          "effect": "_control(agent, nudge): team.controlAgent(agent.id, nudge); the receipt shows under the notice.",
+          "gates": [
+            "the task stalled with no progress for an hour or more",
+            "team.capabilities.controlAgent"
+          ],
+          "destructive": false,
+          "file": "lib/ui/screens/chat/team_conversation_parts.dart"
+        },
+        {
+          "id": "team-conversation-no-progress-restart",
+          "type": "button",
+          "label": "Restart <agent>",
+          "key": "team-conversation-no-progress-restart",
+          "line": 372,
+          "action": "mutate",
+          "target": null,
+          "effect": "_control(agent, restart): asks first (showKitConfirm 'Restart <agent>?', key team-conversation-restart-confirm), then team.controlAgent(agent.id, restart).",
+          "gates": [
+            "the task stalled with no progress for an hour or more",
+            "team.capabilities.controlAgent"
+          ],
+          "destructive": false,
+          "file": "lib/ui/screens/chat/team_conversation_parts.dart"
+        },
+        {
+          "id": "team-conversation-no-progress-report",
+          "type": "button",
+          "label": "Report the problem",
+          "key": "team-conversation-no-progress-report",
+          "line": 378,
+          "action": "navigate",
+          "target": "app-diagnostics",
+          "targetWidget": "openBugReport",
+          "effect": "openBugReport(context, error: KitReport('An AI Team task made no progress for <duration>', ids under details)).",
+          "gates": [
+            "the task stalled with no progress for an hour or more"
+          ],
+          "destructive": false,
+          "file": "lib/ui/screens/chat/team_conversation_parts.dart"
+        }
+      ]
+    },
+    {
+      "id": "team-conversation-stop-confirm-sheet",
+      "title": "Stop this task?",
+      "kind": "sheet",
+      "file": "lib/ui/screens/chat/team_conversation_view.dart",
+      "widget": "_stop",
+      "presentedBy": [
+        "showConfirmSheet"
+      ],
+      "line": 218,
+      "purpose": "Confirmation before stopping a team task from its conversation (P0.4): names the task and says its running workers stop and finished work stays.",
+      "reachedFrom": [
+        {
+          "page": "team-conversation",
+          "element": "team-conversation-menu-stop"
+        }
+      ],
+      "gates": [
+        "team.capabilities.controlCancelRun && the task is still running"
+      ],
+      "elements": [
+        {
+          "id": "team-conversation-stop-confirm-sheet-confirm",
+          "type": "button",
+          "label": "Stop task",
+          "key": "team-conversation-stop-confirm-action",
+          "line": 69,
+          "file": "lib/ui/kit/kit_confirm_sheet.dart",
+          "action": "mutate",
+          "target": null,
+          "effect": "Pops true; _stop then calls team.cancelRun(run.id); the receipt shows in the conversation.",
+          "gates": [],
+          "destructive": true
+        },
+        {
+          "id": "team-conversation-stop-confirm-sheet-keep",
+          "type": "button",
+          "label": "Keep running",
+          "key": null,
+          "line": 87,
+          "file": "lib/ui/kit/kit_confirm_sheet.dart",
+          "action": "dismiss",
+          "target": null,
+          "effect": "Navigator.pop(context, false); nothing is sent.",
+          "gates": [],
+          "destructive": false
+        }
+      ],
+      "sheetKey": "team-conversation-stop-confirm"
+    },
+    {
+      "id": "embedded-team-now-line",
+      "title": "[Team Now line]",
+      "kind": "overlay",
+      "file": "lib/ui/widgets/team_now_line_view.dart",
+      "widget": "TeamNowLineView",
+      "presentedBy": [],
+      "line": 156,
+      "purpose": "What is happening to a task or step now, since when, what comes next and the usual time; after a while the reason and a Why that unfolds in place with the host page's ways out (slice-P5.1, replacing the dispatch cycle strip and its How sheet).",
+      "reachedFrom": [],
+      "gates": [
+        "a run or step with TeamNowInput facts"
+      ],
+      "elements": [
+        {
+          "id": "embedded-team-now-line-why",
+          "type": "button",
+          "label": "Why | Hide why",
+          "key": "<prefix>-now-why",
+          "line": 343,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Unfolds or folds the reason and the ways out in place (KitReveal).",
+          "gates": [
+            "a reason is known, the page lets the line explain, not needs-you"
+          ],
+          "destructive": false,
+          "file": "lib/ui/widgets/team_now_line_view.dart"
+        },
+        {
+          "id": "embedded-team-now-line-retry",
+          "type": "button",
+          "label": "Try again",
+          "key": "<prefix>-retry",
+          "line": 309,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "The page's refresh way out while the team is unreachable.",
+          "gates": [
+            "activity == unavailable and the page offers refresh"
+          ],
+          "destructive": false,
+          "file": "lib/ui/widgets/team_now_line_view.dart"
+        },
+        {
+          "id": "embedded-team-now-line-way-out",
+          "type": "button",
+          "label": "<page way out: open activity | refresh | dismiss request | cancel run>",
+          "key": "<prefix>-now-ways",
+          "line": 364,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "KitActionBlock of the host page's KitActions for the suggested TeamNowActions; the Work sheet offers Refresh only.",
+          "gates": [
+            "Why unfolded"
+          ],
+          "destructive": false,
+          "file": "lib/ui/widgets/team_now_line_view.dart"
+        }
+      ],
+      "embeddedIn": [
+        "TeamConversationScreen",
+        "WorkSheet"
+      ],
+      "hostNotes": "Hosts: lib/ui/screens/chat/team_conversation_view.dart:1258 (keyPrefix team-conversation) and lib/ui/screens/team/work_sheet.dart:392 (keyPrefix team-work-sheet)."
+    },
+    {
+      "id": "team-projects",
+      "title": "AI Team",
+      "kind": "screen",
+      "file": "lib/ui/screens/team/projects/team_projects_screen.dart",
+      "widget": "TeamProjectsScreen",
+      "presentedBy": [],
+      "line": 13,
+      "purpose": "Urgency ordered projects with pending decisions, adaptive project detail and task panes. Explicit simulated-data subtitle.",
+      "reachedFrom": [
+        {
+          "page": "team-project-demo",
+          "element": "team-project-demo-projects"
+        }
+      ],
+      "gates": [
+        "Project lifecycle capability; Phase A fixture is explicitly simulated"
+      ],
+      "elements": [
+        {
+          "id": "team-projects-new",
+          "type": "button",
+          "label": "New project",
+          "key": null,
+          "line": 13,
+          "action": "navigate",
+          "target": "team-project-new",
+          "targetWidget": null,
+          "effect": "",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-projects-quick",
+          "type": "button",
+          "label": "Quick task",
+          "key": null,
+          "line": 13,
+          "action": "navigate",
+          "target": "team-project-quick",
+          "targetWidget": null,
+          "effect": "",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-projects-roles",
+          "type": "button",
+          "label": "Roles and agents",
+          "key": null,
+          "line": 13,
+          "action": "navigate",
+          "target": "team-project-roles",
+          "targetWidget": null,
+          "effect": "",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-projects-open",
+          "type": "button",
+          "label": "Open project",
+          "key": null,
+          "line": 13,
+          "action": "navigate",
+          "target": "team-project-overview",
+          "targetWidget": null,
+          "effect": "",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-projects-answer",
+          "type": "button",
+          "label": "Answer decision",
+          "key": null,
+          "line": 13,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Persists the answer through a revision checked project command.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-projects-defaults",
+          "type": "button",
+          "label": "Team defaults",
+          "key": null,
+          "line": 13,
+          "action": "open-sheet",
+          "target": "team-project-defaults",
+          "targetWidget": null,
+          "effect": "Edits stored defaults; new projects still require explicit mode and budget choices.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-projects-leave-demo",
+          "type": "button",
+          "label": "Leave demo",
+          "key": null,
+          "line": 13,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Leaves the profile simulator and keeps projects for next time; unavailable in isolated preview.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "team-project-demo",
+      "title": "AI Team demo",
+      "kind": "screen",
+      "file": "lib/ui/screens/team/project_demo_screen.dart",
+      "widget": "TeamProjectDemoScreen",
+      "presentedBy": [],
+      "line": 13,
+      "purpose": "Isolated persistent simulator available without a saved server; retry retains local project data.",
+      "reachedFrom": [
+        {
+          "page": "demo",
+          "element": "demo-team-projects"
+        }
+      ],
+      "gates": [
+        "Project lifecycle capability; Phase A fixture is explicitly simulated"
+      ],
+      "elements": [
+        {
+          "id": "team-project-demo-projects",
+          "type": "button",
+          "label": "Project workspace",
+          "key": null,
+          "line": 13,
+          "action": "navigate",
+          "target": "team-projects",
+          "targetWidget": null,
+          "effect": "",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-project-demo-retry",
+          "type": "button",
+          "label": "Try again",
+          "key": null,
+          "line": 13,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Loads the same isolated project workspace after closing the previous owner.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "team-project-overview",
+      "title": "Project overview",
+      "kind": "screen",
+      "file": "lib/ui/screens/team/projects/team_projects_screen.dart",
+      "widget": "TeamProjectOverview",
+      "presentedBy": [],
+      "line": 76,
+      "purpose": "Living spec, milestones, decisions, lanes, usage, dev merge queue and digest; all writes use expected revisions.",
+      "reachedFrom": [
+        {
+          "page": "team-projects",
+          "element": "team-projects-open"
+        }
+      ],
+      "gates": [
+        "Project lifecycle capability; Phase A fixture is explicitly simulated"
+      ],
+      "elements": [
+        {
+          "id": "team-project-overview-spec",
+          "type": "button",
+          "label": "Spec",
+          "key": null,
+          "line": 76,
+          "action": "navigate",
+          "target": "team-project-spec",
+          "targetWidget": null,
+          "effect": "",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-project-overview-plan",
+          "type": "button",
+          "label": "Plan",
+          "key": null,
+          "line": 76,
+          "action": "navigate",
+          "target": "team-project-plan",
+          "targetWidget": null,
+          "effect": "",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-project-overview-board",
+          "type": "button",
+          "label": "Board",
+          "key": null,
+          "line": 76,
+          "action": "navigate",
+          "target": "team-project-board",
+          "targetWidget": null,
+          "effect": "",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-project-overview-timeline",
+          "type": "button",
+          "label": "Timeline",
+          "key": null,
+          "line": 76,
+          "action": "navigate",
+          "target": "team-project-timeline",
+          "targetWidget": null,
+          "effect": "",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-project-overview-servers",
+          "type": "button",
+          "label": "Servers",
+          "key": null,
+          "line": 76,
+          "action": "navigate",
+          "target": "team-project-servers",
+          "targetWidget": null,
+          "effect": "",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-project-overview-settings",
+          "type": "button",
+          "label": "Settings",
+          "key": null,
+          "line": 76,
+          "action": "navigate",
+          "target": "team-project-settings",
+          "targetWidget": null,
+          "effect": "",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-project-overview-task",
+          "type": "button",
+          "label": "Open task",
+          "key": null,
+          "line": 76,
+          "action": "navigate",
+          "target": "team-project-conversation",
+          "targetWidget": null,
+          "effect": "",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-project-overview-digest",
+          "type": "button",
+          "label": "Mark read",
+          "key": null,
+          "line": 76,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Persists last-seen digest time.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-project-overview-answer",
+          "type": "button",
+          "label": "Answer",
+          "key": null,
+          "line": 76,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Resolves a pending question.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-project-overview-accept",
+          "type": "button",
+          "label": "Accept milestone",
+          "key": null,
+          "line": 76,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Records explicit milestone acceptance.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-project-overview-merge",
+          "type": "button",
+          "label": "Process dev queue",
+          "key": null,
+          "line": 76,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Processes selected repository dev queue with checks; never writes main.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-project-overview-pause",
+          "type": "button",
+          "label": "Pause or resume",
+          "key": null,
+          "line": 76,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Pauses or resumes eligible project work.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-project-overview-advance",
+          "type": "button",
+          "label": "Advance demo",
+          "key": null,
+          "line": 76,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Advances simulated work only.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-project-overview-stop",
+          "type": "button",
+          "label": "Stop project",
+          "key": null,
+          "line": 76,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Confirms cancellation before stopping eligible work.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "team-project-board",
+      "title": "Board and graph",
+      "kind": "screen",
+      "file": "lib/ui/screens/team/projects/screen/board_timeline.dart",
+      "widget": "TeamProjectBoard",
+      "presentedBy": [],
+      "line": 3,
+      "purpose": "Filters task board and dependency graph by milestone, repo and server.",
+      "reachedFrom": [
+        {
+          "page": "team-project-overview",
+          "element": "team-project-overview-board"
+        }
+      ],
+      "gates": [
+        "Project lifecycle capability; Phase A fixture is explicitly simulated"
+      ],
+      "elements": [
+        {
+          "id": "team-project-board-filter",
+          "type": "button",
+          "label": "Change view or filter",
+          "key": null,
+          "line": 533,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Changes local view selection.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-project-board-task",
+          "type": "button",
+          "label": "Open task",
+          "key": null,
+          "line": 533,
+          "action": "navigate",
+          "target": "team-project-conversation",
+          "targetWidget": null,
+          "effect": "",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "team-project-timeline",
+      "title": "Timeline",
+      "kind": "screen",
+      "file": "lib/ui/screens/team/projects/screen/board_timeline.dart",
+      "widget": "TeamProjectTimeline",
+      "presentedBy": [],
+      "line": 180,
+      "purpose": "Groups persisted project events by day with decision and merge filters.",
+      "reachedFrom": [
+        {
+          "page": "team-project-overview",
+          "element": "team-project-overview-timeline"
+        }
+      ],
+      "gates": [
+        "Project lifecycle capability; Phase A fixture is explicitly simulated"
+      ],
+      "elements": [
+        {
+          "id": "team-project-timeline-filter",
+          "type": "button",
+          "label": "Change view or filter",
+          "key": null,
+          "line": 446,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Changes local view selection.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "team-project-servers",
+      "title": "Servers and placement",
+      "kind": "screen",
+      "file": "lib/ui/screens/team/projects/screen/servers_card.dart",
+      "widget": "TeamProjectServers",
+      "presentedBy": [],
+      "line": 3,
+      "purpose": "Shows simulated server capacity and moves eligible work with branch availability guards.",
+      "reachedFrom": [
+        {
+          "page": "team-project-overview",
+          "element": "team-project-overview-servers"
+        }
+      ],
+      "gates": [
+        "Project lifecycle capability; Phase A fixture is explicitly simulated"
+      ],
+      "elements": [
+        {
+          "id": "team-project-servers-filter",
+          "type": "button",
+          "label": "Change view or filter",
+          "key": null,
+          "line": 453,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Changes local view selection.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-project-servers-move",
+          "type": "button",
+          "label": "Move task",
+          "key": null,
+          "line": 453,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Requests destination placement with revision and shared-remote validation.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "team-project-conversation",
+      "title": "Task conversation",
+      "kind": "screen",
+      "file": "lib/ui/screens/team/projects/team_project_conversation.dart",
+      "widget": "TeamProjectConversation",
+      "presentedBy": [],
+      "line": 10,
+      "purpose": "Editable plan and phase review, findings selection, fix/recheck, diffs, guarded promotion and task-scoped composer.",
+      "reachedFrom": [
+        {
+          "page": "team-project-overview",
+          "element": "team-project-overview-task"
+        }
+      ],
+      "gates": [
+        "Project lifecycle capability; Phase A fixture is explicitly simulated"
+      ],
+      "elements": [
+        {
+          "id": "team-project-conversation-send",
+          "type": "button",
+          "label": "Send message",
+          "key": null,
+          "line": 10,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Persists a task message; separate drafts survive task switches.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-project-conversation-approve",
+          "type": "button",
+          "label": "Approve plan",
+          "key": null,
+          "line": 10,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Approves only the reviewed plan revision.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-project-conversation-fix",
+          "type": "button",
+          "label": "Fix selected",
+          "key": null,
+          "line": 10,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Requests fixes only for selected open findings.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-project-conversation-recheck",
+          "type": "button",
+          "label": "Re-check",
+          "key": null,
+          "line": 10,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Runs simulated verification again.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-project-conversation-ignore",
+          "type": "button",
+          "label": "Ignore finding",
+          "key": null,
+          "line": 10,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Requires a written reason for one selected finding.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-project-conversation-promote",
+          "type": "button",
+          "label": "Promote dev to main",
+          "key": null,
+          "line": 10,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Requires confirmation bound to the displayed dev and main commits.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-project-conversation-pause",
+          "type": "button",
+          "label": "Pause or resume",
+          "key": null,
+          "line": 10,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Changes eligible task state.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-project-conversation-stop",
+          "type": "button",
+          "label": "Stop task",
+          "key": null,
+          "line": 10,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Confirms before cancelling eligible task work.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "team-project-conversation-resolve-conflict",
+          "type": "button",
+          "label": "Resolve with an agent or resolve manually",
+          "key": null,
+          "line": 10,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Resolves only the selected merge item; manual work remains waiting until re-check.",
+          "gates": [
+            "Explicit simulated workspace for simulation controls"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-project-conversation-simulate-manual",
+          "type": "button",
+          "label": "Simulate a manual commit",
+          "key": null,
+          "line": 10,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Fixture-only local simulation records and preserves the new dev commit.",
+          "gates": [
+            "Explicit simulated workspace for simulation controls"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-project-conversation-simulate-conflict",
+          "type": "button",
+          "label": "Simulate a conflict",
+          "key": null,
+          "line": 10,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Fixture-only local simulation blocks the selected queue item.",
+          "gates": [
+            "Explicit simulated workspace for simulation controls"
+          ],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "team-migration",
+      "title": "AI Team has changed",
+      "kind": "screen",
+      "file": "lib/ui/screens/team/team_migration.dart",
+      "widget": "TeamMigrationScreen",
+      "presentedBy": [],
+      "line": 1,
+      "purpose": "One screen for a phone whose old Gas City team stayed on after the update: says AI Team changed and the old team only takes quick tasks, and offers the switch, keeping the old team, or the project demo.",
+      "reachedFrom": [
+        {
+          "page": "team-home",
+          "element": "team-home-refresh"
+        }
+      ],
+      "gates": [
+        "TeamPage shows it in place of the old team's home until the person keeps the old team (oc.teamMigrationKept.<profileId>); the old team's menu reopens it"
+      ],
+      "elements": [
+        {
+          "id": "team-migration-switch",
+          "type": "button",
+          "label": "Switch to the new AI Team on this phone",
+          "key": "team-migration-switch",
+          "line": 1,
+          "action": "open-sheet",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Opens the phone's one-tap setup flow (PhoneTeamSetup.run) in TeamPhoneSetupScreen, a framed sheet listed under notPages.",
+          "gates": [
+            "an old (non-phone-engine) team is on and this phone has an in-app server"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-migration-keep",
+          "type": "button",
+          "label": "Keep the old team for now",
+          "key": "team-migration-keep",
+          "line": 1,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Remembers the choice for this server and shows the old team.",
+          "gates": [
+            "an old (non-phone-engine) team is on and this phone has an in-app server"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "team-migration-demo",
+          "type": "button",
+          "label": "Try AI Team demo",
+          "key": "team-migration-demo",
+          "line": 1,
+          "action": "navigate",
+          "target": "team-projects",
+          "targetWidget": null,
+          "effect": "Opens the isolated project demo so project screens stay reachable.",
+          "gates": [
+            "an old (non-phone-engine) team is on and this phone has an in-app server"
+          ],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "team-rig",
+      "title": "<project>",
+      "kind": "page",
+      "file": "lib/ui/screens/team/team_rig_screen.dart",
+      "widget": "TeamRigScreen",
+      "presentedBy": [
+        "openTeamRig"
+      ],
+      "line": 37,
+      "purpose": "One project on the computer's team: pause or resume it, delete it from the team (folder and files stay), and switch its scheduled jobs on or off.",
+      "reachedFrom": [],
+      "gates": [
+        "controlProject",
+        "controlProjectRemove",
+        "scheduledJobs",
+        "controlScheduledJobs"
+      ],
+      "elements": [
+        {
+          "type": "row",
+          "key": null,
+          "targetWidget": null,
+          "target": null,
+          "gates": [],
+          "destructive": false,
+          "id": "team-rig-pause",
+          "label": "Pause project <name> | Resume project <name>",
+          "file": "lib/ui/screens/team/team_rig_screen.dart",
+          "line": 96,
+          "action": "confirm",
+          "effect": "Pause asks first and stops the team working on it; Resume is one tap."
+        },
+        {
+          "type": "row",
+          "key": null,
+          "targetWidget": null,
+          "target": null,
+          "gates": [],
+          "destructive": true,
+          "id": "team-rig-delete",
+          "label": "Delete project <name>",
+          "file": "lib/ui/screens/team/team_rig_screen.dart",
+          "line": 111,
+          "action": "confirm",
+          "effect": "Asks first, then removes the project from the team; its folder and files stay."
+        }
+      ]
+    }
+  ],
+  "notPages": [
+    {
+      "file": "lib/ui/screens/team/projects/screen/board_timeline.dart",
+      "reason": "Part file of lib/ui/screens/team/projects/team_projects_screen.dart (same screen, same library): its elements are listed under that screen's ledger entries; no separate surface."
+    },
+    {
+      "file": "lib/ui/screens/team/projects/screen/overview.dart",
+      "reason": "Part file of lib/ui/screens/team/projects/team_projects_screen.dart (same screen, same library): its elements are listed under that screen's ledger entries; no separate surface."
+    },
+    {
+      "file": "lib/ui/screens/team/projects/screen/overview_helpers.dart",
+      "reason": "Part file of lib/ui/screens/team/projects/team_projects_screen.dart (same screen, same library): its elements are listed under that screen's ledger entries; no separate surface."
+    },
+    {
+      "file": "lib/ui/screens/team/projects/screen/servers_card.dart",
+      "reason": "Part file of lib/ui/screens/team/projects/team_projects_screen.dart (same screen, same library): its elements are listed under that screen's ledger entries; no separate surface."
+    },
+    {
+      "file": "lib/ui/screens/team/projects/team_digest.dart",
+      "reason": "Pure function (teamDigestEvents) choosing which timeline rows 'Since you were away' lists; no surface and no interactive element."
+    },
+    {
+      "file": "lib/ui/screens/team/projects/team_refusal.dart",
+      "reason": "Pure mapping from a refused project command's code to plain words, a way forward and Details text; no surface and no interactive element."
+    },
+    {
+      "file": "lib/ui/screens/team/projects/team_status_words.dart",
+      "reason": "Pure functions (teamProgressWords, teamPlanningMinutes) turning project task counts and planner timestamps into the Tasks line and the slow-planning threshold; no surface and no interactive element."
+    },
+    {
+      "file": "lib/ui/screens/team/policy_block.dart",
+      "reason": "TeamPolicyBlock is a read-only rendering block (supervision line + boundary chips) embedded in the run Overview (run_screen.dart:775) only when `controller.policy != null`; no surface and no interactive element."
+    },
+    {
+      "file": "lib/ui/screens/team/team_states.dart",
+      "reason": "Shared helper (design standard \u00a73, \u00a74), not a page: teamScreenState/teamScreenLoading/teamScreenFailed/teamStatusLine render the AI Team screens' connecting/error/stale states and one status line; its retry buttons are recorded as elements of the host pages (team-home, team-run, team-agent, team-agents) with `file` set here."
+    },
+    {
+      "file": "lib/ui/screens/team/team_needs_you.dart",
+      "reason": "Embedded blocks, not pages of their own: TeamNeedsYouCard (one question as a request block) is shown on team-home, where it is also its task's row, and on team-run-overview-tab (run_screen.dart:780); TeamGateRow (a question whose task is not listed) is a row of team-home's one list. Both open the Gate sheet."
+    },
+    {
+      "file": "lib/ui/widgets/team_moments.dart",
+      "reason": "Embedded moments, no surface and no interactive element (motion slice D, 2026-09-25): TeamMergedCelebration heads team-run-overview-tab (run_screen.dart), the first time a merged task is seen, remembered per profile under oc.orchestration.{profileId}.celebrated; TeamNeedsYouLabel is the 'Needs you' heading on team-home and team-run-overview-tab, with an agent that waves once. Both drawings are decorative (excluded from semantics)."
+    },
+    {
+      "file": "lib/ui/kit/scenes/team_scenes.dart",
+      "reason": "Drawings (KitScene, design standard \u00a710), not pages: the AI Team's cast (board, planning, waking, merged, nudge, rest, idle) shown on team-home (no tasks, Needs you, the planning card, the host starting), team-run-overview-tab, team-agents (no agents), embedded-team-card (Nothing running) and the in-app and Termux AI Team sections while the team starts."
+    },
+    {
+      "file": "lib/ui/screens/team_conversation/team_conversation.dart",
+      "reason": "The routing API for the task conversation, not a page of its own: TeamConversation.open/start push TeamConversationScreen (team-conversation, chat/team_conversation_view.dart). TeamTaskConversationRow (the Overview's 'Open conversation' row) is recorded as team-run-overview-open-conversation on team-run-overview-tab; TeamAgentTranscript and TeamOpenConversationRow are re-exports of chat/team_conversation_view.dart (see team-conversation's own elements and team-agent-output)."
+    },
+    {
+      "file": "lib/ui/screens/team/team_page.dart",
+      "reason": "TeamPage/openTeamPage: the one AI Team route (P3.4). No surface of its own: it shows team-home while the connected server's team is on and team-intro while it is off, following the connection, plus a bare loading page for the frame between turning on and the team starting."
+    },
+    {
+      "file": "lib/ui/screens/team/projects/team_merge_flow.dart",
+      "reason": "Helper, not a page: confirmAndMergeToDev and confirmAndPromote open the kit confirm sheet (with progress) and write the receipt row on the project overview and task page that call them."
+    },
+    {
+      "file": "lib/ui/screens/team/projects/team_execution_gate.dart",
+      "reason": "Helper, not a page: TeamExecutionGate decides whether a project action may start work and shows the one-line blocked state with its fix; it is embedded in the project pages that use it."
+    },
+    {
+      "file": "lib/ui/screens/team/team_phone_setup_screen.dart",
+      "reason": "The turn-on flow is a framed sheet opened from the AI Team page, Team settings and the Work strip (target team-phone-setup); its steps and Details are not a separate destination."
+    }
+  ],
+  "notes": [
+    "Area visibility: the whole AI Team area hangs off `ConnectionController.orchestration` (lib/state/connection.dart:712). `_syncOrchestration` (connection.dart:746-770) builds the OrchestrationController only when the connected `ServerProfile.orchestration` config is non-null and `!isIsolated`. Entry points: TeamCard in WorkspaceScreen (workspace_screen.dart:619-625 -> _openTeamHome:854), team deep links/notifications (lib/main.dart:877-903), ActivityScreen gate / blocked-agent tiles (activity_screen.dart:861, 926) and the gate sheet (gate_sheet.dart:79, 88).",
+    "Two different classes are both named TeamReceiptChip: lib/ui/widgets/team_receipt.dart:101 (gate rows, `onOpen`) and lib/ui/widgets/team_controls.dart:51 (control receipts, `onRetry`). team_home_screen.dart and activity_screen.dart import the former; run_screen.dart, agent_screen.dart and team_cycle_strip.dart the latter.",
+    "team_cycle_strip.dart:345 shows a control TeamReceiptChip without onRetry (no button) while `receipt != null && !receipt.isSettled`; not interactive.",
+    "run_screen.dart _NeedsYouCard (1129) and agent_screen.dart _NeedsYou (key team-agent-gate, agent_screen.dart:325) are read-only: they say where to answer and have no tap target.",
+    "ProductErrorState 'Try again' / 'Report a bug' and ProductEmptyState's action button live in lib/ui/widgets/product_states.dart (area a-shell); recorded on the team pages with `file` set. openBugReport's target page is not resolved here.",
+    "Confirm sheets are rendered by showConfirmSheet (lib/ui/widgets/confirm_sheet.dart, area a-shell) via confirmTeamControl (team_controls.dart:275); the cancel label is always 'Keep going' (teamUiControlKeep); confirm buttons are destructive-styled.",
+    "TeamPlanningCard (start_run_sheet.dart:463), TeamMergeSection (merge_section.dart), WorkGraph (work_graph.dart), showWorkSheet, showGateSheet, showStartRunSheet and showTeamHostDetailsSheet belong to i2; referenced by targetWidget only. Target ids used: start-run-sheet, gate-sheet, work-sheet, team-host-details-sheet.",
+    "A TeamLinkKind.gate deep link goes to ActivityScreen(initialTeamGateId) (lib/main.dart:881-888), not to a team screen.",
+    "team-agents (team_agents_screen.dart) added for the aiteam-redesign-2026-09-24 merge; its RefreshIndicator (team_agents_screen.dart:177, onRefresh -> _refresh()) is left out of elements: unlike team-home/team-run/team-agent it has no app-bar Refresh icon-button, so pulling to refresh may be the only way to force a refresh outside of a stale/failed state. Flag for gesture-audit.md / a product decision rather than recording an unanswerable gesture-audit row.",
+    "team-home, team-run and team-agent's error/loading states are recorded elsewhere in this file with `file: lib/ui/widgets/product_states.dart` (ProductErrorState/ProductEmptyState); their code now goes through team_states.dart's teamScreenState instead (see its docstring: \"they now come from here\"). Left as recorded (not this task's scope); team-agents, added after that refactor, is recorded against team_states.dart directly.",
+    "team-board (team_board_screen.dart), added with the board (docs/design/team-board-2026-09-26.md): its KitRefresh.onRefresh -> _refresh() on every column (team_board_screen.dart:640) and on the empty state (line 519) is left out of elements for the same reason as team-agents: no app-bar Refresh icon-button, so pulling to refresh may be the only way to force a refresh outside of the not-answering state (which has 'Try again', team-board-retry). Flag for gesture-audit.md / a product decision rather than recording an unanswerable gesture-audit row.",
+    "TeamHomeScreen.onOpenRun falls back to TeamConversation.open (P0.3, 2026-09-26); only the conversation's own team-page door passes it (to pop back to the same task). onOpenAgent is still never passed."
+  ]
+}

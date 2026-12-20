@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated with native/tools/strings/translate; English is the source. -->
+<resources>
+    <string name="agentsTileInstalling">Instalando…</string>
+    <string name="agentsHelperNotConnected">Os agentes do celular não estão conectados.</string>
+    <string name="agentsHelperNotStarted">Os agentes do celular não estão conectados: o assistente dos agentes não iniciou.</string>
+    <string name="agentsHelperNoAnswer">Os agentes do celular não estão conectados: o assistente dos agentes não respondeu.</string>
+    <string name="agentsHelperKeyRefused">Os agentes do celular não estão conectados: o assistente dos agentes não aceitou a chave deste app.</string>
+    <string name="agentsHelperKeyUnreadable">Os agentes do celular não estão conectados: este celular não conseguiu ler a chave do assistente dos agentes.</string>
+    <string name="agentsHelperNoLinux">Os agentes do celular não estão conectados: o Linux integrado deste celular não está configurado.</string>
+    <string name="agentsTabsLabel">Onde os agentes rodam</string>
+    <string name="agentsTabComputers">Em computadores</string>
+    <string name="agentsPhoneReady">Este celular está pronto</string>
+    <string name="agentsPhoneReadyDetails">Este celular está pronto · %1$s · Android %2$s</string>
+    <string name="agentsCheckAgain">Atualizar</string>
+    <string name="agentsAddComputerLine">Use o Claude Code ou o Pi em um computador que rode o Paseo.</string>
+    <string name="agentsComputerLooking">Procurando agentes neste computador…</string>
+    <string name="agentsComputerReadFailed">Não foi possível ler os agentes deste computador. Puxe para baixo para tentar de novo.</string>
+    <string name="agentsNewChat">Nova conversa</string>
+    <string name="agentsNewChatWith">Nova conversa com %1$s</string>
+    <string name="agentsConversationsStored">Copiar uma conversa para outro agente</string>
+    <string name="agentsConversationsStoredOn">Copiar uma conversa de %1$s</string>
+    <string name="agentsHostAccount">Conta do host: %1$s</string>
+    <string name="agentsHelperUpdateRequired">Os agentes do celular não estão conectados: o auxiliar de agentes está ausente ou é antigo demais para rodar.</string>
+    <string name="agentsHelperUpdateAction">Atualizar o auxiliar de agentes</string>
+    <string name="agentsInstallFailedDownload">Não foi possível instalar %1$s: o download não terminou. Verifique a conexão e tente novamente.</string>
+    <string name="agentsInstallFailedChecksum">Não foi possível instalar %1$s: o que foi baixado não era o arquivo que o app espera, então foi descartado. Tente novamente.</string>
+    <string name="agentsInstallFailedStorage">Não foi possível instalar %1$s: este celular está com pouco espaço. Libere espaço e tente novamente.</string>
+    <string name="agentsInstallFailedVersion">Não foi possível instalar %1$s: a versão recebida não é a que o app espera. Tente novamente.</string>
+    <string name="agentsInstallFailedUnknown">Não foi possível instalar %1$s. Tente novamente; os Detalhes mostram o que o celular informou.</string>
+    <string name="agentsInstallInterruptedNow">A instalação de %1$s foi interrompida antes de terminar. Tente novamente para continuar.</string>
+    <string name="agentsInstallFailedVersionOther">Não foi possível instalar %1$s: o download diz ser a versão %2$s, e este app funciona com a %3$s. Tentar novamente não muda isso; uma atualização deste app muda.</string>
+    <string name="agentsInstallFailedNotStarted">%1$s foi baixado, mas não iniciou neste celular, então não foi possível verificar a versão. Tente novamente; se acontecer de novo, os Detalhes mostram o que o celular informou.</string>
+    <string name="agentsInstallFailedWithdrawn">Não foi possível instalar %1$s: a versão %2$s, a que este app instala, não está mais disponível para download. Tentar novamente não muda isso; uma atualização deste app muda.</string>
+    <string name="agentsStateSignInUnchecked">Instalado, mas este app ainda não consegue verificar o login dele</string>
+    <string name="agentsSignInUncheckedBody">Ainda não dá para usá-lo em conversas. Você pode removê-lo.</string>
+    <string name="agentsStateSetUpAtFirstUse">Instalado. Configure na primeira vez que usar.</string>
+    <string name="agentsChipSetUp">Configurar</string>
+    <string name="agentsSetUpAction">Configurar o %1$s</string>
+    <string name="agentsSetUpTypeAuth">Digite /auth e siga as etapas.</string>
+    <string name="agentsUpdateReading">verificando as atualizações dos seus agentes</string>
+    <string name="agentsUpdateWaitingBusy">a atualização de agentes espera seus agentes ficarem livres</string>
+    <string name="agentsUpdateWaitingSetup">a atualização de agentes espera a configuração do celular terminar</string>
+    <string name="agentsUpdateWaitingSwitch">a atualização de agentes espera a troca de servidor do celular terminar</string>
+    <string name="agentsUpdateWaitingMetered">a atualização de agentes espera o Wi-Fi</string>
+    <string name="agentsUpdateUpdating">atualizando %1$s</string>
+    <string name="agentsUpdateReadFailed">a atualização de agentes não conseguiu verificar seus agentes, ela tenta de novo quando o app abrir</string>
+    <string name="agentsUpdateRefused">a atualização de agentes não conseguiu começar, use Instalar no agente</string>
+    <string name="agentsUpdateUpdated">%1$s atualizado</string>
+    <string name="agentsUpdateNeedsSignIn">%1$s precisa que você entre</string>
+    <string name="agentsStateSignInNotConfirmed">Login não confirmado</string>
+    <string name="agentsSignInNotConfirmedBody">O app não conseguiu confirmar se o %1$s está com login feito. Verificar de novo pergunta ao %1$s agora.</string>
+    <string name="agentsCheckSignInAgain">Verificar %1$s de novo</string>
+</resources>

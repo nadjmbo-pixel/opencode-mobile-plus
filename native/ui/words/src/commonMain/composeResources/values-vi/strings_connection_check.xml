@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated with native/tools/strings/translate; English is the source. -->
+<resources>
+    <string name="connectionCheckAction">Kiểm tra kết nối</string>
+    <string name="connectionCheckTitle">Kiểm tra kết nối</string>
+    <string name="connectionCheckAgain">Làm mới</string>
+    <string name="connectionCheckAddress">Địa chỉ</string>
+    <string name="connectionCheckSignIn">Đăng nhập</string>
+    <string name="connectionCheckVersion">Phiên bản máy chủ</string>
+    <string name="connectionCheckLive">Cập nhật trực tiếp</string>
+    <string name="connectionCheckSpeed">Thời gian phản hồi</string>
+    <string name="connectionCheckWaiting">Đang chờ</string>
+    <string name="connectionCheckRunning">Đang kiểm tra…</string>
+    <string name="connectionCheckPassed">Đạt</string>
+    <string name="connectionCheckVersionValue">Phiên bản %1$s</string>
+    <string name="connectionCheckMillis">%1$s ms</string>
+    <string name="connectionCheckUnreachable">Không kết nối được với máy chủ. Hãy kiểm tra địa chỉ và xem máy chủ có đang chạy không.</string>
+    <string name="connectionCheckNotServer">Địa chỉ này không phản hồi như một máy chủ được hỗ trợ. Hãy kiểm tra địa chỉ.</string>
+    <string name="connectionCheckNeedsPassword">Hãy nhập lại mật khẩu hoặc mã thông báo của máy chủ đã lưu, rồi thử lại.</string>
+    <string name="connectionCheckPasswordRejected">Máy chủ từ chối thông tin đăng nhập đã lưu. Hãy cập nhật mật khẩu hoặc mã thông báo.</string>
+    <string name="connectionCheckUnsupported">Phiên bản máy chủ này không được hỗ trợ. Hãy cập nhật máy chủ.</string>
+    <string name="connectionCheckNotReady">Máy chủ có phản hồi nhưng chưa sẵn sàng. Hãy chờ một lát rồi kiểm tra lại.</string>
+    <string name="connectionCheckStreamUnchecked">Hãy kết nối máy chủ này để kiểm tra cập nhật trực tiếp.</string>
+    <string name="connectionCheckStreamConnecting">Kết nối trực tiếp vẫn đang kết nối lại. Hãy kiểm tra lại sau ít phút.</string>
+    <string name="connectionCheckStreamDown">Kết nối trực tiếp hiện tại đã mất. Hãy kết nối lại máy chủ này.</string>
+    <string name="connectionCheckSlow">%1$s ms — máy chủ phản hồi chậm. Hãy kiểm tra mạng hoặc tải của máy chủ.</string>
+    <string name="connectionCheckSkipped">Chưa kiểm tra vì bước trước đó cần bạn xử lý.</string>
+    <string name="connectionCheckTrust">Hãy xem lại độ tin cậy của kết nối máy chủ này trước khi kiểm tra lại.</string>
+    <string name="connectionCheckChanged">Máy chủ đã lưu đã thay đổi. Hãy đóng bước kiểm tra này và mở lại.</string>
+    <string name="connectionCheckOffline">Điện thoại này không có kết nối mạng. Hãy bật Wi-Fi hoặc dữ liệu di động, rồi kiểm tra lại.</string>
+    <string name="connectionCheckNameNotFound">Không tìm thấy tên máy chủ. Hãy kiểm tra lại chính tả của địa chỉ.</string>
+    <string name="connectionCheckTailnetName">Không tìm thấy tên Tailscale. Hãy kiểm tra xem Tailscale đã kết nối trên điện thoại này chưa, rồi kiểm tra lại.</string>
+    <string name="connectionCheckRefused">Máy tính đã phản hồi nhưng không có dịch vụ nào chấp nhận kết nối. Hãy khởi động máy chủ và kiểm tra cổng.</string>
+    <string name="connectionCheckNoRoute">Điện thoại này không thể kết nối tới địa chỉ đó. Hãy kiểm tra xem cả hai thiết bị có cùng mạng không.</string>
+    <string name="connectionCheckTailnetUnreachable">Không thể kết nối tới địa chỉ Tailscale này. Hãy kiểm tra xem Tailscale đã kết nối trên điện thoại này và trên máy tính chạy máy chủ chưa, và máy chủ có đang chạy không.</string>
+    <string name="connectionCheckTimedOut">Máy chủ không phản hồi kịp thời. Hãy kiểm tra xem máy tính đó có đang mở và trực tuyến không.</string>
+    <string name="connectionCheckReset">Kết nối bị ngắt trước khi máy chủ kịp phản hồi. Hãy kiểm tra lại.</string>
+    <string name="connectionCheckCertChanged">Chứng chỉ bảo mật của máy chủ không phải chứng chỉ đã tin cậy trước đó. Hãy chỉnh sửa máy chủ này để xem lại.</string>
+    <string name="connectionCheckCertExpired">Chứng chỉ bảo mật của máy chủ đã nằm ngoài thời hạn hiệu lực. Hãy gia hạn hoặc kiểm tra ngày giờ trên điện thoại này.</string>
+    <string name="connectionCheckCertUntrusted">Điện thoại này không tin cậy chứng chỉ bảo mật của máy chủ. Hãy chỉnh sửa máy chủ này để xem lại.</string>
+    <string name="connectionCheckHostNotAllowed">Máy chủ không cho phép tên địa chỉ này. Hãy thêm tên đó vào danh sách máy chủ được phép.</string>
+    <string name="connectionCheckForbidden">Máy chủ đã từ chối tài khoản này. Hãy kiểm tra mật khẩu hoặc mã thông báo đã lưu.</string>
+    <string name="serverDetailsConnection">Kết nối</string>
+    <string name="serverDetailsNotChecked">Chưa kiểm tra</string>
+    <string name="serverDetailsHealthy">Kết nối được</string>
+    <string name="serverDetailsLastChecked">Kiểm tra lần cuối</string>
+</resources>

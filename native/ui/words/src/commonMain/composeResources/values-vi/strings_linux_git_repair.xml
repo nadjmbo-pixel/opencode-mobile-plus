@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated with native/tools/strings/translate; English is the source. -->
+<resources>
+    <string name="linuxGitRepairAction">Sửa lịch sử dự án bị hỏng</string>
+    <string name="linuxGitRepairWorking">Đang sửa lịch sử dự án…</string>
+    <string name="linuxGitRepairHealthy">Lịch sử của dự án này đọc được bình thường. Không có gì cần sửa.</string>
+    <plurals name="linuxGitRepairRestored">
+        <item quantity="other">Đã khôi phục %1$d tệp lịch sử. Dự án đọc được bình thường trở lại.</item>
+    </plurals>
+    <string name="linuxGitRepairMissing">Không khôi phục được một phần lịch sử. Hãy sao chép lại dự án hoặc khôi phục từ bản sao lưu.</string>
+    <string name="linuxGitRepairNotProject">Chỉ những dự án trong thư mục dự án của điện thoại này mới sửa được ở đây.</string>
+    <string name="linuxGitRepairFailed">Điện thoại không thể hoàn tất việc sửa lịch sử. Hãy thử lại.</string>
+    <string name="linuxGitRepairDetailLocal">Khôi phục các tệp lịch sử từ những bản sao bên trong dự án này. Các tệp dự án của bạn được giữ nguyên.</string>
+</resources>

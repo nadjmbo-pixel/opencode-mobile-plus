@@ -1,0 +1,22 @@
+<resources>
+    <string name="voiceNativeDetect">Detect from speech</string>
+    <string name="voiceNativeSizeMb">%1$d\u00A0MB</string>
+    <string name="voiceNativePhoneEngine">Voice typing asks Android to recognise speech on the phone itself (Android 12 and later), with offline recognition preferred; Android's own privacy terms for that service apply. Phones without it don't show the mic. This version doesn't use the speech models below yet.</string>
+    <string name="voiceNativeNaturalNeedsEngine">Needs the offline speech engine, which this version does not include yet.</string>
+    <string name="voiceNativeSettingsAction">Voice settings</string>
+    <string name="voiceNativeStoppedAfterPause">Stopped after a pause. Your words are in the box.</string>
+    <string name="voiceNativeNoRecognizer">This phone has no speech recognition service. Turn one on in Android settings, then try again.</string>
+    <string name="voiceNativeReadAloud">Read aloud</string>
+    <string name="voiceNativePartial">Downloaded %1$s of %2$s</string>
+    <string name="voiceNativePhoneRecognizer">Phone speech recognition</string>
+    <string name="kitVoiceDiscard">Discard recording</string>
+    <string name="kitVoiceUseWords">Put the words in the message box</string>
+    <string name="kitVoiceSendSpoken">Send what you said</string>
+    <string name="kitVoiceListeningFor">Listening, %1$s</string>
+    <string name="voiceNativeStopOnPauseTitle">Stop when I stop talking</string>
+    <string name="voiceNativeStopOnPauseDetail">Stops after a pause and keeps your words in the box. Holding the mic isn't affected.</string>
+    <string name="voiceNativePauseLength">Pause length</string>
+    <string name="voiceNativePauseShort">1.5 s</string>
+    <string name="voiceNativePauseMedium">3 s</string>
+    <string name="voiceNativePauseLong">5 s</string>
+</resources>

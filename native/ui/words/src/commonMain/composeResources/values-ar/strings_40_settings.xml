@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings40_style_default">إعداد النمط الافتراضي</string>
+    <string name="settings40_reset_question">إعادة ضبط المظهر؟</string>
+    <string name="settings40_reset_body">إعادة ضبط الألوان والنمط والشكل والزجاج وحجم النص والحركة وتوهج الرد. تبقى محادثاتك ولغتك وخيارات الإشعارات كما هي.</string>
+    <string name="settings40_local_work">العمل غير المرسل على هذا الهاتف</string>
+    <string name="settings40_queue_title">المطالبات في الانتظار</string>
+    <string name="settings40_drafts_title">مسودات المحادثات</string>
+    <plurals name="settings40_storage_size">
+        <item quantity="zero">%1$d عناصر · %2$s</item>
+        <item quantity="one">عنصر واحد · %2$s</item>
+        <item quantity="two">عنصران · %2$s</item>
+        <item quantity="few">%1$d عناصر · %2$s</item>
+        <item quantity="many">%1$d عنصرًا · %2$s</item>
+        <item quantity="other">%1$d عنصر · %2$s</item>
+    </plurals>
+    <string name="settings40_storage_unknown">تعذّر قراءة هذا التخزين. تم الاحتفاظ بكل شيء.</string>
+    <string name="settings40_storage_reading">جارٍ قراءة التخزين المحلي…</string>
+    <string name="settings40_discard_queue">حذف المطالبات المنتظرة غير المرسلة</string>
+    <string name="settings40_discard_drafts">حذف مسودات المحادثات</string>
+    <string name="settings40_queue_keeps">يحذف المطالبات التي لم تُرسل مطلقًا. تبقى المطالبات التي تحمل علامة إرسال أو إيصال أمر للمراجعة.</string>
+    <string name="settings40_queue_empty">لا توجد مطالبات منتظرة لحذفها.</string>
+    <string name="settings40_drafts_empty">لا توجد مسودات محفوظة لحذفها.</string>
+    <string name="settings40_discard_working">جارٍ حذف المحتوى المحلي…</string>
+    <string name="settings40_queue_question">حذف المطالبات المنتظرة غير المرسلة؟</string>
+    <string name="settings40_drafts_question">حذف مسودات المحادثات؟</string>
+    <string name="settings40_drafts_body">يحذف الكلمات المحفوظة ومرفقات المسودات على هذا الهاتف. تُحدَّث المحادثات المفتوحة أيضًا. يمنع العمل الذي لا يزال يُرسل أو يُفحص الحذف. لا يمكن التراجع عن هذا.</string>
+    <string name="settings40_discard_failed">تعذّر إتمام الحذف. قد يمنع الحذفَ عملٌ جارٍ إرساله أو عملٌ غير مؤكد أو تخزين غير مقروء أو تغيير أثناء الحفظ. راجع الأعداد وحاول مجددًا.</string>
+    <plurals name="settings40_discard_done">
+        <item quantity="zero">تم حذف %1$d عناصر.</item>
+        <item quantity="one">تم حذف عنصر واحد.</item>
+        <item quantity="two">تم حذف عنصرين.</item>
+        <item quantity="few">تم حذف %1$d عناصر.</item>
+        <item quantity="many">تم حذف %1$d عنصرًا.</item>
+        <item quantity="other">تم حذف %1$d عنصر.</item>
+    </plurals>
+    <plurals name="settings40_discard_kept">
+        <item quantity="zero">تم حذف %1$d عناصر. مطالبات محفوظة للمراجعة: %2$d.</item>
+        <item quantity="one">تم حذف عنصر واحد. مطالبات محفوظة للمراجعة: %2$d.</item>
+        <item quantity="two">تم حذف عنصرين. مطالبات محفوظة للمراجعة: %2$d.</item>
+        <item quantity="few">تم حذف %1$d عناصر. مطالبات محفوظة للمراجعة: %2$d.</item>
+        <item quantity="many">تم حذف %1$d عنصرًا. مطالبات محفوظة للمراجعة: %2$d.</item>
+        <item quantity="other">تم حذف %1$d عنصر. مطالبات محفوظة للمراجعة: %2$d.</item>
+    </plurals>
+    <plurals name="settings40_discard_cleanup">
+        <item quantity="zero">تم حذف %1$d مسودات. تعذّر حذف بعض ملفات المرفقات. حاول حذف المسودات مجددًا للإكمال.</item>
+        <item quantity="one">تم حذف مسودة واحدة. تعذّر حذف بعض ملفات المرفقات. حاول حذف المسودات مجددًا للإكمال.</item>
+        <item quantity="two">تم حذف مسودتين. تعذّر حذف بعض ملفات المرفقات. حاول حذف المسودات مجددًا للإكمال.</item>
+        <item quantity="few">تم حذف %1$d مسودات. تعذّر حذف بعض ملفات المرفقات. حاول حذف المسودات مجددًا للإكمال.</item>
+        <item quantity="many">تم حذف %1$d مسودة. تعذّر حذف بعض ملفات المرفقات. حاول حذف المسودات مجددًا للإكمال.</item>
+        <item quantity="other">تم حذف %1$d مسودة. تعذّر حذف بعض ملفات المرفقات. حاول حذف المسودات مجددًا للإكمال.</item>
+    </plurals>
+    <string name="settings40_no_answers">لا توجد أسئلة على هذا الخادم تحتاج إلى إجابة بعد.</string>
+    <string name="settings40_answer_failed">لم تكتمل هذه الخطوة. قد تختلف إجابتك المحفوظة عن إعدادات أندرويد. راجع الإشعارات أو الاستمرار في التشغيل، ثم أعد المحاولة.</string>
+    <string name="settings40_held_action">احذفها أيضًا</string>
+    <string name="settings40_held_question">حذف المطالبات المحفوظة للمراجعة؟</string>
+    <string name="settings40_held_body">ربما وصلت إلى الخادم بالفعل. هذا يحذفها من هذا الهاتف فقط، ولن يُرسل شيء آخر.</string>
+    <plurals name="settings40_queue_held_body">
+        <item quantity="zero">ربما وصلت %1$d رسالة منها إلى الخادم بالفعل. الحذف يزيلها من هذا الهاتف فقط، ولن يُرسل أي شيء آخر.</item>
+        <item quantity="one">ربما وصلت رسالة واحدة منها إلى الخادم بالفعل. الحذف يزيلها من هذا الهاتف فقط، ولن يُرسل أي شيء آخر.</item>
+        <item quantity="two">ربما وصلت رسالتان منها إلى الخادم بالفعل. الحذف يزيلها من هذا الهاتف فقط، ولن يُرسل أي شيء آخر.</item>
+        <item quantity="few">ربما وصلت %1$d رسائل منها إلى الخادم بالفعل. الحذف يزيلها من هذا الهاتف فقط، ولن يُرسل أي شيء آخر.</item>
+        <item quantity="many">ربما وصلت %1$d رسالة منها إلى الخادم بالفعل. الحذف يزيلها من هذا الهاتف فقط، ولن يُرسل أي شيء آخر.</item>
+        <item quantity="other">ربما وصلت %1$d رسالة منها إلى الخادم بالفعل. الحذف يزيلها من هذا الهاتف فقط، ولن يُرسل أي شيء آخر.</item>
+    </plurals>
+</resources>

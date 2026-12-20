@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated with native/tools/strings/translate; English is the source. -->
+<resources>
+    <string name="stateDemoTryOffline">Essayer hors ligne</string>
+    <string name="stateDemoTitle">Démo hors ligne</string>
+    <string name="stateDemoDisclosure">Conversation simulée. Aucun serveur, fichier ni réglage enregistré n’est modifié. Quitter efface cette démo.</string>
+    <string name="stateDemoPrompt">Rends le message de bienvenue plus chaleureux.</string>
+    <string name="stateDemoReply">Je vais changer le message d’accueil dans welcome.txt, de «\u00A0%1$s\u00A0» à «\u00A0%2$s\u00A0».</string>
+    <string name="stateDemoAllowed">C’est fait. welcome.txt indique maintenant «\u00A0%1$s\u00A0».</string>
+    <string name="stateDemoDenied">D’accord, j’ai laissé welcome.txt tel quel.</string>
+    <string name="stateDemoBefore">Bonjour</string>
+    <string name="stateDemoAfter">Bienvenue à bord\u00A0!</string>
+    <string name="stateDemoMore">La démo s’arrête ici. Connectez un serveur pour travailler sur vos propres projets.</string>
+    <string name="stateDemoModel">Modèle d’exemple</string>
+    <string name="stateDemoReset">Réinitialiser la démo</string>
+    <string name="stateDemoLeave">Quitter la démo</string>
+    <string name="stateDemoOwn">Cette démo ne peut pas répondre à vos propres questions. Elle ne joue qu’un seul exemple : envoyez « %1$s » pour le voir. Pour poser vos propres questions, quittez la démo et configurez l’application pour de vrai.</string>
+</resources>

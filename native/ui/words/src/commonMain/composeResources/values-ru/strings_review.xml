@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated with native/tools/strings/translate; English is the source. -->
+<resources>
+    <string name="reviewTurnTitle">Изменения в этом ходе</string>
+    <string name="reviewOneFileUnavailable">Отменить один файл пока нельзя: этот сервер умеет отменять только с запроса. Выберите «Отменить всё» или «Отменить, начиная отсюда» на запросе.</string>
+    <string name="reviewNoDiff">Сервер не сообщил, какие строки изменились в этом файле.</string>
+    <string name="reviewFileGone">Этого файла больше нет в этих изменениях.</string>
+    <string name="reviewIncomplete">Не удалось прочитать старые сообщения, поэтому в списке могут быть не все файлы.</string>
+    <string name="reviewNoChangesBody">Агент не сообщил здесь об изменениях в файлах.</string>
+    <string name="reviewWaiting">Отмена ждёт вашей проверки. Сообщения после её запроса скрыты, пока вы не выберете.</string>
+    <string name="reviewUndoUnknown">Чтобы отменить всё, нужен запрос, с которого начались эти изменения, но его не удалось прочитать.</string>
+    <string name="reviewUndoUnavailable">Этот сервер не может отменять изменения с запроса.</string>
+    <string name="reviewToolEvidence">Только то, что агент этого чата изменил своими инструментами. Файлы, созданные командами, новые файлы, которые Git ещё не отслеживает, и изменения из других чатов здесь не показаны. «Не зафиксировано» показывает то, что Git видит в папке.</string>
+    <string name="reviewSendBackFailed">Не удалось добавить вашу заметку в сообщение. Повторите.</string>
+    <string name="reviewProjectNotGitTitle">Проект не в Git</string>
+    <string name="reviewProjectNotGitBody">Изменения можно показать только для проекта, который ведётся в Git. Начните отслеживать его на странице Git проекта, чтобы увидеть их здесь.</string>
+    <string name="reviewProjectOpenGit">Открыть страницу Git</string>
+</resources>

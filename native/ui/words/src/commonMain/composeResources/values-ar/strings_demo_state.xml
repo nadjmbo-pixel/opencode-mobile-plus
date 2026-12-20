@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stateDemoTryOffline">جرّب دون اتصال</string>
+    <string name="stateDemoTitle">تجربة دون اتصال</string>
+    <string name="stateDemoDisclosure">جلسة محاكاة. لا تتغير أي خوادم أو ملفات أو إعدادات محفوظة. تُنسى هذه التجربة عند مغادرتها.</string>
+    <string name="stateDemoPrompt">اجعل رسالة الترحيب أكثر ودًّا.</string>
+    <string name="stateDemoReply">سأغيّر التحية في welcome.txt من “%1$s” إلى “%2$s”.</string>
+    <string name="stateDemoAllowed">تم. أصبح welcome.txt يقول “%1$s”.</string>
+    <string name="stateDemoDenied">حسنًا، تركت welcome.txt كما هو.</string>
+    <string name="stateDemoBefore">مرحبًا</string>
+    <string name="stateDemoAfter">أهلًا بك معنا!</string>
+    <string name="stateDemoMore">هذه نهاية التجربة. اربط خادمًا لتعمل على مشاريعك.</string>
+    <string name="stateDemoModel">نموذج تجريبي</string>
+    <string name="stateDemoReset">إعادة التجربة</string>
+    <string name="stateDemoLeave">مغادرة التجربة</string>
+    <string name="stateDemoOwn">لا يمكن لهذه التجربة الإجابة عن أسئلتك الخاصة. فهي تعرض مثالًا واحدًا فقط: أرسل “%1$s” لرؤيته. لطرح أسئلتك الخاصة، غادر التجربة وأعدّ التطبيق للعمل الفعلي.</string>
+</resources>

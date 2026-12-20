@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated with native/tools/strings/translate; English is the source. -->
+<resources>
+    <string name="homeOpeningFailed">%1$s ne répond pas</string>
+    <string name="homeOpeningFailedBody">Vérifiez que le serveur est allumé et que ce téléphone peut l’atteindre, puis réessayez.</string>
+    <string name="homeWatchedServers">Serveurs surveillés</string>
+    <string name="homeInboxCount">Boîte de réception · %1$s</string>
+    <string name="homeSourcesFailed">Impossible de modifier les connexions de cette liste. Réessayez.</string>
+    <string name="homeWatchedOpenBody">Nous vérifierons que cette demande précise attend toujours sur ce serveur avant d’ouvrir sa conversation.</string>
+    <string name="homeWatchedOpenFailed">Cette demande n’a pas pu être ouverte. Actualisez les serveurs surveillés et réessayez.</string>
+    <string name="homeRefreshWatched">Actualiser les serveurs surveillés</string>
+    <string name="homeMonitorOff">Désactivée. Activez-la pour vérifier les demandes en attente de ce serveur.</string>
+    <string name="homeMonitorWaiting">En attente de la prochaine vérification</string>
+    <string name="homeMonitorChecking">Vérification des demandes en attente</string>
+    <string name="homeMonitorCurrent">Les demandes en attente sont à jour</string>
+    <string name="homeMonitorUnavailable">Ne répond pas. Ses demandes ne sont pas affichées.</string>
+    <string name="homeMonitorWifi">En attente du Wi-Fi</string>
+    <string name="homeMonitorPaused">Les vérifications sont suspendues tant que l’application et le service en arrière-plan sont arrêtés.</string>
+    <string name="homeNewBlockedBody">Les nouvelles conversations démarrent sur %1$s. Il ne répond pas encore, rien n’a donc été lancé.</string>
+    <string name="homeNewBlockedOpening">%1$s est encore en cours d’ouverture. Réessayez dans un instant.</string>
+    <string name="homePhoneOffStart">Démarrer OpenCode sur ce téléphone</string>
+    <string name="homePhoneOffTitle">OpenCode est arrêté sur ce téléphone</string>
+    <string name="homeNewWaitingOpening">Nouvelle conversation s’ouvre dès que %1$s répond.</string>
+    <string name="homeNewWaitingCancel">Annuler Nouvelle conversation</string>
+</resources>

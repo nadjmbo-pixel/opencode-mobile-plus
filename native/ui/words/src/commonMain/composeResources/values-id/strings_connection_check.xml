@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated with native/tools/strings/translate; English is the source. -->
+<resources>
+    <string name="connectionCheckAction">Periksa koneksi</string>
+    <string name="connectionCheckTitle">Pemeriksaan koneksi</string>
+    <string name="connectionCheckAgain">Muat ulang</string>
+    <string name="connectionCheckAddress">Alamat</string>
+    <string name="connectionCheckSignIn">Login</string>
+    <string name="connectionCheckVersion">Versi server</string>
+    <string name="connectionCheckLive">Pembaruan langsung</string>
+    <string name="connectionCheckSpeed">Waktu respons</string>
+    <string name="connectionCheckWaiting">Menunggu</string>
+    <string name="connectionCheckRunning">Memeriksa…</string>
+    <string name="connectionCheckPassed">Lolos</string>
+    <string name="connectionCheckVersionValue">Versi %1$s</string>
+    <string name="connectionCheckMillis">%1$s md</string>
+    <string name="connectionCheckUnreachable">Server tidak terjangkau. Periksa alamat dan pastikan server berjalan.</string>
+    <string name="connectionCheckNotServer">Alamat ini tidak menjawab sebagai server yang didukung. Periksa alamatnya.</string>
+    <string name="connectionCheckNeedsPassword">Masukkan lagi kata sandi atau token server tersimpan, lalu coba lagi.</string>
+    <string name="connectionCheckPasswordRejected">Server menolak data masuk yang tersimpan. Perbarui kata sandi atau token.</string>
+    <string name="connectionCheckUnsupported">Versi server ini tidak didukung. Perbarui server.</string>
+    <string name="connectionCheckNotReady">Server menjawab tetapi belum siap. Tunggu sebentar dan periksa lagi.</string>
+    <string name="connectionCheckStreamUnchecked">Sambungkan server ini untuk memeriksa pembaruan langsung.</string>
+    <string name="connectionCheckStreamConnecting">Koneksi langsung masih menyambung kembali. Periksa lagi sebentar lagi.</string>
+    <string name="connectionCheckStreamDown">Koneksi langsung yang ada terputus. Sambungkan kembali server ini.</string>
+    <string name="connectionCheckSlow">%1$s md — server merespons lambat. Periksa jaringan atau beban server.</string>
+    <string name="connectionCheckSkipped">Tidak diperiksa karena langkah sebelumnya perlu diperhatikan.</string>
+    <string name="connectionCheckTrust">Tinjau kepercayaan koneksi server ini sebelum memeriksa lagi.</string>
+    <string name="connectionCheckChanged">Server tersimpan berubah. Tutup pemeriksaan ini dan buka lagi.</string>
+    <string name="connectionCheckOffline">Ponsel ini tidak memiliki koneksi jaringan. Aktifkan Wi-Fi atau data seluler, lalu periksa lagi.</string>
+    <string name="connectionCheckNameNotFound">Nama server tidak ditemukan. Periksa ejaan alamatnya.</string>
+    <string name="connectionCheckTailnetName">Nama Tailscale tidak ditemukan. Pastikan Tailscale terhubung di ponsel ini, lalu periksa lagi.</string>
+    <string name="connectionCheckRefused">Komputer merespons, tetapi tidak ada yang menerima koneksi. Jalankan server dan periksa portnya.</string>
+    <string name="connectionCheckNoRoute">Ponsel ini tidak dapat menjangkau alamat tersebut. Pastikan kedua perangkat berada di jaringan yang sama.</string>
+    <string name="connectionCheckTailnetUnreachable">Tidak dapat menjangkau alamat Tailscale ini. Pastikan Tailscale terhubung di ponsel ini dan di komputer server, serta server sedang berjalan.</string>
+    <string name="connectionCheckTimedOut">Server tidak merespons tepat waktu. Pastikan komputernya menyala dan online.</string>
+    <string name="connectionCheckReset">Koneksi terputus sebelum server merespons. Periksa lagi.</string>
+    <string name="connectionCheckCertChanged">Sertifikat keamanan server berbeda dari yang dipercaya sebelumnya. Edit server ini dan tinjau kembali.</string>
+    <string name="connectionCheckCertExpired">Sertifikat keamanan server berada di luar masa berlakunya. Perbarui sertifikat, atau periksa tanggal di ponsel ini.</string>
+    <string name="connectionCheckCertUntrusted">Ponsel ini tidak memercayai sertifikat keamanan server. Edit server ini untuk meninjaunya.</string>
+    <string name="connectionCheckHostNotAllowed">Server tidak mengizinkan nama alamat ini. Tambahkan ke daftar host yang diizinkan di server.</string>
+    <string name="connectionCheckForbidden">Server menolak akun ini. Periksa kata sandi atau token yang tersimpan.</string>
+    <string name="serverDetailsConnection">Koneksi</string>
+    <string name="serverDetailsNotChecked">Belum diperiksa</string>
+    <string name="serverDetailsHealthy">Dapat dijangkau</string>
+    <string name="serverDetailsLastChecked">Terakhir diperiksa</string>
+</resources>

@@ -1,0 +1,119 @@
+# path	kind	owner	since   (plan 03 §2.4; ModuleOwnersTest gates it; only the coordinator edits this file)
+:core:common	S	core-owner	slice-0
+:core:security	S	core-owner	slice-0
+:core:model	S	core-owner	slice-0
+:core:domain	S	core-owner	slice-0
+:core:testing	S	core-owner	slice-0
+:engine:connection	S	backend-owner	slice-0
+:engine:transcript	S	chat-lead	slice-0
+:ui:design	S	design-authority	slice-0
+:ui:words	S	l10n-owner	slice-0
+:ui:routes	S	coordinator	slice-0
+:ui:kit	S	kit-owner	slice-0
+:ui:kit-chat	S	kit-chat-owner	slice-0
+:ui:shell	S	coordinator	slice-0
+:feature:chats	F	(slice brief names the agent)	slice-0
+:feature:chat	S	chat-lead	slice-0
+:androidApp	S	coordinator	slice-0
+:desktopApp	S	kit-owner	slice-0
+:quality	S	coordinator	slice-0
+:core:data	S	core-owner	slice-1
+:core:net	S	backend-owner	slice-1
+:protocol:oc2	F	backend-owner (S1-OC2)	slice-1
+:protocol:paseo	S	backend-owner	slice-3
+:engine:analytics	S	diagnostics-owner	slice-1
+:android:linux	S	runtime-owner	slice-1
+:android:terminal	S	runtime-owner (26-build-LINUX-2)	slice-5
+:engine:project-terminal	F	26-build-LINUX-2	slice-5
+:feature:terminal	F	26-build-LINUX-2	slice-5
+:tools:strings	S	l10n-owner	slice-1
+:tools:flutter-migration-readers	S	migration-owner	slice-0
+:engine:settings	S	core-owner (S1-ENG)	slice-1
+:engine:diagnostics	S	diagnostics-owner	slice-1
+:engine:profiles	S	core-owner (S1-ENG)	slice-1
+:android:platform	F	(slice brief names the agent)	slice-1
+:engine:entry	S	coordinator	slice-2
+:engine:composer	S	chat-lead	slice-3
+:engine:runtime	S	runtime-owner	slice-3
+:engine:attention	S	attention-owner (widget ingress contract)	slice-4
+:android:camera	F	QR-CAMERA	slice-3
+:android:media	S	media-lead	slice-3
+:android:notifications	F	NOTIFY (folds into S4-BG)	slice-4
+:android:voice	S	media-lead	slice-4
+:android:widgets	F	widgets (S4-WIDGETS)	slice-4
+:engine:agents	S	agents-owner	slice-2
+:engine:delivery	F	S2-DLV	slice-2
+:engine:media	S	media-lead	slice-3
+:engine:requests	S	chat-lead	slice-2
+:engine:voice	S	media-lead	slice-4
+:engine:review	S	chat-lead (P12-REVIEW)	slice-4
+:feature:agents	F	S3-AGENTSUI (S3-TERMMIN sign-in)	slice-3
+:feature:chat-composer	F	(slice brief names the agent)	slice-3
+:feature:onboarding	F	(slice brief names the agent)	slice-2
+:feature:phone	F	(slice brief names the agent)	slice-3
+:feature:settings	F	(slice brief names the agent)	slice-4
+:ui:kit-content	S	content-kit-owner	slice-3
+:feature:servers	F	preview-servers-owner	slice-2
+:core:markdown	S	markdown-owner (S2-MD)	slice-2
+:android:migration	S	migration-owner (S2-MIGRRUN, P12-MIGRATION)	slice-2
+:engine:migration	S	migration-owner (P12-MIGRATION)	slice-2
+:feature:gate	F	migration-owner (S2-GATEUI, P12-MIGRATION)	slice-2
+:feature:linux	F	P12-LINUX	parity
+:engine:git	F	P12-GIT	parity-p12
+:feature:git	F	P12-GIT	parity-p12
+:engine:updates	S	platform (P12-PLATFORM)	parity
+:feature:updates	F	platform (P12-PLATFORM)	parity
+:android:tiles	F	platform (P12-PLATFORM)	parity
+:feature:preview	F	PREVIEW-QR (P12)	slice-5
+:android:webview	F	PREVIEW-QR (P12)	slice-5
+:feature:prompts	F	P12-PROMPTS	slice-3
+:engine:schedules	F	P12-SCHEDULES	slice-4
+:android:schedules	F	P12-SCHEDULES	slice-4
+:feature:schedules	F	P12-SCHEDULES	slice-4
+:engine:cards	F	P12-CHAT-CARDS	slice-5
+:engine:files	F	P12-FILES	slice-5
+:feature:files	F	P12-FILES	slice-5
+:feature:search	F	P12-SEARCH-USAGE	slice-5
+:feature:usage	F	P12-SEARCH-USAGE	slice-5
+:engine:usage	S	P12-SEARCH-USAGE (calendar for :feature:usage)	slice-5
+:feature:projects	F	P12-PROJECTS	slice-5
+:feature:review	F	(slice brief names the agent)	slice-4
+:feature:voice	F	(slice brief names the agent)	slice-12
+:feature:setup	F	build-runtime-b	parity
+:protocol:codex	F	build-protocols	parity-p12
+:feature:computer	F	build-protocols	parity-p12
+:engine:linuxsetup	F	build-runtime-c (P12-BUILD-RUNTIME-C)	parity-p12
+:engine:setupassist	F	build-runtime-c (P12-BUILD-RUNTIME-C)	parity-p12
+:engine:lifecycle	F	build-runtime-c (P12-BUILD-RUNTIME-C)	parity-p12
+:engine:setupscripts	F	build-runtime-c (P12-BUILD-RUNTIME-C)	parity-p12
+:feature:phonesetup	F	build-runtime-c (P12-BUILD-RUNTIME-C)	parity-p12
+:feature:devservices	F	build-runtime-a	slice-5
+:feature:diagnostics	F	build-diagnostics-attention	parity
+:android:background	F	build-android-bg-platform	parity-p12
+:feature:background	F	build-android-bg-platform	parity-p12
+:engine:integrations-usage	F	build-integrations-b	parity-p12
+:engine:integrations-quota	F	build-integrations-b	parity-p12
+:engine:integrations-catalog	F	build-integrations-b	parity-p12
+:engine:integrations-host	F	build-integrations-b	parity-p12
+:feature:plans	F	build-integrations-b	parity-p12
+:feature:integrations	F	28-build-SEC-2	parity-p12
+
+:feature:setupassistant	F	state-setup	P12-STATE
+:feature:integrations-catalog	F	27-build-AGENT-2	parity-p12
+:feature:setupreview	F	27-build-AGENT-2	parity-p12
+:feature:agenttools	F	27-build-AGENT-2	parity-p12
+:feature:widgetactions	F	27-build-AGENT-2	parity-p12
+:feature:monitor	F	27-build-AGENT-2	parity-p12
+:core:net-okhttp	F	27-build-AGENT-2	parity-p12
+:feature:codexprobe	F	27-build-AGENT-2	parity-p12
+:feature:handoff	F	27-build-AGENT-2	parity-p12
+:feature:desktopupdates	F	50-blocked-5-NAV-STATE-BUILD	parity-p12
+:feature:capabilities	F	50-blocked-5-NAV-STATE-BUILD	parity-p12
+
+:ui:gate	S	design-authority	rebuild
+
+:engine:factsbook	F	s23-factsbook	parity-p12
+:feature:factsbook	F	s23-factsbook	parity-p12
+:engine:team	F	ai-team	parity-p12
+:feature:team	F	ai-team	parity-p12
+:protocol:overseer	S	backend-owner	overseer-pair

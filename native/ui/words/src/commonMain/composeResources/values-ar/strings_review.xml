@@ -1,0 +1,16 @@
+<resources>
+    <string name="reviewTurnTitle">تغييرات هذه الجولة</string>
+    <string name="reviewOneFileUnavailable">التراجع عن ملف واحد في كل مرة غير متاح بعد: هذا الخادم يتراجع بدءًا من طلب فقط. استخدم «تراجع عن الكل» أو «التراجع بدءًا من هذا الطلب».</string>
+    <string name="reviewNoDiff">لم يُبلّغ الخادم عن الأسطر التي تغيّرت في هذا الملف.</string>
+    <string name="reviewFileGone">هذا الملف لم يعد ضمن هذه التغييرات.</string>
+    <string name="reviewIncomplete">تعذّرت قراءة الرسائل الأقدم، لذا قد تنقص هذه القائمة بعض الملفات.</string>
+    <string name="reviewNoChangesBody">لم يُبلّغ الوكيل عن أي تعديلات ملفات هنا.</string>
+    <string name="reviewWaiting">هناك تراجع ينتظر مراجعتك. الرسائل بعد طلبه مخفية حتى تختار.</string>
+    <string name="reviewUndoUnknown">«تراجع عن الكل» يحتاج الطلب الذي بدأت منه هذه التغييرات، وتعذّرت قراءته.</string>
+    <string name="reviewUndoUnavailable">هذا الخادم لا يستطيع التراجع بدءًا من طلب.</string>
+    <string name="reviewToolEvidence">فقط ما غيّره وكيل هذه المحادثة بأدواته. الملفات التي أنشأتها الأوامر والملفات الجديدة غير المتتبَّعة وتغييرات المحادثات الأخرى غير مدرجة. «غير المثبَّت» يعرض ما يراه Git في المجلد.</string>
+    <string name="reviewSendBackFailed">تعذّر وضع ملاحظتك في الرسالة. حاول مرة أخرى.</string>
+    <string name="reviewProjectNotGitTitle">ليس مشروع Git</string>
+    <string name="reviewProjectNotGitBody">لا يمكن عرض التغييرات إلا لمشروع تحت Git. ابدأ تتبّعه من صفحة Git للمشروع لتظهر هنا.</string>
+    <string name="reviewProjectOpenGit">افتح صفحة Git</string>
+</resources>

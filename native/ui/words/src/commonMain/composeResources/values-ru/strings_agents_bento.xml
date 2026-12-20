@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated with native/tools/strings/translate; English is the source. -->
+<resources>
+    <string name="agentsTileInstalling">Установка…</string>
+    <string name="agentsHelperNotConnected">Агенты на телефоне не подключены.</string>
+    <string name="agentsHelperNotStarted">Агенты на телефоне не подключены: помощник агентов не запустился.</string>
+    <string name="agentsHelperNoAnswer">Агенты на телефоне не подключены: помощник агентов не ответил.</string>
+    <string name="agentsHelperKeyRefused">Агенты на телефоне не подключены: помощник агентов не принял ключ этого приложения.</string>
+    <string name="agentsHelperKeyUnreadable">Агенты на телефоне не подключены: телефону не удалось прочитать ключ помощника агентов.</string>
+    <string name="agentsHelperNoLinux">Агенты на телефоне не подключены: встроенный Linux этого телефона не настроен.</string>
+    <string name="agentsTabsLabel">Где работают агенты</string>
+    <string name="agentsTabComputers">На компьютерах</string>
+    <string name="agentsPhoneReady">Этот телефон готов</string>
+    <string name="agentsPhoneReadyDetails">Этот телефон готов · %1$s · Android %2$s</string>
+    <string name="agentsCheckAgain">Обновить</string>
+    <string name="agentsAddComputerLine">Используйте Claude Code или Pi на компьютере, где запущен Paseo.</string>
+    <string name="agentsComputerLooking">Ищем агентов на этом компьютере…</string>
+    <string name="agentsComputerReadFailed">Не удалось прочитать список агентов этого компьютера. Потяните вниз, чтобы повторить.</string>
+    <string name="agentsNewChat">Новый чат</string>
+    <string name="agentsNewChatWith">Новый чат с %1$s</string>
+    <string name="agentsConversationsStored">Копировать чат для другого агента</string>
+    <string name="agentsConversationsStoredOn">Копировать чат с %1$s</string>
+    <string name="agentsHostAccount">Учётная запись хоста: %1$s</string>
+    <string name="agentsHelperUpdateRequired">Агенты на телефоне не подключены: помощник агентов отсутствует или слишком старый для запуска.</string>
+    <string name="agentsHelperUpdateAction">Обновить помощник агентов</string>
+    <string name="agentsInstallFailedDownload">Не удалось установить %1$s: загрузка не завершилась. Проверьте подключение и повторите.</string>
+    <string name="agentsInstallFailedChecksum">Не удалось установить %1$s: загруженный файл не тот, который ожидает приложение, поэтому он удалён. Повторите.</string>
+    <string name="agentsInstallFailedStorage">Не удалось установить %1$s: на телефоне не хватает места. Освободите место и повторите.</string>
+    <string name="agentsInstallFailedVersion">Не удалось установить %1$s: загружена не та версия, которую ожидает приложение. Повторите.</string>
+    <string name="agentsInstallFailedUnknown">Не удалось установить %1$s. Повторите; в подробностях есть сообщение телефона.</string>
+    <string name="agentsInstallInterruptedNow">Установка %1$s прервана до завершения. Повторите, чтобы продолжить.</string>
+    <string name="agentsInstallFailedVersionOther">Не удалось установить %1$s: загрузка сообщает версию %2$s, а это приложение работает с %3$s. Повторная попытка этого не изменит; изменит обновление этого приложения.</string>
+    <string name="agentsInstallFailedNotStarted">%1$s загружен, но не запустился на этом телефоне, поэтому его версию не удалось проверить. Повторите; если это повторится, в подробностях есть сообщение телефона.</string>
+    <string name="agentsInstallFailedWithdrawn">Не удалось установить %1$s: версия %2$s, которую устанавливает это приложение, больше недоступна для загрузки. Повторная попытка этого не изменит; изменит обновление этого приложения.</string>
+    <string name="agentsStateSignInUnchecked">Установлен, но приложение пока не может проверить вход</string>
+    <string name="agentsSignInUncheckedBody">Его пока нельзя использовать в разговорах. Его можно удалить.</string>
+    <string name="agentsStateSetUpAtFirstUse">Установлен. Настройте его при первом использовании.</string>
+    <string name="agentsChipSetUp">Настроить</string>
+    <string name="agentsSetUpAction">Настроить %1$s</string>
+    <string name="agentsSetUpTypeAuth">Введите /auth и следуйте шагам.</string>
+    <string name="agentsUpdateReading">проверка обновлений ваших агентов</string>
+    <string name="agentsUpdateWaitingBusy">обновление агентов ждёт, пока ваши агенты освободятся</string>
+    <string name="agentsUpdateWaitingSetup">обновление агентов ждёт завершения настройки телефона</string>
+    <string name="agentsUpdateWaitingSwitch">обновление агентов ждёт завершения переноса сервера на телефон</string>
+    <string name="agentsUpdateWaitingMetered">обновление агентов ждёт Wi-Fi</string>
+    <string name="agentsUpdateUpdating">обновление: %1$s</string>
+    <string name="agentsUpdateReadFailed">не удалось проверить агентов для обновления, повторная попытка при открытии приложения</string>
+    <string name="agentsUpdateRefused">не удалось начать обновление агентов, нажмите «Установить» у агента</string>
+    <string name="agentsUpdateUpdated">обновлено: %1$s</string>
+    <string name="agentsUpdateNeedsSignIn">%1$s: нужно войти</string>
+    <string name="agentsStateSignInNotConfirmed">Вход не подтверждён</string>
+    <string name="agentsSignInNotConfirmedBody">Приложению не удалось проверить, выполнен ли вход в %1$s. Повторная проверка спросит %1$s сейчас.</string>
+    <string name="agentsCheckSignInAgain">Проверить %1$s ещё раз</string>
+</resources>

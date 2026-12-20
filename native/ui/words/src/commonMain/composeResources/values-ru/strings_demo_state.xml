@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated with native/tools/strings/translate; English is the source. -->
+<resources>
+    <string name="stateDemoTryOffline">Попробовать без сети</string>
+    <string name="stateDemoTitle">Демо без сети</string>
+    <string name="stateDemoDisclosure">Имитация чата. Сервер, файлы и сохранённые настройки не меняются. При выходе демо забывается.</string>
+    <string name="stateDemoPrompt">Сделай приветствие дружелюбнее.</string>
+    <string name="stateDemoReply">Я изменю приветствие в welcome.txt с «%1$s» на «%2$s».</string>
+    <string name="stateDemoAllowed">Готово. Теперь в welcome.txt написано «%1$s».</string>
+    <string name="stateDemoDenied">Хорошо, welcome.txt остался без изменений.</string>
+    <string name="stateDemoBefore">Hello</string>
+    <string name="stateDemoAfter">Welcome aboard!</string>
+    <string name="stateDemoMore">На этом демо заканчивается. Подключите сервер, чтобы работать над своими проектами.</string>
+    <string name="stateDemoModel">Пример модели</string>
+    <string name="stateDemoReset">Сбросить демо</string>
+    <string name="stateDemoLeave">Выйти из демо</string>
+    <string name="stateDemoOwn">Это демо не может отвечать на ваши собственные вопросы. Оно показывает только один пример: отправьте «%1$s», чтобы увидеть его. Чтобы задавать свои вопросы, выйдите из демо и настройте приложение по-настоящему.</string>
+</resources>

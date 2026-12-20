@@ -1,0 +1,33 @@
+# Layout guard baseline of one module (native/docs/kit/LAYOUT-RULES.md). Only shrinks.
+# shot	window	rule	subject
+chat_3_composer_busy	compactlarge	cut-off	Review the parser for edge cases
+chat_3_composer_busy_1280x800	compactlarge	cut-off	Review the parser for edge cases
+chat_3_composer_text	compactlarge	cut-off	Review the parser for edge cases
+chat_3_composer_text_1280x800	compactlarge	cut-off	Review the parser for edge cases
+chat_3_tools_sheet	compactlarge	cut-off	Review the parser for edge cases
+chat_3_tools_sheet_1280x800	compactlarge	cut-off	Review the parser for edge cases
+chat_find_open	phone	edge-tap	Fix the flaky checkout test
+chat_find_open	phone	edge-tap	More for this reply
+chat_find_open	phone	edge-tap	The flakiness comes from ⁨CheckoutBloc⁩ racing t
+chat_find_open	phone	overlap	shopfront
+chat_find_open	phone	tight	The flakiness comes from ⁨CheckoutBloc⁩ racing t
+chat_find_open	tablet	overlap	shopfront
+chat_find_open	tablet	tight	The flakiness comes from ⁨CheckoutBloc⁩ racing t
+chat_load_error	phone	overlap	shopfront
+chat_load_error	tablet	overlap	shopfront
+chat_loading	phone	overlap	shopfront
+chat_loading	tablet	overlap	shopfront
+chat_transcript_turn	phone	edge-tap	Fix the flaky checkout test
+chat_transcript_turn	phone	edge-tap	More for this reply
+chat_transcript_turn	phone	edge-tap	The flakiness comes from ⁨CheckoutBloc⁩ racing t
+chat_transcript_turn	phone	overlap	shopfront
+chat_transcript_turn	phone	tight	The flakiness comes from ⁨CheckoutBloc⁩ racing t
+chat_transcript_turn	tablet	overlap	shopfront
+chat_transcript_turn	tablet	tight	The flakiness comes from ⁨CheckoutBloc⁩ racing t
+chat_transcript_turn_1280x800	phone	edge-tap	Fix the flaky checkout test
+chat_transcript_turn_1280x800	phone	edge-tap	More for this reply
+chat_transcript_turn_1280x800	phone	edge-tap	The flakiness comes from ⁨CheckoutBloc⁩ racing t
+chat_transcript_turn_1280x800	phone	overlap	shopfront
+chat_transcript_turn_1280x800	phone	tight	The flakiness comes from ⁨CheckoutBloc⁩ racing t
+chat_transcript_turn_1280x800	tablet	overlap	shopfront
+chat_transcript_turn_1280x800	tablet	tight	The flakiness comes from ⁨CheckoutBloc⁩ racing t

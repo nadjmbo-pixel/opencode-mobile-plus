@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated with native/tools/strings/translate; English is the source. -->
+<resources>
+    <string name="linuxGitRepairAction">Reparar un historial de proyecto dañado</string>
+    <string name="linuxGitRepairWorking">Reparando el historial del proyecto…</string>
+    <string name="linuxGitRepairHealthy">El historial de este proyecto se lee bien. No hubo que reparar nada.</string>
+    <plurals name="linuxGitRepairRestored">
+        <item quantity="one">Se recuperó 1 archivo del historial. El proyecto vuelve a leerse bien.</item>
+        <item quantity="many">Se recuperaron %1$d archivos del historial. El proyecto vuelve a leerse bien.</item>
+        <item quantity="other">Se recuperaron %1$d archivos del historial. El proyecto vuelve a leerse bien.</item>
+    </plurals>
+    <string name="linuxGitRepairMissing">Parte del historial no se pudo recuperar. Copia el proyecto de nuevo o restaura una copia de seguridad.</string>
+    <string name="linuxGitRepairNotProject">Aquí solo se pueden reparar los proyectos de la carpeta de proyectos de este teléfono.</string>
+    <string name="linuxGitRepairFailed">El teléfono no pudo terminar de reparar el historial. Inténtalo de nuevo.</string>
+    <string name="linuxGitRepairDetailLocal">Recupera archivos del historial a partir de copias dentro de este proyecto. Los archivos de tu proyecto se conservan.</string>
+</resources>

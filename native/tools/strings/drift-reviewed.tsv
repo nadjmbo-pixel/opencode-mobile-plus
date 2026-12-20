@@ -1,0 +1,92 @@
+# Reviewed drift (2026-11-09): native copy rewritten in the XML after the Flutter app was frozen (11-08).
+# The ARB no longer holds the live wording of these keys. locale<TAB>name. Shrinks only: an entry whose XML
+# matches the ARB again fails the drift test until it is dropped. Changing the ARB to match is the other way out.
+# 2026-11-11: dropped the entries whose XML matches the ARB again; added the divergences found by the first full run (native English wording, and Spanish/Chinese/Arabic copy the translation pipeline or the native screens wrote after the ARB froze).
+# 2026-11-11: native corrects Flutter's wrong place name 'Work' (archived empty text), the remove-server sentence's missing full stop, and the English '(99 %)' spacing.
+# 2026-11-11: rule added in Drift (Inputs.owned): a key whose translation is recorded in translation-state/<tag>.tsv with the hash of the current English is pipeline output, not drift; its rows were dropped (3328 rows -> 56).
+# 2026-11-11: problem reports no longer hold a log, so the row says what happens (other languages fall back to English until translated).
+# 2026-11-12: Help > Tips mini tutorial "Make it yours" step 2 names all six styles (Glass and Signal were missing), spelled as the Style page spells them.
+# 2026-11-15: the Git page's copy row is reworded in plain words (first-time-user walk F-021). The attach help that names the tray's buttons is a new key (composerToolsPicturesOnlyUse), so it needs no entry.
+ar	e7SettingsUi93
+ar	kitCapClaudeLocalWhy
+ar	manageSpaceKeptAll
+ar	searchClaudeCodeGateDesktop
+ar	searchClaudeCodeGateDevice
+ar	settingsHubSearchPhoneAliases
+ar	setupOutputWaiting
+en	agentErrorRequestTooLargeHint
+en	agentsSignInTerminalIntro
+en	capabilityCompact
+en	chatsHomeOnlyProject
+en	chatUiCompactAgain
+en	chatUiCompactConfirmAction
+en	chatUiCompactConfirmBody
+en	chatUiCompactConfirmTitle
+en	chatUiCompactContext
+en	chatUiCompactingConversation
+en	chatUiCompactionFailed
+en	chatUiCompactionStarted
+en	chatUiCompactSession
+en	chatUiSelectAModelBeforeCompactingThisSession
+en	e7SettingsAlphaBody
+en	e7SettingsUi93
+en	e7SetupStopLocal
+en	gitCloneRow
+en	gitCloneRowHint
+en	gitPullNoRemote
+en	gitSendNoRemote
+en	globalSessionsArchivedEmptyMessage
+en	kitCapClaudeLocalWhy
+en	kitContextRingCompacting
+en	kitContextRingCompactingSemantics
+en	kitContextSheetCompactNow
+en	languagePickerPartlyTranslated
+en	manageSpaceKeptAll
+en	nudgeCompact
+en	phoneFileFindTitle
+en	phoneFileInstallAction
+en	runningPhoneLimitBody
+en	safetyStopLocalServerTitle
+en	searchClaudeCodeGateDesktop
+en	searchClaudeCodeGateDevice
+en	sendReportRowDetail
+en	serversRemoveServerKeeps
+en	sessionContextCompactAction
+en	sessionContextCompactConfirm
+en	sessionContextCompactStarted
+en	sessionContextCompactTitle
+en	sessionContextNearLimitBody
+en	settingsHubSearchPhoneAliases
+en	setupOutputWaiting
+en	telemetryConsentChoose
+en	telemetryConsentShare
+en	tourMakeItYoursStyle
+es	e7SettingsUi93
+ja	composerToolsAgentPicturesOnly
+zh	e7SettingsUi93
+zh	kitCapClaudeLocalWhy
+zh	manageSpaceKeptAll
+zh	searchClaudeCodeGateDesktop
+zh	searchClaudeCodeGateDevice
+zh	settingsHubSearchPhoneAliases
+zh	setupOutputWaiting
+# 2026-11-11: problem reports no longer hold a log, so the row says what happens (other languages fall back to English until translated).
+# 2026-11-12: Help > Tips mini tutorial "Make it yours" step 2 names all six styles (Glass and Signal were missing), spelled as the Style page spells them.
+# 2026-11-15: issue 147 walk F-021: the Git page copy rewritten in plain words (Clone a repository -> Copy a project from the web).
+# 2026-11-18: owner, sign-in page: the action is "Paste code" and both intros name it so (no sentence promises an action the page does not offer).
+en	agentsSignInPaste
+en	agentsSignInTerminalIntroOther
+# 2026-11-18: privacy words (look of 10086): the voice privacy line says what the Arabic said (stays on the phone, turned into text on the phone, not kept, the model download needs the internet once) in every language, with "phone"; Arabic "Privacy and data" drops "local" (one name).
+en	e7VoiceUiPrivacyDownload
+# 2026-11-20: Undo all says what it does (undo-truth-301-r2); the Privacy page's Google line says Google adds the install ID and model (umami-rich-301). Dropped es/zh/ar e7VoiceUiPrivacyDownload and ar settingsHubPrivacyRow: they match the ARB again.
+en	reviewUndoBody
+en	telemetryUsageDetail
+# 2026-11-27: B-627: every "Open on …" action names what you get there (Continue on another phone; Open request on %1$s).
+en	handoffUiPhoneTitle
+en	inboxOpenOnServer
+# 2026-12-01: B-638: agent errors say "the agent helper", never the helper's product name (project lead's exception).
+en	agentsFailHello
+en	agentsFailHelperVersion
+en	agentsCheckUpdateHelper
+en	agentsCheckHelperChanged
+en	chatStartTip

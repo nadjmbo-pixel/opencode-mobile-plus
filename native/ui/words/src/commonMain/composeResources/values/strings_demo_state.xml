@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stateDemoTryOffline">Try it offline</string>
+    <string name="stateDemoTitle">Offline demo</string>
+    <string name="stateDemoDisclosure">Simulated session. No server, files or saved settings are changed. Leaving forgets this demo.</string>
+    <string name="stateDemoPrompt">Make the welcome message friendlier.</string>
+    <string name="stateDemoReply">I’ll change the greeting in welcome.txt from “%1$s” to “%2$s”.</string>
+    <string name="stateDemoAllowed">Done. welcome.txt now says “%1$s”.</string>
+    <string name="stateDemoDenied">Okay, I left welcome.txt as it is.</string>
+    <string name="stateDemoBefore">Hello</string>
+    <string name="stateDemoAfter">Welcome aboard!</string>
+    <string name="stateDemoMore">That’s the end of the demo. Connect a server to work on your own projects.</string>
+    <string name="stateDemoOwn">This demo can’t answer your own questions. It plays one sample: send “%1$s” to see it. To ask your own, leave the demo and set it up for real.</string>
+    <string name="stateDemoModel">Sample model</string>
+    <string name="stateDemoReset">Reset demo</string>
+    <string name="stateDemoLeave">Leave demo</string>
+</resources>

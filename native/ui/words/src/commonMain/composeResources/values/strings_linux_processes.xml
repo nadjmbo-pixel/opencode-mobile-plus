@@ -1,0 +1,7 @@
+<resources>
+    <plurals name="linuxProcessMembers">
+        <item quantity="one">1 process</item>
+        <item quantity="other">%1$d processes</item>
+    </plurals>
+    <string name="linuxProcessHeavy">Heavy use</string>
+</resources>

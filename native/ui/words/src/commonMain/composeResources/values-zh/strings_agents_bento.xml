@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated with native/tools/strings/translate; English is the source. -->
+<resources>
+    <string name="agentsTileInstalling">正在安装…</string>
+    <string name="agentsHelperNotConnected">手机智能体未连接。</string>
+    <string name="agentsHelperNotStarted">手机智能体未连接：助手程序没有启动。</string>
+    <string name="agentsHelperNoAnswer">手机智能体未连接：助手程序没有响应。</string>
+    <string name="agentsHelperKeyRefused">手机智能体未连接：助手程序不接受此应用的密钥。</string>
+    <string name="agentsHelperKeyUnreadable">手机智能体未连接：这部手机无法读取助手程序的密钥。</string>
+    <string name="agentsHelperNoLinux">手机智能体未连接：这部手机的内置 Linux 尚未设置。</string>
+    <string name="agentsHelperUpdateRequired">手机智能体未连接：助手程序缺失或版本过旧，无法运行。</string>
+    <string name="agentsHelperUpdateAction">更新助手程序</string>
+    <string name="agentsInstallFailedDownload">无法安装 %1$s：下载没有完成。请检查连接后重试。</string>
+    <string name="agentsInstallFailedChecksum">无法安装 %1$s：下载的文件与应用预期的不符，已丢弃。请重试。</string>
+    <string name="agentsInstallFailedStorage">无法安装 %1$s：这部手机空间不足。请腾出一些空间后重试。</string>
+    <string name="agentsInstallFailedVersion">无法安装 %1$s：收到的版本与应用预期的不符。请重试。</string>
+    <string name="agentsInstallFailedUnknown">无法安装 %1$s。请重试；详情中有手机上报的信息。</string>
+    <string name="agentsInstallInterruptedNow">安装 %1$s 在完成前被中断。请重试以继续。</string>
+    <string name="agentsTabsLabel">智能体运行的位置</string>
+    <string name="agentsTabComputers">在电脑上</string>
+    <string name="agentsPhoneReady">这部手机已就绪</string>
+    <string name="agentsPhoneReadyDetails">这部手机已就绪 · %1$s · Android %2$s</string>
+    <string name="agentsCheckAgain">刷新</string>
+    <string name="agentsAddComputerLine">在运行 Paseo 的电脑上使用 Claude Code 或 Pi。</string>
+    <string name="agentsComputerLooking">正在这台电脑上查找智能体…</string>
+    <string name="agentsComputerReadFailed">无法读取这台电脑的智能体。下拉可重试。</string>
+    <string name="agentsNewChat">新对话</string>
+    <string name="agentsNewChatWith">与 %1$s 开始新对话</string>
+    <string name="agentsConversationsStored">复制对话给另一个智能体</string>
+    <string name="agentsConversationsStoredOn">从 %1$s 复制对话</string>
+    <string name="agentsHostAccount">主机账号：%1$s</string>
+    <string name="agentsInstallFailedVersionOther">无法安装 %1$s：下载的程序报告版本为 %2$s，而此应用适用的是 %3$s。重试不会改变这一点；更新此应用才行。</string>
+    <string name="agentsInstallFailedNotStarted">%1$s 已下载，但未能在此手机上启动，因此无法检查其版本。请重试；如果再次发生，详情中有手机上报的信息。</string>
+    <string name="agentsInstallFailedWithdrawn">无法安装 %1$s：此应用安装的版本 %2$s 已不再提供下载。重试不会改变这一点；更新此应用才行。</string>
+    <string name="agentsStateSignInUnchecked">已安装，但本应用暂时无法检查它的登录状态</string>
+    <string name="agentsSignInUncheckedBody">暂时还不能用于对话。你可以移除它。</string>
+    <string name="agentsStateSetUpAtFirstUse">已安装。首次使用时进行设置。</string>
+    <string name="agentsChipSetUp">设置</string>
+    <string name="agentsSetUpAction">设置 %1$s</string>
+    <string name="agentsSetUpTypeAuth">输入 /auth 并按步骤操作。</string>
+    <string name="agentsUpdateReading">正在检查你的智能体是否有更新</string>
+    <string name="agentsUpdateWaitingBusy">智能体更新会等到你的智能体空闲后进行</string>
+    <string name="agentsUpdateWaitingSetup">智能体更新会等到手机设置完成后进行</string>
+    <string name="agentsUpdateWaitingSwitch">智能体更新会等到手机服务器切换完成后进行</string>
+    <string name="agentsUpdateWaitingMetered">智能体更新正在等待 Wi-Fi</string>
+    <string name="agentsUpdateUpdating">正在更新 %1$s</string>
+    <string name="agentsUpdateUpdated">已更新 %1$s</string>
+    <string name="agentsUpdateNeedsSignIn">%1$s 需要你登录</string>
+    <string name="agentsUpdateReadFailed">智能体更新无法检查你的智能体，应用打开时会再次尝试</string>
+    <string name="agentsUpdateRefused">智能体更新无法开始，请使用智能体上的“安装”</string>
+    <string name="agentsStateSignInNotConfirmed">未确认登录状态</string>
+    <string name="agentsSignInNotConfirmedBody">应用无法确认 %1$s 是否已登录。再次检查会立即询问 %1$s。</string>
+    <string name="agentsCheckSignInAgain">再次检查 %1$s</string>
+</resources>

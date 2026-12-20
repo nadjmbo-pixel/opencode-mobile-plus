@@ -1,0 +1,3 @@
+# Gate findings tolerated until the owning slice lands (plan 03's freeze-pending pattern). One id per line; the
+# rest of the line is the reason. Shrink-only: an id that no longer fires fails until it is removed.
+SURFACE-MAIN-TASKAFFINITY  .MainActivity needs android:taskAffinity="" (16 §1.8.1); androidApp manifest is coordinator-owned

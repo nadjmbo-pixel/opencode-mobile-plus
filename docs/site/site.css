@@ -1,0 +1,310 @@
+/* OpenCode Mobile product page. Direction A, "Needs you": the Android
+   notification shade in daylight. One memorable element (the hero
+   notification you can answer); everything else stays quiet. */
+@font-face {
+  font-family: "Roboto Flex";
+  src: url("assets/fonts/RobotoFlex-latin.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-stretch: 25% 151%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Arabic";
+  src: url("assets/fonts/NotoSansArabic-arabic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --shade: #E7EAEF;
+  --card: #FFFFFF;
+  --ink: #1B1F27;
+  --quiet: #596273;
+  --body: #3E4656;
+  --line: #D3D8E0;
+  --wait-dot: #F2A93B;
+  --ready-dot: #2FBF71;
+  --allow: #167A46;
+  --allow-press: #10623A;
+  --wall: #2A3140;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --lift: 0 1px 2px rgba(27, 31, 39, .08), 0 10px 28px rgba(27, 31, 39, .10);
+  --mono: ui-monospace, "Roboto Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-family: "Roboto Flex", Roboto, "Segoe UI", sans-serif;
+  font-optical-sizing: auto;
+  color: var(--ink);
+  background: var(--shade);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-block-start: 5.5rem; }
+body { margin: 0; background: var(--shade); line-height: 1.55; font-size: 1.0625rem; overflow-x: clip; }
+img, video { display: block; max-inline-size: 100%; block-size: auto; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: var(--ink); text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); text-underline-offset: .2em; }
+a:hover { text-decoration-color: currentColor; }
+code { font-family: var(--mono); font-size: .92em; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+.wrap { inline-size: min(100% - 2.5rem, 1200px); margin-inline: auto; }
+.sr-only { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+h1, h2 { font-stretch: 118%; font-weight: 780; letter-spacing: -0.015em; line-height: 1.05; text-wrap: balance; }
+h2 { font-size: clamp(1.9rem, 3.4vw, 2.75rem); max-inline-size: 30ch; }
+h3 { font-size: 1.15rem; font-weight: 680; font-stretch: 105%; }
+p { color: var(--quiet); max-inline-size: 62ch; }
+
+.skip-link { position: absolute; inset-block-start: -10rem; inset-inline-start: 1rem; background: var(--ink); color: #fff; padding: .7rem 1rem; border-radius: 10px; z-index: 30; }
+.skip-link:focus { inset-block-start: 1rem; }
+
+/* Buttons */
+.button {
+  display: inline-flex; align-items: center; justify-content: center; min-block-size: 3.25rem;
+  padding: .8rem 1.5rem; border-radius: 999px; background: var(--allow); color: #fff;
+  font-weight: 650; font-stretch: 106%; text-decoration: none; transition: background-color 160ms var(--ease);
+}
+.button:hover { background: var(--allow-press); }
+.button-quiet, .button-secondary { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.button-quiet:hover, .button-secondary:hover { background: #F4F6F9; }
+.button-small { min-block-size: 2.6rem; padding: .5rem 1.15rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-block-start: 2rem; }
+.fine { font-size: .9rem; margin-block-start: 1.1rem; }
+
+/* Header */
+.site-header { position: sticky; inset-block-start: 0; z-index: 20; background: var(--shade); border-block-end: 1px solid var(--line); }
+.header-row { display: flex; align-items: center; gap: 1.5rem; padding-block: .75rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; font-weight: 720; font-stretch: 112%; text-decoration: none; font-size: 1.1rem; }
+.brand img { border-radius: 10px; }
+.main-nav { display: flex; gap: 1.4rem; margin-inline-start: auto; }
+.main-nav a { text-decoration: none; color: var(--quiet); font-size: .97rem; }
+.main-nav a:hover { color: var(--ink); }
+
+/* Hero: the notification you can answer, beside a phone that rises out of the section edge */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 640px; gap: 3rem; padding-block-start: 3.5rem; }
+.hero-copy { align-self: center; padding-block-end: 3.5rem; }
+.hero h1 { font-size: clamp(2.4rem, 3.9vw, 3.35rem); font-stretch: 100%; max-inline-size: 17ch; }
+.lede { font-size: 1.15rem; margin-block-start: 1.6rem; color: var(--body); }
+.hero-stage { position: relative; display: flex; flex-direction: column; justify-content: flex-end; }
+.phone { position: relative; border-radius: 34px; border: 7px solid var(--ink); background: var(--ink); overflow: hidden; box-shadow: var(--lift); }
+.phone .screen { inline-size: 100%; }
+.phone-sm { border-width: 5px; border-radius: 26px; }
+/* hero-ask/hero-ready: the chat's header and its latest exchange, ending where the request would appear. */
+.phone-hero { inline-size: 480px; margin-inline-start: auto; margin-block-start: 1.25rem; aspect-ratio: 480 / 322; border-block-end: 0; border-radius: 34px 34px 0 0; box-shadow: none; }
+.screen-done { display: none; }
+.js .screen-done { display: block; position: absolute; inset-block-start: 0; inset-inline: 0; opacity: 0; transition: opacity 260ms var(--ease); }
+.hero-stage[data-state="done"] .screen-done { opacity: 1; }
+
+/* Above and beside the phone, never over it, so it covers nothing the screen shows, before or after Allow. */
+.heads-up { order: -1; position: relative; inline-size: 360px; display: grid; gap: .75rem; z-index: 2; }
+.notif { background: var(--card); border-radius: 24px; padding: 1rem 1.15rem 1.1rem; box-shadow: var(--lift); }
+.notif-head { display: flex; align-items: center; gap: .45rem; font-size: .82rem; color: var(--quiet); }
+.notif-head img { border-radius: 5px; }
+.notif-title { display: flex; align-items: center; gap: .5rem; color: var(--ink); font-weight: 680; font-size: 1.06rem; margin-block-start: .55rem; }
+.notif-cmd { margin-block-start: .5rem; }
+.notif-cmd code { display: block; background: #EEF1F5; color: var(--ink); padding: .55rem .75rem; border-radius: 10px; font-size: .95rem; }
+.notif-body { font-size: .95rem; margin-block-start: .35rem; }
+.dot { inline-size: .62rem; block-size: .62rem; border-radius: 50%; flex: none; }
+.dot-wait { background: var(--wait-dot); }
+.dot-ready { background: var(--ready-dot); }
+.notif-actions { display: flex; gap: .5rem; margin-block-start: .9rem; }
+.chip {
+  font: inherit; font-weight: 650; font-size: .98rem; min-block-size: 2.9rem; padding: .5rem 1.2rem; border-radius: 999px; cursor: pointer;
+  border: 0; background: #EEF1F5; color: var(--ink); transition: background-color 160ms var(--ease);
+}
+.chip:hover { background: #E2E6EC; }
+.chip-allow { background: var(--allow); color: #fff; flex: 1; }
+.chip-allow:hover { background: var(--allow-press); }
+.text-button { font: inherit; font-size: .92rem; color: var(--ink); background: none; border: 0; padding: .4rem 0; margin-block-start: .5rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.try { font-size: .88rem; padding-inline-start: 1.15rem; }
+
+/* Without JavaScript: the request, then the result. With it: one at a time. */
+.notif-no { display: none; }
+.hero-stage.live .notif { display: none; }
+.hero-stage.live[data-state="ask"] .notif-ask,
+.hero-stage.live[data-state="done"] .notif-done,
+.hero-stage.live[data-state="no"] .notif-no { display: block; animation: drop 240ms var(--ease); }
+.hero-stage.live:not([data-state="ask"]) .try { display: none; }
+@keyframes drop { from { transform: translateY(-10px); opacity: 0; } }
+
+/* The demo */
+.demo { padding-block: 5rem; background: var(--card); }
+.demo-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 4rem; align-items: start; }
+.demo-head { position: sticky; inset-block-start: 6rem; display: grid; gap: 1.25rem; }
+.demo-head p { font-size: 1.1rem; margin-block-start: 1rem; }
+.video { inline-size: min(260px, 100%); margin-block-start: 1rem; }
+.video video { border-radius: 22px; background: var(--ink); }
+.video figcaption { font-size: .88rem; color: var(--quiet); margin-block-start: .6rem; }
+.stream { counter-reset: step; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem 2.5rem; padding-block-start: 1rem; }
+.stream li { counter-increment: step; display: grid; grid-template-rows: auto 1fr; gap: 1.25rem; position: relative; padding-block-start: 1.6rem; border-block-start: 2px solid var(--line); }
+.stream li::before {
+  content: counter(step); position: absolute; inset-block-start: -1rem; inset-inline-start: 0;
+  inline-size: 2rem; block-size: 2rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--card); border: 2px solid var(--line); font-weight: 700; font-size: .9rem; color: var(--ink);
+}
+.stream h3 { margin-block-end: .35rem; }
+.stream .step-text { min-block-size: 7.4rem; }
+.stream .phone-sm { max-inline-size: 280px; }
+
+/* Widgets, on a home-screen-dark band */
+.home { background: var(--wall); color: #fff; padding-block: 5rem; }
+.home p { color: #C6CDDA; }
+.home-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem 4rem; }
+.home-copy { display: contents; }
+.home-copy h2 { grid-column: 1; }
+.home-copy p { grid-column: 2; }
+.home-copy p:first-of-type { grid-row: 1; align-self: end; }
+.widgets { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; margin-block-start: 2rem; }
+.widgets li { display: grid; gap: .6rem; }
+.widgets img { border-radius: 24px; }
+.widgets span { font-size: .9rem; color: #C6CDDA; }
+/* Widths chosen so the text inside each widget reads at about the same size */
+.w-list { inline-size: 460px; }
+.w-ready { inline-size: 420px; }
+.w-small { inline-size: 196px; }
+
+/* Features: a plain list, not cards */
+.more { padding-block: 5rem 3rem; }
+.features-lede { margin-block-start: 1rem; font-size: 1.1rem; }
+.feature-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2.5rem; margin-block-start: 2.25rem; }
+.feature-list div { padding-block: 1.3rem; border-block-start: 1px solid var(--line); }
+.feature-list dt { font-weight: 680; font-size: 1.1rem; font-stretch: 105%; }
+.feature-list dd { color: var(--quiet); margin-block-start: .3rem; }
+
+/* Agents */
+.agents { padding-block: 3rem 5rem; }
+.agents-lede { margin-block-start: 1rem; }
+.agent-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--line); border-radius: 20px; overflow: hidden; margin-block-start: 2rem; }
+.agent-row li { background: var(--card); padding: 1.3rem 1.1rem; display: grid; gap: .2rem; align-content: start; }
+.agent-row strong { font-size: 1.3rem; font-stretch: 115%; font-weight: 760; }
+.agent-row span { color: var(--quiet); font-size: .9rem; }
+.note { font-size: .92rem; margin-block-start: 1rem; }
+
+/* Get started */
+.start { background: var(--card); padding-block: 5rem; }
+.start-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; }
+.start-grid > div > p:not(.fine) { margin-block-start: 1rem; }
+.steps { counter-reset: s; display: grid; gap: 1.75rem; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 2.5rem 1fr; column-gap: 1rem; }
+.steps li::before { content: counter(s); grid-row: span 2; inline-size: 2.5rem; block-size: 2.5rem; border-radius: 50%; display: grid; place-items: center; background: var(--allow); color: #fff; font-weight: 700; }
+.steps p { margin-block-start: .3rem; }
+.compatibility { margin-block-start: 2rem; padding-block-start: 1.25rem; border-block-start: 1px solid var(--line); }
+.compatibility p { font-size: .95rem; }
+.compatibility strong { color: var(--ink); }
+
+/* Compare */
+.compare { padding-block: 5rem 2rem; }
+.section-heading p { margin-block-start: 1rem; }
+.table-scroll { overflow-x: auto; margin-block-start: 2rem; background: var(--card); border-radius: 20px; }
+.table-scroll:focus-visible { outline-offset: 3px; }
+table { border-collapse: collapse; inline-size: 100%; min-inline-size: 760px; font-size: .97rem; }
+th, td { text-align: start; vertical-align: top; padding: 1rem 1.15rem; border-block-end: 1px solid var(--line); }
+thead th { font-size: .88rem; color: var(--quiet); font-weight: 600; }
+tbody th { font-weight: 680; }
+td { color: var(--body); }
+tr:last-child th, tr:last-child td { border-block-end: 0; }
+tr.us { background: #EAF5EE; }
+tr.us th { color: var(--allow); }
+
+/* Questions: one list, like an Android settings group */
+.faq { padding-block: 4rem 5rem; }
+.faq h2 { margin-block-end: 2rem; }
+.faq details { background: var(--card); }
+.faq details + details { border-block-start: 1px solid var(--line); }
+.faq h2 + details { border-start-start-radius: 20px; border-start-end-radius: 20px; }
+.faq details:last-of-type { border-end-start-radius: 20px; border-end-end-radius: 20px; }
+summary { list-style: none; cursor: pointer; padding-block: 1.15rem; padding-inline: 1.3rem 3.2rem; font-weight: 640; font-size: 1.05rem; position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; position: absolute; inset-inline-end: 1.4rem; inset-block-start: 1.45rem; inline-size: .55rem; block-size: .55rem; border-inline-end: 2px solid var(--quiet); border-block-end: 2px solid var(--quiet); transform: rotate(45deg); transition: transform 180ms var(--ease); }
+details[open] summary::after { transform: rotate(225deg); }
+summary:focus-visible { outline-offset: -3px; border-radius: 20px; }
+details p { padding-inline: 1.3rem; padding-block-end: 1.3rem; }
+
+/* Arabic */
+.arabic-section { padding-block: 4rem; background: var(--card); font-family: "Noto Sans Arabic", "Roboto Flex", sans-serif; }
+.arabic-content { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3rem; align-items: center; }
+.arabic-section h2 { font-stretch: 100%; letter-spacing: 0; line-height: 1.35; font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 700; }
+.arabic-section p { margin-block-start: 1rem; line-height: 1.85; font-size: 1.08rem; }
+.arabic-section bdi { font-family: "Roboto Flex", sans-serif; }
+
+/* Chinese */
+.zh-section { padding-block: 4rem; background: var(--shade); font-family: "Roboto Flex", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+.zh-content { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3rem; align-items: center; }
+.zh-section h2 { font-stretch: 100%; letter-spacing: 0; line-height: 1.35; font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 700; }
+.zh-section p { margin-block-start: 1rem; line-height: 1.8; font-size: 1.08rem; }
+
+/* Search pages (claude-code-android and friends) */
+.pg-hero { padding-block: 3rem 2rem; }
+.pg-unofficial { display: inline-block; font-size: .9rem; color: var(--body); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: .35rem .9rem; margin-block-end: 1.25rem; }
+.header-row .button-small { margin-inline-start: auto; }
+.pg-hero h1 { margin-block-end: 1.1rem; font-size: clamp(2.2rem, 4.4vw, 3.4rem); font-stretch: 100%; max-inline-size: 22ch; }
+.pg-body { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 3rem; padding-block: 1.5rem 4rem; align-items: start; }
+.pg-sec { padding-block: 1.5rem; border-block-start: 1px solid var(--line); }
+.pg-sec h2 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); }
+.pg-sec p, .pg-sec .plain { margin-block-start: .9rem; }
+.pg-sec .plain { color: var(--body); max-inline-size: 62ch; display: grid; gap: .55rem; padding-inline-start: 1.25rem; list-style: disc; }
+.pg-sec ol.plain { list-style: decimal; }
+.pg-download { background: var(--card); border-radius: 20px; padding: 1.5rem; border: 0; margin-block-start: 1.5rem; }
+.pg-shots { display: grid; gap: 1.25rem; position: sticky; inset-block-start: 5.5rem; }
+.pg-shots .phone-sm { inline-size: 100%; }
+@media (max-width: 900px) {
+  .pg-body { grid-template-columns: minmax(0, 1fr); }
+  .pg-shots { position: static; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+  .zh-content { grid-template-columns: minmax(0, 1fr); }
+  .site-footer nav { gap: .75rem 1.25rem; }
+}
+@media (max-width: 560px) {
+  .pg-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pg-shots li:nth-child(3) { display: none; }
+}
+
+/* Footer */
+.site-footer { padding-block: 3rem 4rem; display: grid; gap: 1rem; }
+.footer-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1rem 2rem; }
+.footer-name { color: var(--ink); font-weight: 680; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.community-note { font-size: .88rem; }
+
+/* Narrow screens */
+@media (max-width: 1080px) {
+  .main-nav { display: none; }
+  .header-row .button-small { margin-inline-start: auto; }
+}
+@media (max-width: 1240px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-block: 2.25rem 0; gap: 1.5rem; }
+  .hero-copy, .hero-stage { display: contents; }
+  .hero h1 { order: 1; }
+  .heads-up { order: 2; position: static; inline-size: 100%; max-inline-size: 400px; }
+  .lede { order: 4; margin-block-start: .25rem; }
+  .hero .actions { order: 5; margin-block-start: 0; }
+  .hero .fine { order: 6; margin-block-start: -.5rem; padding-block-end: 2.5rem; }
+  /* Right under the notification, so answering it visibly changes the phone */
+  .phone-hero { order: 3; inline-size: 100%; max-inline-size: 400px; margin: -.5rem 0 0; border-block-end: 7px solid var(--ink); border-radius: 30px; }
+}
+@media (max-width: 900px) {
+  .demo-grid, .home-grid, .start-grid, .arabic-content { grid-template-columns: minmax(0, 1fr); }
+  .demo-head { position: static; }
+  .home-copy h2, .home-copy p, .home-copy p:first-of-type { grid-column: 1; grid-row: auto; }
+  .agent-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feature-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  body { font-size: 1rem; }
+  .hero h1 { font-size: 2.15rem; }
+  .lede { font-size: 1.05rem; }
+  .actions .button { flex: 1 1 100%; }
+  .stream { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-block-end: 1rem; margin-inline: -1.25rem; padding-inline: 1.25rem; scroll-padding-inline: 1.25rem; }
+  .stream li { scroll-snap-align: start; }
+  .stream .step-text { min-block-size: 8.5rem; }
+  .stream .phone-sm { max-inline-size: 100%; }
+  .video { inline-size: 200px; }
+  .agent-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feature-list { grid-template-columns: minmax(0, 1fr); }
+  .w-list, .w-ready { inline-size: 100%; }
+  .w-small { inline-size: 62%; }
+  .demo, .home, .start { padding-block: 3.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

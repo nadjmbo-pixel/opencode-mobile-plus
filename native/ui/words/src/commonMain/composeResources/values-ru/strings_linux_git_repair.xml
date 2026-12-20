@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated with native/tools/strings/translate; English is the source. -->
+<resources>
+    <string name="linuxGitRepairAction">Починить повреждённую историю проекта</string>
+    <string name="linuxGitRepairWorking">Чиним историю проекта…</string>
+    <string name="linuxGitRepairHealthy">История этого проекта читается нормально. Чинить было нечего.</string>
+    <plurals name="linuxGitRepairRestored">
+        <item quantity="one">Восстановлен %1$d файл истории. Проект снова читается нормально.</item>
+        <item quantity="few">Восстановлено %1$d файла истории. Проект снова читается нормально.</item>
+        <item quantity="many">Восстановлено %1$d файлов истории. Проект снова читается нормально.</item>
+        <item quantity="other">Восстановлено %1$d файла истории. Проект снова читается нормально.</item>
+    </plurals>
+    <string name="linuxGitRepairMissing">Часть истории восстановить не удалось. Скопируйте проект заново или восстановите резервную копию.</string>
+    <string name="linuxGitRepairNotProject">Здесь можно чинить только проекты из папки проектов этого телефона.</string>
+    <string name="linuxGitRepairFailed">Телефон не смог закончить починку истории. Попробуйте ещё раз.</string>
+    <string name="linuxGitRepairDetailLocal">Восстанавливает файлы истории из копий внутри этого проекта. Файлы вашего проекта сохраняются.</string>
+</resources>

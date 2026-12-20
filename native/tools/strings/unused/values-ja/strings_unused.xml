@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Converted once from lib/l10n/app_ja.arb by native/tools/strings (plan 06 §13.3).
+     The ARB files are frozen with Flutter: edit this file, not the ARB. -->
+<resources>
+    <string name="e7LocaleUiClose">閉じる</string>
+    <string name="kitComposerStop">返信を停止</string>
+    <string name="chatsNewPrompt">何に取り組みましょうか？</string>
+    <string name="termuxPermissionDenied">AndroidがこのアプリにTermuxでのコマンド実行を許可しませんでした。</string>
+    <string name="e7SetupTermuxNoAnswer">Termuxから応答がありませんでした。「コピーしてTermuxを開く」をタップし、Termuxに行を貼り付けてEnterを押してから、ここに戻ってください。</string>
+    <string name="e7SetupTermuxOutdated">このTermuxは古すぎて、アプリから使えません。最新版をインストールしてから、「セットアップを続ける」をタップしてください。</string>
+    <string name="termuxInAppInsteadDetail">新しく始めます。このアプリ内で動くのでTermuxは不要です。</string>
+    <string name="termuxGuideTitle">Termuxを一度だけ接続</string>
+    <string name="e7SetupCopyOpenTermux">コピーしてTermuxを開く</string>
+    <string name="e7SetupGetTermux">Termuxを入手</string>
+    <string name="e7SetupInstallTermuxDetail">Termuxの最新のF-Droid版をインストールしてから、ここに戻ってください。</string>
+    <string name="e7SetupSetupNotStarted">Termuxは開きましたが、セットアップが始まりませんでした。もう一度試してください。それでも同じ場合は、エラーレポートをコピーしてください。</string>
+    <string name="e7SetupCheckingTermuxShort">Termuxを確認中…</string>
+    <string name="phoneSetupStartUseTermux">代わりにTermuxを使う</string>
+    <string name="phoneSetupStartTermuxHeadline">OpenCodeはTermuxでセットアップ済みです</string>
+    <string name="phoneSetupStartTermuxBody">以前にTermuxでセットアップしたものです。接続すれば引き続き使えます。</string>
+    <string name="phoneSetupStartUseTermuxOne">Termuxのものを使う</string>
+    <string name="phoneSetupStartUseTermuxOneDetail">OpenCodeはTermuxにもセットアップされています。代わりにそちらに接続します。</string>
+    <string name="phoneSetupStartTermuxNotAllowed">Termuxはインストールされていますが、このアプリはまだ許可されていません。Termux側の設定を完了してください。</string>
+    <string name="phoneSetupTermuxAllowHow">Termuxで、コピーした行を貼り付けてEnterを押してください。</string>
+    <string name="phoneSetupTermuxLeaveHint">アプリを離れても大丈夫です。Termuxは動き続け、戻ってくるとこの一覧は現在の状況から表示されます。</string>
+    <string name="phoneSetupTermuxCost">初回は約10〜15分、Termuxのストレージを使用します</string>
+    <string name="phoneSetupStartTermuxProgressHeadline">Termuxでのセットアップは%1$d%完了</string>
+    <string name="phoneSetupTermuxGetCurrent">最新のTermuxを入手</string>
+    <string name="phoneSetupTermuxOtherRuntime">Termuxでは別のOpenCodeがすでに動いています。「このスマートフォン上で」で切り替えてから、セットアップを続けてください。</string>
+    <string name="composerToolsAgentPicturesOnly">%1$sは画像のみ対応です。「フォトライブラリ」または「写真を撮る」を使ってください</string>
+</resources>

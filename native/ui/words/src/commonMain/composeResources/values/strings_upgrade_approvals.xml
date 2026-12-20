@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="approvalToolLabel">Tool: %1$s</string>
+    <string name="approvalToolTerminal">Terminal command</string>
+    <string name="approvalToolEdit">File change</string>
+    <string name="approvalToolRead">File read</string>
+    <string name="approvalToolWeb">Web request</string>
+    <string name="approvalToolOutside">Outside this project</string>
+    <string name="approvalToolOther">Other tool</string>
+    <string name="approvalCopyAsk">Copy what it asks to run</string>
+    <string name="approvalCopied">Copied</string>
+    <string name="approvalAllow">Allow</string>
+    <string name="approvalAlwaysAllowExact">Always allow %1$s</string>
+    <string name="approvalDeny">Deny</string>
+    <string name="approvalReplyLabel">Tell it what to do instead</string>
+    <string name="approvalReplySend">Deny and send</string>
+    <string name="approvalReplyJustDeny">Just deny</string>
+    <string name="approvalReplyBack">Back</string>
+    <string name="approvalReplyEmpty">Write what it should do instead, or choose Just deny.</string>
+    <string name="approvalAllowedWhat">Allowed: %1$s</string>
+    <string name="approvalAlwaysAllowedWhat">Always allowed: %1$s</string>
+    <string name="approvalDenied">Denied</string>
+    <string name="approvalDeniedInstead">Denied, asked to do this instead: “%1$s”</string>
+    <string name="approvalChangeOf">The change to %1$s</string>
+    <string name="approvalNewFileOf">New file: %1$s</string>
+    <string name="approvalChangeMissing">The agent did not say what it will write.</string>
+    <string name="approvalCopyChange">Copy the change</string>
+    <string name="approvalScopeAnyFileChange">any file change</string>
+    <string name="approvalScopeFileChangesMatching">any file change matching %1$s</string>
+    <string name="approvalScopeCommandFamily">%1$s with any arguments</string>
+    <string name="approvalScopeEverything">every request like this</string>
+    <string name="approvalScopeMatching">any request matching %1$s</string>
+    <string name="approvalAlwaysCoversWords">Always allow would also cover %1$s.</string>
+    <string name="approvalAlwaysPattern">Always allow pattern</string>
+    <string name="approvalNoteDenyOnly">Sent only if you choose Deny.</string>
+</resources>

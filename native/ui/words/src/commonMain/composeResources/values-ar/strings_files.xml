@@ -1,0 +1,34 @@
+<resources>
+    <string name="filesProjectRoot">المشروع</string>
+    <string name="filesOpenWith">فتح باستخدام</string>
+    <string name="filesOpenWithNone">لا يوجد تطبيق على هذا الهاتف يمكنه فتح هذا الملف.</string>
+    <string name="filesOpenWithFailed">تعذّر تسليم هذا الملف إلى تطبيق آخر. حاول مرة أخرى.</string>
+    <string name="filesUnavailable">لا يسمح هذا الخادم للتطبيق بتصفح ملفاته.</string>
+    <string name="filesNotConnected">خادم هذه المحادثة غير متصل. ارجع إلى المحادثة وحاول مرة أخرى.</string>
+    <string name="filesHideHidden">إخفاء الملفات المخفية</string>
+    <string name="filesOpenFailed">تعذّر فتح هذا الملف. حاول مرة أخرى.</string>
+    <string name="filesMentionFailed">تعذّرت إضافة هذا الملف إلى رسالتك. حاول مرة أخرى.</string>
+    <string name="filesFolderLabel">المجلد %1$s</string>
+    <string name="filesUp">مجلد واحد للأعلى</string>
+    <string name="filesShareStarting">جارٍ بدء المشاركة…</string>
+    <string name="filesSaveFailed">تعذّر حفظ الملف. حاول مرة أخرى.</string>
+    <!-- B-184: why a file will not open, in the file's own terms. -->
+    <string name="filesReasonTooBig">هذا الملف أكبر من أن يُعرض هنا.</string>
+    <string name="filesReasonTooBigBody">الحد الأقصى 2 ميغابايت. افتحه على الحاسوب الذي يوجد عليه، أو اطلب من الوكيل جزءًا أصغر.</string>
+    <string name="filesReasonTooBigPhoneBody">الحد الأقصى 2 ميغابايت. الملف على هذا الهاتف، لذا يمكن لتطبيق آخر فتحه: اختر «فتح باستخدام».</string>
+    <string name="filesReasonMissing">هذا الملف لم يعد موجودًا.</string>
+    <string name="filesReasonMissingBody">ربما نُقل أو حُذف.</string>
+    <string name="filesReasonDenied">لا يُسمح لهذا التطبيق بقراءة ذلك الملف.</string>
+    <string name="filesReasonDeniedBody">تحقق ممن يستطيع قراءة المجلد، ثم حاول مرة أخرى.</string>
+    <string name="filesReasonNotShowable">لا يمكن عرض هذا النوع من الملفات هنا.</string>
+    <string name="filesReasonNotShowableBody">ليس نصًا ولا صورة. افتحه على الحاسوب الذي يوجد عليه.</string>
+    <string name="filesReasonNotShowablePhoneBody">ليس نصًا ولا صورة. الملف على هذا الهاتف، لذا يمكن لتطبيق آخر فتحه: اختر «فتح باستخدام».</string>
+    <string name="filesShowingSaved">يُعرض ما حُفظ سابقًا. تعذّر الوصول إلى الخادم الآن.</string>
+    <string name="filesReasonOutside">هذا الملف خارج المشروع ولا يمكن فتحه هنا.</string>
+    <string name="filesSaveToPhone">حفظ في الهاتف</string>
+    <string name="filesReasonSaveBody">الملف على هذا الهاتف. احفظه في مساحة تخزين الهاتف لفتحه في تطبيق آخر.</string>
+    <string name="filesAddFromPhone">إضافة من الهاتف</string>
+    <string name="filesAddingFromPhone">جارٍ إضافة الملف…</string>
+    <string name="filesAddedFromPhone">تمت إضافة %1$s</string>
+    <string name="filesAddFromPhoneFailed">تعذّرت إضافة هذا الملف. لم يتغيّر شيء. حاول مرة أخرى.</string>
+</resources>

@@ -1,0 +1,2019 @@
+{
+  "area": "a-shell",
+  "pages": [
+    {
+      "id": "bootstrap-gate",
+      "title": "OpenCode could not start",
+      "kind": "screen",
+      "file": "lib/main.dart",
+      "widget": "AppBootstrapGate",
+      "presentedBy": [],
+      "line": 73,
+      "purpose": "Pre-app surface shown while AppBootstrap.create loads preferences/secure storage: a spinner with 'Starting OpenCode…', or a start-failure message with a retry.",
+      "reachedFrom": [
+        {
+          "page": "system",
+          "element": null,
+          "trigger": "app launch: runApp(AppBootstrapGate) at lib/main.dart:66; replaced by OcApp once _bootstrap != null && _controller != null"
+        }
+      ],
+      "gates": [
+        "_bootstrap == null || _controller == null"
+      ],
+      "elements": [
+        {
+          "id": "bootstrap-gate-retry",
+          "type": "button",
+          "label": "Try again",
+          "key": "retry-app-bootstrap",
+          "line": 205,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Calls _AppBootstrapGateState._load() to re-run the bootstrap loader and rebuild the ConnectionController.",
+          "gates": [
+            "shown only when !_loading (bootstrap threw; _error set)"
+          ],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "root-connecting",
+      "title": "Connecting to {name}",
+      "kind": "screen",
+      "file": "lib/main_parts/root.dart",
+      "widget": "_Root",
+      "presentedBy": [],
+      "line": 52,
+      "purpose": "Route '/' while a saved server profile is being reconnected: shows SavedServerConnectionCard (progress, or a diagnosed failure with checks and recovery actions). _Root itself returns ServersScreen when there is no profile or it needs credential re-entry, and HomeScreen once connected.",
+      "reachedFrom": [
+        {
+          "page": "system",
+          "element": null,
+          "trigger": "initialRoute '/' (main.dart:1227-1229): shown automatically when conn.profile != null, !conn.hasConnectedServer and the profile needs no credential re-entry; _connectSaved() starts conn.connect(profile) on first build"
+        }
+      ],
+      "gates": [
+        "conn.profile != null",
+        "!conn.hasConnectedServer",
+        "!(conn.profile!.requiresPasswordReentry || conn.profile!.requiresCodexTokenReentry)"
+      ],
+      "elements": [
+        {
+          "id": "root-connecting-details-toggle",
+          "type": "button",
+          "label": "Details / Hide details",
+          "key": "saved-server-details",
+          "file": "lib/ui/widgets/saved_server_connection_card.dart",
+          "line": 300,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Toggles _detailsOpen to reveal the raw error text (SelectableText).",
+          "gates": [
+            "failed (error != null || requiresTokenReentry)"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "root-connecting-termux-secondary",
+          "type": "button",
+          "label": "On this phone",
+          "key": "saved-server-open-termux",
+          "file": "lib/ui/widgets/saved_server_connection_card.dart",
+          "line": 328,
+          "action": "navigate",
+          "target": "termux-setup-installed",
+          "targetWidget": "openThisPhone",
+          "effect": "onOpenTermuxSetup (main.dart:1658): the phone's own Termux server -> openThisPhone(kind: termux), where Start is; any other loopback server -> openPhoneSetupStart.",
+          "gates": [
+            "failed",
+            "primaryIsRetry && onOpenTermuxSetup != null",
+            "widget.supportsTermux && !widget.usesConnectionToken && isLoopbackHost(Uri.tryParse(widget.baseUrl)?.host ?? '') (card) and !conn.usesConnectionToken && platformCapabilities.supportsTermux (_Root)"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "root-connecting-change",
+          "type": "button",
+          "label": "Change server",
+          "key": "saved-server-change",
+          "file": "lib/ui/widgets/saved_server_connection_card.dart",
+          "line": 369,
+          "action": "navigate",
+          "target": "servers",
+          "targetWidget": "/servers",
+          "effect": "onChangeServer -> navigator.pushNamedAndRemoveUntil('/servers', (_) => false) (main.dart:1402).",
+          "gates": [
+            "failed",
+            "!primaryIsChange"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "root-connecting-retry",
+          "type": "button",
+          "label": "Try again",
+          "key": "saved-server-retry",
+          "file": "lib/ui/widgets/saved_server_connection_card.dart",
+          "line": 359,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "onRetry -> _RootState: _started = false; _connectSaved() which calls conn.connect(profile) (main.dart:1418).",
+          "gates": [
+            "failed",
+            "!primaryIsRetry"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "root-connecting-primary-termux",
+          "type": "button",
+          "label": "Check Termux",
+          "key": "saved-server-open-termux",
+          "file": "lib/ui/widgets/saved_server_connection_card.dart",
+          "line": 255,
+          "action": "navigate",
+          "target": "phone-setup-start",
+          "targetWidget": "openPhoneSetupStart",
+          "effect": "Primary when ConnectionFailure.primary == openTermuxSetup: onOpenTermuxSetup -> openPhoneSetupStart for a loopback server that is not the phone's managed one, openThisPhone(kind: termux) for the managed one.",
+          "gates": [
+            "failure.primary == ConnectionFailureAction.openTermuxSetup && onOpenTermuxSetup != null",
+            "widget.supportsTermux && !widget.usesConnectionToken && isLoopbackHost(Uri.tryParse(widget.baseUrl)?.host ?? '') (card) and !conn.usesConnectionToken && platformCapabilities.supportsTermux (_Root)"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "root-connecting-primary-password",
+          "type": "button",
+          "label": "Update password",
+          "key": "saved-server-update-password",
+          "file": "lib/ui/widgets/saved_server_connection_card.dart",
+          "line": 391,
+          "action": "navigate",
+          "target": "servers",
+          "targetWidget": "/servers",
+          "effect": "onUpdatePassword -> navigator.pushNamedAndRemoveUntil('/servers', (_) => false, arguments: 'edit-active') which opens the active profile editor (main.dart:1409).",
+          "gates": [
+            "failure.primary == ConnectionFailureAction.updatePassword && onUpdatePassword != null"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "root-connecting-primary-token",
+          "type": "button",
+          "label": "Update token",
+          "key": "saved-server-update-token",
+          "file": "lib/ui/widgets/saved_server_connection_card.dart",
+          "line": 402,
+          "action": "navigate",
+          "target": "servers",
+          "targetWidget": "/servers",
+          "effect": "onUpdateToken -> navigator.pushNamedAndRemoveUntil('/servers', (_) => false, arguments: 'edit-active') (main.dart:1404).",
+          "gates": [
+            "failure.primary == ConnectionFailureAction.updateToken && onUpdateToken != null"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "root-connecting-primary-change",
+          "type": "button",
+          "label": "Change server",
+          "key": "saved-server-change-primary",
+          "file": "lib/ui/widgets/saved_server_connection_card.dart",
+          "line": 412,
+          "action": "navigate",
+          "target": "servers",
+          "targetWidget": "/servers",
+          "effect": "Primary variant of Change server: pushNamedAndRemoveUntil('/servers').",
+          "gates": [
+            "failure.primary == ConnectionFailureAction.changeServer"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "root-connecting-primary-retry",
+          "type": "button",
+          "label": "Try again",
+          "key": "saved-server-retry-primary",
+          "file": "lib/ui/widgets/saved_server_connection_card.dart",
+          "line": 422,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Primary variant of retry (fallback when the diagnosed primary action has no callback): _started = false; _connectSaved().",
+          "gates": [
+            "failed",
+            "failure.primary == retry or its callback is null"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "root-connecting-open-in-app-setup",
+          "type": "button",
+          "label": "Open setup",
+          "key": "saved-server-open-in-app-setup",
+          "line": 322,
+          "action": "navigate",
+          "target": "phone-setup-start",
+          "targetWidget": "openPhoneSetupStart",
+          "effect": "onOpenInAppSetup (main.dart:1636): the in-app server would not start -> openPhoneSetupStart(context), whose ready hero starts and connects it.",
+          "gates": [
+            "inAppServer && startFailure != null"
+          ],
+          "destructive": false,
+          "file": "lib/ui/widgets/saved_server_connection_card.dart"
+        }
+      ]
+    },
+    {
+      "id": "home-shell",
+      "title": "{server name} · Chats / Files / Settings",
+      "kind": "screen",
+      "file": "lib/ui/screens/home_screen.dart",
+      "widget": "HomeScreen",
+      "presentedBy": [],
+      "line": 25,
+      "purpose": "Main product shell for a connected server: top controls whose server name and status open the server switcher, and three root destinations (Chats, Files, Settings) shown as a bottom glass dock (<760dp), a rail or the PC sidebar. Chats carries the single pending badge; Files is absent when the server offers no project tools.",
+      "reachedFrom": [
+        {
+          "page": "system",
+          "element": null,
+          "trigger": "route '/' -> _Root returns HomeScreen when conn.hasConnectedServer (main.dart:1380)"
+        },
+        {
+          "page": "system",
+          "element": null,
+          "trigger": "session handoff link / AI Team link for a non-active saved server: _controller.connect(target) then navigator.pushNamedAndRemoveUntil('/home') (main.dart:782, 859)"
+        },
+        {
+          "page": "?",
+          "element": null,
+          "widget": "ServersScreen",
+          "file": "lib/ui/screens/servers_screen.dart",
+          "line": 162
+        },
+        {
+          "page": "?",
+          "element": null,
+          "widget": "ServersScreen",
+          "file": "lib/ui/screens/servers_screen.dart",
+          "line": 224
+        },
+        {
+          "page": "global-shortcuts",
+          "element": "global-shortcuts-destinations"
+        }
+      ],
+      "gates": [
+        "named route '/home' is ungated; via '/' requires conn.profile != null && conn.hasConnectedServer",
+        "cold start (HomeScreen.initialTab == null) opens on Chats; a notification, the Quick Settings tile, a widget or a shortcut that used to open the Inbox asks for Chats with the Needs you or Running filter (OpenChatsIntent / HomeScreen.initialChatFilter)"
+      ],
+      "elements": [
+        {
+          "id": "home-shell-tab-chats",
+          "type": "tab",
+          "label": "Chats",
+          "key": "home-shell-tab-chats",
+          "line": 180,
+          "action": "navigate",
+          "target": "chats-home",
+          "targetWidget": "ChatsHomeScreen",
+          "effect": "_selectTab(_chatsTab): shows ChatsHomeScreen. OpenChatsIntent re-creates it on a Needs you or Running filter. The dock icon carries the pending badge (conn.unifiedAttentionCount) when > 0.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "home-shell-tab-files",
+          "type": "tab",
+          "label": "Files",
+          "key": "home-shell-tab-files",
+          "line": 200,
+          "action": "navigate",
+          "target": "project-hub",
+          "targetWidget": "ProjectHub",
+          "effect": "_selectTab(_filesTab): shows ProjectHub (the Files tab: title, project chip, tools). _safeTab falls back to Chats when the server offers no project tool.",
+          "gates": [
+            "ProjectHub.isAvailable(conn.capabilities): fileBrowsing || terminal || projectManagement (destination hidden and body replaced by SizedBox.shrink otherwise, e.g. Codex and Paseo)"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "home-shell-tab-more",
+          "type": "tab",
+          "label": "Settings",
+          "key": null,
+          "line": 208,
+          "action": "navigate",
+          "target": "settings",
+          "targetWidget": "SettingsScreen",
+          "effect": "_selectTab(_settingsTab): shows the Settings hub, SettingsScreen(controller: conn, embedded: true).",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "home-shell-back-gesture",
+          "type": "gesture",
+          "label": "[system back]",
+          "key": null,
+          "line": 322,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_onRootPop: on Files, ProjectHubBackController.handleBack() first unwinds the file browser and then returns to the hub; any other tab returns to Chats; on Chats a second Back within 2 s calls SystemNavigator.pop().",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "home-shell-shortcut-destinations",
+          "type": "gesture",
+          "label": "Ctrl/Cmd+1 … 3",
+          "key": null,
+          "line": 80,
+          "action": "navigate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "onAppShortcut(SelectDestinationIntent): _selectTab(_safeTab(index, conn.capabilities)); the index is the visible position (1 Chats, 2 Files, 3 Settings).",
+          "gates": [
+            "desktopInteractions (AppShortcuts only installed on desktop)",
+            "HomeScreen route isCurrent"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "home-shell-shortcut-find",
+          "type": "gesture",
+          "label": "Ctrl/Cmd+F",
+          "key": null,
+          "line": 85,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "onAppShortcut(FindInSurfaceIntent): bumps _findInFiles; ProjectHub opens Files and focuses its search field.",
+          "gates": [
+            "desktopInteractions",
+            "_tab == _projectTab && conn.capabilities.fileBrowsing"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "home-shell-shortcut-terminal",
+          "type": "gesture",
+          "label": "Ctrl/Cmd+`",
+          "key": null,
+          "line": 90,
+          "action": "navigate",
+          "target": "terminal",
+          "targetWidget": "TerminalPage",
+          "effect": "onAppShortcut(OpenTerminalIntent): Navigator.push(MaterialPageRoute(TerminalPage(controller: conn))).",
+          "gates": [
+            "desktopInteractions",
+            "conn.capabilities.terminal"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "home-shell-server-switcher",
+          "type": "button",
+          "label": "<server name> + status dot (semantics: Server: {name}; hint: Switch server)",
+          "key": "server-switcher-button",
+          "line": 543,
+          "action": "open-sheet",
+          "target": "server-switcher-sheet",
+          "targetWidget": "showServerSwitcher",
+          "effect": "_openServerSwitcher(conn): showServerSwitcher(context, conn); the returned choice is acted on after the sheet closed: pushNamed('/servers', arguments: ServersRouteRequest), openThisPhone(kind: termux) for ServerSwitcherOpenPhoneSetup, runPhoneServerAction for a This phone card action (manage opens This phone), or conn.disconnect() + pushNamedAndRemoveUntil('/servers').",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "home-shell-banner-update-token",
+          "type": "button",
+          "label": "Update token",
+          "key": "banner-update-token",
+          "file": "lib/ui/widgets/connection_status_banner.dart",
+          "line": 44,
+          "action": "navigate",
+          "target": "servers",
+          "targetWidget": "/servers",
+          "effect": "ConnectionStatusBanner (token rejected): Navigator.pushNamed('/servers', arguments: 'edit-active').",
+          "gates": [
+            "conn.status != StreamStatus.connected",
+            "controller.passwordRejected && controller.usesConnectionToken"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "home-shell-banner-update-password",
+          "type": "button",
+          "label": "Update password",
+          "key": "banner-update-password",
+          "file": "lib/ui/widgets/connection_status_banner.dart",
+          "line": 72,
+          "action": "navigate",
+          "target": "servers",
+          "targetWidget": "/servers",
+          "effect": "ConnectionStatusBanner (password rejected): Navigator.pushNamed('/servers', arguments: 'edit-active').",
+          "gates": [
+            "conn.status != StreamStatus.connected",
+            "controller.passwordRejected && !controller.usesConnectionToken"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "home-shell-banner-retry",
+          "type": "button",
+          "label": "Try again / Retrying",
+          "key": null,
+          "file": "lib/ui/widgets/connection_status_banner.dart",
+          "line": 120,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "controller.retryConnection(); disabled while controller.manualReconnectInProgress.",
+          "gates": [
+            "conn.status != StreamStatus.connected",
+            "!controller.passwordRejected"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "home-shell-banner-details",
+          "type": "button",
+          "label": "Details",
+          "key": "connection-banner-details",
+          "file": "lib/ui/widgets/connection_status_banner.dart",
+          "line": 128,
+          "action": "open-sheet",
+          "target": "connection-status-details-sheet",
+          "targetWidget": "ConnectionStatusBanner._showDetails",
+          "effect": "_showDetails(...) opens the connection details bottom sheet.",
+          "gates": [
+            "conn.status != StreamStatus.connected",
+            "!controller.passwordRejected"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "home-shell-app-exit-keep-running",
+          "type": "button",
+          "label": "Keep it running",
+          "key": "app-exit-keep-running",
+          "file": "lib/ui/widgets/app_exit_notice.dart",
+          "line": 76,
+          "action": "navigate",
+          "target": "notifications-settings",
+          "targetWidget": "openKeepRunningScreen",
+          "effect": "AppExitNoticeLine (app_exit_notice.dart): KitAction onPressed -> openKeepRunningScreen(context); offered only when notice.offersKeepAlive, after Android ended the app while the built-in server ran (AppExitRecovery).",
+          "gates": [
+            "recovery.notice != null && notice.offersKeepAlive"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "home-shell-app-exit-dismiss",
+          "type": "icon-button",
+          "label": "Dismiss",
+          "key": "kit-notice-dismiss",
+          "file": "lib/ui/kit/kit_notice.dart",
+          "line": 140,
+          "action": "other",
+          "target": null,
+          "effect": "AppExitNoticeLine's KitNotice.onDismiss -> recovery.dismiss(): the notice folds away and does not return.",
+          "gates": [
+            "recovery.notice != null"
+          ],
+          "destructive": false
+        }
+      ],
+      "states": [
+        "first run (FirstRun.landingPending): stays on Work while controller.workspaceChoiceRequired shows the folder chooser, then _openFirstConversation() creates a conversation and pushes '/chat/<id>' with ChatRouteArguments.firstRun() (keyboard up); Back returns to Work. Choosing another tab ends the steering."
+      ]
+    },
+    {
+      "id": "server-switcher-sheet",
+      "title": "[Server switcher]",
+      "kind": "sheet",
+      "file": "lib/ui/widgets/server_switcher_sheet.dart",
+      "widget": "ServerSwitcherSheet",
+      "presentedBy": [
+        "showServerSwitcher"
+      ],
+      "line": 51,
+      "purpose": "The single door to servers while connected: the current server with its status, the server found on this phone (controlled in place), the other saved servers, Add server, Manage servers, and Disconnect last and apart. The sheet only chooses; connecting, credentials, adding and forgetting run on the Servers screen through a ServersRouteRequest.",
+      "reachedFrom": [
+        {
+          "page": "home-shell",
+          "element": "home-shell-server-switcher"
+        }
+      ],
+      "gates": [],
+      "sheetKey": "server-switcher-sheet",
+      "elements": [
+        {
+          "id": "server-switcher-sheet-profile",
+          "key": "server-switcher-profile-<profile.id>",
+          "target": "servers",
+          "targetWidget": "/servers",
+          "gates": [
+            "every saved profile except the current one"
+          ],
+          "destructive": false,
+          "type": "list-tile",
+          "label": "<saved server name> / <baseUrl>",
+          "line": 159,
+          "action": "navigate",
+          "effect": "Pops ServerSwitcherOpenServers(ServersRouteRequest.connect(profile.id)); the shell pushes '/servers' and ServersScreen._handleRouteRequest runs _connect(profile): runtime-choice detour to the phone setup, the editor when the password or token must be re-entered, otherwise conn.connect(profile) and '/home'; a failure is shown inline on the Servers list."
+        },
+        {
+          "id": "server-switcher-sheet-add",
+          "key": "server-switcher-add",
+          "target": "profile-editor",
+          "targetWidget": "_ProfileEditorScreen",
+          "gates": [],
+          "destructive": false,
+          "type": "list-tile",
+          "label": "Add server",
+          "line": 184,
+          "action": "navigate",
+          "effect": "Pops ServerSwitcherOpenServers(ServersRouteRequest.add()); the shell pushes '/servers', which opens the new-server editor (_edit()) on arrival."
+        },
+        {
+          "id": "server-switcher-sheet-manage",
+          "key": "server-switcher-manage",
+          "target": "servers",
+          "targetWidget": "/servers",
+          "gates": [],
+          "destructive": false,
+          "type": "list-tile",
+          "label": "Manage servers",
+          "line": 192,
+          "action": "navigate",
+          "effect": "Pops ServerSwitcherOpenServers(); the shell pushes '/servers'."
+        },
+        {
+          "id": "server-switcher-sheet-disconnect",
+          "key": "server-switcher-disconnect",
+          "target": "settings-disconnect-sheet",
+          "targetWidget": "confirmDisconnectServer",
+          "gates": [
+            "controller.profile != null"
+          ],
+          "destructive": true,
+          "type": "button",
+          "label": "Disconnect",
+          "line": 204,
+          "action": "open-sheet",
+          "effect": "confirmDisconnectServer(context, controller); on cancel the switcher stays open; on confirm pops ServerSwitcherLeave and the shell runs conn.disconnect() then pushNamedAndRemoveUntil('/servers')."
+        }
+      ]
+    },
+    {
+      "id": "connection-status-details-sheet",
+      "title": "Connection lost / Reconnecting",
+      "kind": "sheet",
+      "file": "lib/ui/widgets/connection_status_banner.dart",
+      "widget": "ConnectionStatusBanner._showDetails",
+      "presentedBy": [],
+      "line": 150,
+      "purpose": "Explains the lost/reconnecting state, shows the raw connection error, and offers retry or changing server.",
+      "reachedFrom": [
+        {
+          "page": "home-shell",
+          "element": "home-shell-banner-details"
+        },
+        {
+          "page": "embedded-connection-status-banner",
+          "element": "embedded-connection-status-banner-details"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "connection-status-details-sheet-retry",
+          "type": "button",
+          "label": "Try again / Retrying",
+          "key": null,
+          "line": 196,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Pops the sheet then controller.retryConnection(); disabled when manualRetry.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "connection-status-details-sheet-change-server",
+          "type": "button",
+          "label": "Change server",
+          "key": null,
+          "line": 211,
+          "action": "navigate",
+          "target": "servers",
+          "targetWidget": "/servers",
+          "effect": "Pops the sheet then Navigator.pushNamed('/servers').",
+          "gates": [
+            "showChangeServer && !manualRetry"
+          ],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "embedded-connection-status-banner",
+      "title": "[Connection status banner]",
+      "kind": "overlay",
+      "file": "lib/ui/widgets/connection_status_banner.dart",
+      "widget": "ConnectionStatusBanner",
+      "presentedBy": [],
+      "line": 11,
+      "purpose": "Same MaterialBanner as on home-shell, embedded by ChatScreen (lib/ui/screens/chat_screen.dart:6537); hidden when controller.status == StreamStatus.connected.",
+      "reachedFrom": [],
+      "gates": [
+        "controller.status != StreamStatus.connected"
+      ],
+      "elements": [
+        {
+          "id": "embedded-connection-status-banner-update-token",
+          "type": "button",
+          "label": "Update token",
+          "key": "banner-update-token",
+          "line": 44,
+          "action": "navigate",
+          "target": "servers",
+          "targetWidget": "/servers",
+          "effect": "Navigator.pushNamed('/servers', arguments: 'edit-active').",
+          "gates": [
+            "controller.passwordRejected && controller.usesConnectionToken"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "embedded-connection-status-banner-update-password",
+          "type": "button",
+          "label": "Update password",
+          "key": "banner-update-password",
+          "line": 72,
+          "action": "navigate",
+          "target": "servers",
+          "targetWidget": "/servers",
+          "effect": "Navigator.pushNamed('/servers', arguments: 'edit-active').",
+          "gates": [
+            "controller.passwordRejected && !controller.usesConnectionToken"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "embedded-connection-status-banner-retry",
+          "type": "button",
+          "label": "Try again / Retrying",
+          "key": null,
+          "line": 120,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "controller.retryConnection(); disabled while manualReconnectInProgress.",
+          "gates": [
+            "!controller.passwordRejected"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "embedded-connection-status-banner-details",
+          "type": "button",
+          "label": "Details",
+          "key": "connection-banner-details",
+          "line": 128,
+          "action": "open-sheet",
+          "target": "connection-status-details-sheet",
+          "targetWidget": "ConnectionStatusBanner._showDetails",
+          "effect": "_showDetails(...).",
+          "gates": [
+            "!controller.passwordRejected"
+          ],
+          "destructive": false
+        }
+      ],
+      "embeddedIn": [
+        "ChatScreen"
+      ]
+    },
+    {
+      "id": "question-sheet",
+      "title": "OpenCode needs input",
+      "kind": "sheet",
+      "file": "lib/ui/screens/chat/question_sheet.dart",
+      "widget": "showQuestionSheet",
+      "presentedBy": [
+        "showQuestionSheet"
+      ],
+      "line": 351,
+      "purpose": "Answer surface for a pending assistant question: per-prompt choices (single/multi), optional custom answer, dismiss or send.",
+      "reachedFrom": [],
+      "gates": [
+        "controller.isRequestPending(controller.questionIdentity(question))"
+      ],
+      "elements": []
+    },
+    {
+      "id": "global-shortcuts",
+      "title": "[Global keyboard shortcuts]",
+      "kind": "overlay",
+      "file": "lib/ui/desktop/shortcuts.dart",
+      "widget": "AppShortcuts",
+      "presentedBy": [],
+      "line": 256,
+      "purpose": "App-wide desktop shortcut layer installed above the navigator in MaterialApp.builder (main.dart:1198). Each binding accepts Control or Meta. Surfaces mixing in AppShortcutSurface may claim an intent first (AppShortcutSignals.dispatch, newest first, current route only); otherwise the shell fallback below runs.",
+      "reachedFrom": [
+        {
+          "page": "system",
+          "element": null,
+          "trigger": "always active on desktop builds while OcApp is mounted"
+        }
+      ],
+      "gates": [
+        "desktopInteractions (platformCapabilities.isDesktop); AppShortcuts returns child untouched otherwise"
+      ],
+      "elements": [
+        {
+          "id": "global-shortcuts-palette",
+          "type": "gesture",
+          "label": "Ctrl/Cmd+K",
+          "key": null,
+          "line": 305,
+          "action": "open-dialog",
+          "target": "command-palette-dialog",
+          "targetWidget": "showCommandPalette",
+          "effect": "OpenCommandPaletteIntent fallback: showCommandPalette(context, handlers.paletteCommands(context)) with _OcAppState._shellCommands.",
+          "gates": [
+            "desktopInteractions (platformCapabilities.isDesktop); AppShortcuts returns child untouched otherwise"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "global-shortcuts-new-session",
+          "type": "gesture",
+          "label": "Ctrl/Cmd+N",
+          "key": null,
+          "line": 316,
+          "action": "navigate",
+          "target": "chat",
+          "targetWidget": "/chat/<sessionID>",
+          "effect": "NewSessionIntent fallback: _OcAppState._startNewSession -> _controller.createSession() then pushNamed('/chat/<id>', arguments: ChatRouteArguments.newlyCreated()); failure shows a snackbar with productErrorText.",
+          "gates": [
+            "desktopInteractions (platformCapabilities.isDesktop); AppShortcuts returns child untouched otherwise"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "global-shortcuts-find",
+          "type": "gesture",
+          "label": "Ctrl/Cmd+F",
+          "key": null,
+          "line": 339,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "FindInSurfaceIntent: no shell fallback (no-op) — only a claiming surface (HomeScreen on Files, others) services it; registered so the key does not type a character.",
+          "gates": [
+            "desktopInteractions (platformCapabilities.isDesktop); AppShortcuts returns child untouched otherwise"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "global-shortcuts-settings",
+          "type": "gesture",
+          "label": "Ctrl/Cmd+,",
+          "key": null,
+          "line": 320,
+          "action": "navigate",
+          "target": "settings",
+          "targetWidget": "SettingsScreen",
+          "effect": "OpenSettingsIntent fallback: _OcAppState._openSettings pushes SettingsScreen(controller).",
+          "gates": [
+            "desktopInteractions (platformCapabilities.isDesktop); AppShortcuts returns child untouched otherwise"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "global-shortcuts-close-route",
+          "type": "gesture",
+          "label": "Ctrl/Cmd+W",
+          "key": null,
+          "line": 324,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "CloseRouteIntent fallback: navigator.maybePop() (PopScope vetoes respected).",
+          "gates": [
+            "desktopInteractions (platformCapabilities.isDesktop); AppShortcuts returns child untouched otherwise"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "global-shortcuts-help",
+          "type": "gesture",
+          "label": "Ctrl/Cmd+/",
+          "key": null,
+          "line": 330,
+          "action": "open-dialog",
+          "target": "shortcuts-help-dialog",
+          "targetWidget": "showShortcutsHelp",
+          "effect": "ShowShortcutsHelpIntent fallback: showShortcutsHelp(context).",
+          "gates": [
+            "desktopInteractions (platformCapabilities.isDesktop); AppShortcuts returns child untouched otherwise"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "global-shortcuts-terminal",
+          "type": "gesture",
+          "label": "Ctrl/Cmd+`",
+          "key": null,
+          "line": 350,
+          "action": "navigate",
+          "target": "terminal",
+          "targetWidget": "TerminalPage",
+          "effect": "OpenTerminalIntent fallback: dispatchAtShellRoot pops to the first route and re-dispatches; HomeScreen.onAppShortcut then pushes TerminalPage when conn.capabilities.terminal.",
+          "gates": [
+            "desktopInteractions (platformCapabilities.isDesktop); AppShortcuts returns child untouched otherwise",
+            "conn.capabilities.terminal (checked by HomeScreen)"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "global-shortcuts-destinations",
+          "type": "gesture",
+          "label": "Ctrl/Cmd+1 … 4",
+          "key": null,
+          "line": 346,
+          "action": "navigate",
+          "target": "home-shell",
+          "targetWidget": "HomeScreen",
+          "effect": "SelectDestinationIntent(0..3) fallback: dispatchAtShellRoot pops every pushed route, then HomeScreen.onAppShortcut selects Workspace/Files/Activity/More.",
+          "gates": [
+            "desktopInteractions (platformCapabilities.isDesktop); AppShortcuts returns child untouched otherwise"
+          ],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "command-palette-dialog",
+      "title": "[Command launcher]",
+      "kind": "dialog",
+      "file": "lib/ui/desktop/shortcuts.dart",
+      "widget": "_CommandPalette",
+      "presentedBy": [
+        "showCommandPalette"
+      ],
+      "line": 388,
+      "purpose": "Searchable Ctrl+K command launcher listing the shell commands supplied by _OcAppState._shellCommands (main.dart:1080); surfaces that claim OpenCommandPaletteIntent may present their own command list.",
+      "reachedFrom": [
+        {
+          "page": "global-shortcuts",
+          "element": "global-shortcuts-palette"
+        }
+      ],
+      "gates": [
+        "desktopInteractions (platformCapabilities.isDesktop); AppShortcuts returns child untouched otherwise",
+        "commands.isNotEmpty"
+      ],
+      "elements": [
+        {
+          "id": "command-palette-dialog-query",
+          "type": "text-field",
+          "label": "Type a command…",
+          "key": "command-palette-query",
+          "line": 471,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "onChanged resets the highlight and filters commands by label/hint; onSubmitted runs the highlighted command (_runHighlighted).",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "command-palette-dialog-arrows",
+          "type": "gesture",
+          "label": "Arrow Up / Arrow Down",
+          "key": null,
+          "line": 455,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "CallbackShortcuts: _move(±1) changes the highlighted row.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "command-palette-dialog-row",
+          "type": "list-tile",
+          "label": "<command label>",
+          "key": "command-<label>",
+          "line": 507,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Row template: _run(command) pops the dialog then calls command.onInvoke. Concrete shell commands follow.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "command-palette-dialog-cmd-new-session",
+          "type": "list-tile",
+          "label": "New session (Ctrl + N; ⌘ on macOS)",
+          "key": "command-New session",
+          "file": "lib/main.dart",
+          "line": 471,
+          "action": "navigate",
+          "target": "chat",
+          "targetWidget": "/chat/<sessionID>",
+          "effect": "_startNewSession(): createSession then pushNamed('/chat/<id>').",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "command-palette-dialog-cmd-workspace",
+          "type": "list-tile",
+          "label": "Workspace (Ctrl + 1; ⌘ on macOS)",
+          "key": "command-Workspace",
+          "file": "lib/main.dart",
+          "line": 1101,
+          "action": "navigate",
+          "target": "home-shell",
+          "targetWidget": "HomeScreen",
+          "effect": "go(0): dispatchAtShellRoot(SelectDestinationIntent(0)).",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "command-palette-dialog-cmd-files",
+          "type": "list-tile",
+          "label": "Files (Ctrl + 2; ⌘ on macOS)",
+          "key": "command-Files",
+          "file": "lib/main.dart",
+          "line": 1108,
+          "action": "navigate",
+          "target": "home-shell",
+          "targetWidget": "HomeScreen",
+          "effect": "go(1): dispatchAtShellRoot(SelectDestinationIntent(1)); HomeScreen falls back to Workspace without capabilities.fileBrowsing.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "command-palette-dialog-cmd-activity",
+          "type": "list-tile",
+          "label": "Activity (Ctrl + 3; ⌘ on macOS)",
+          "key": "command-Activity",
+          "file": "lib/main.dart",
+          "line": 1115,
+          "action": "navigate",
+          "target": "home-shell",
+          "targetWidget": "HomeScreen",
+          "effect": "go(2): dispatchAtShellRoot(SelectDestinationIntent(2)).",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "command-palette-dialog-cmd-more",
+          "type": "list-tile",
+          "label": "More (Ctrl + 4; ⌘ on macOS)",
+          "key": "command-More",
+          "file": "lib/main.dart",
+          "line": 1122,
+          "action": "navigate",
+          "target": "home-shell",
+          "targetWidget": "HomeScreen",
+          "effect": "go(3): dispatchAtShellRoot(SelectDestinationIntent(3)).",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "command-palette-dialog-cmd-settings",
+          "type": "list-tile",
+          "label": "Settings (Ctrl + 4; ⌘ on macOS)",
+          "key": "command-Settings",
+          "file": "lib/main.dart",
+          "line": 1125,
+          "action": "navigate",
+          "target": "settings",
+          "targetWidget": "SettingsScreen",
+          "effect": "DesktopCommand \"Settings\": go(3) returns to the shell root and selects the Settings tab. It replaces the separate \"More\" and \"Settings\" commands; Ctrl/Cmd+, still pushes the same hub over the current screen.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "command-palette-dialog-cmd-shortcuts",
+          "type": "list-tile",
+          "label": "Keyboard shortcuts (Ctrl + /; ⌘ on macOS)",
+          "key": "command-Keyboard shortcuts",
+          "file": "lib/ui/desktop/shortcuts.dart",
+          "line": 403,
+          "action": "open-dialog",
+          "target": "shortcuts-help-dialog",
+          "targetWidget": "showShortcutsHelp",
+          "effect": "showShortcutsHelp(context).",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "command-palette-dialog-cmd-refresh",
+          "type": "list-tile",
+          "label": "Refresh sessions",
+          "key": "command-Refresh sessions",
+          "file": "lib/main.dart",
+          "line": 1141,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_controller.refreshSessions().",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "command-palette-dialog-cmd-diagnostics",
+          "type": "list-tile",
+          "label": "Diagnostics",
+          "key": "command-Diagnostics",
+          "file": "lib/main_parts/alerts_and_shortcuts.dart",
+          "line": 247,
+          "action": "navigate",
+          "target": "app-diagnostics",
+          "targetWidget": "/debug",
+          "effect": "navigator.pushNamed('/debug') -> AppDiagnosticsScreen.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "command-palette-dialog-cmd-search-index",
+          "type": "list-tile",
+          "label": "<search index entry title> (In <parent screen>)",
+          "key": null,
+          "file": "lib/main_parts/alerts_and_shortcuts.dart",
+          "line": 255,
+          "action": "navigate",
+          "target": null,
+          "effect": "One DesktopCommand per gated entry of searchIndex(l10n, scope) except the four tabs, Keyboard shortcuts and Diagnostics (already listed): entry.open(navigator overlay context, scope). The palette also matches the entry's hidden keywords.",
+          "gates": [
+            "desktopInteractions",
+            "each entry's own gate in lib/ui/search/search_index.dart"
+          ],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "shortcuts-help-dialog",
+      "title": "Keyboard shortcuts",
+      "kind": "dialog",
+      "file": "lib/ui/desktop/shortcuts.dart",
+      "widget": "showShortcutsHelp",
+      "presentedBy": [
+        "showShortcutsHelp"
+      ],
+      "line": 548,
+      "purpose": "Read-only AlertDialog (key 'keyboard-shortcuts-sheet') listing every shortcut: Mod+K, N, F, 1…4, ',', '`', W, Enter (send prompt), C (copy transcript), F2/Shift+F2 (recent model), Ctrl+B (move running work to background), F3/Shift+F3 (next/previous find match), ↑/↓ (prompt history), '/', Esc, and context-menu keys.",
+      "reachedFrom": [
+        {
+          "page": "global-shortcuts",
+          "element": "global-shortcuts-help"
+        },
+        {
+          "page": "command-palette-dialog",
+          "element": "command-palette-dialog-cmd-shortcuts"
+        },
+        {
+          "page": "?",
+          "element": null,
+          "widget": "SettingsScreen (key 'library-keyboard-shortcuts', gated by desktopInteractions)",
+          "file": "lib/ui/screens/library_screen.dart",
+          "line": 225
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "shortcuts-help-dialog-close",
+          "type": "button",
+          "label": "Close",
+          "key": null,
+          "line": 596,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Navigator.of(context).pop().",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "system-entry",
+      "title": "[System entry points: share, launcher shortcuts, links, notifications]",
+      "kind": "overlay",
+      "file": "lib/main.dart",
+      "widget": "_OcAppState",
+      "presentedBy": [],
+      "line": 259,
+      "purpose": "Non-UI navigation handled by OcApp: each element is one external trigger and where it lands. Nothing is sent on the user's behalf; an undeliverable trigger is consumed with a snackbar notice and usually opens '/servers' (_showServersForLaunch, skipped when '/servers' is already on top).",
+      "reachedFrom": [
+        {
+          "page": "system",
+          "element": null,
+          "trigger": "ShareIntent, LaunchShortcut, SessionLinkIntent listeners and ConnectionController.pendingCodingAlertOpen (consumed on resume)"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "system-entry-share-text",
+          "type": "gesture",
+          "label": "[text shared from another app]",
+          "key": null,
+          "line": 349,
+          "action": "navigate",
+          "target": "chat",
+          "targetWidget": "ChatScreen",
+          "effect": "_scheduleShareRoute: waits for a connected server (snackbar 'Connect to a server and the shared text opens in a new session.' once), then _controller.createSession() and pushes ChatScreen(sessionID, initialText: text); failure shows the share-failed banner.",
+          "gates": [
+            "_controller.hasConnectedServer && !_controller.connectionLoading && !_controller.locationLoading"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "system-entry-launch-connect",
+          "type": "gesture",
+          "label": "[launcher shortcut: Connect]",
+          "key": null,
+          "line": 530,
+          "action": "navigate",
+          "target": "servers",
+          "targetWidget": "/servers",
+          "effect": "LaunchAction.connect -> _showServersForLaunch: navigator.pushNamed('/servers').",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "system-entry-launch-new-task",
+          "type": "gesture",
+          "label": "[launcher shortcut: New task]",
+          "key": null,
+          "line": 548,
+          "action": "navigate",
+          "target": "chat",
+          "targetWidget": "/chat/<sessionID>",
+          "effect": "_openNewTaskForLaunch: createSession then pushNamed('/chat/<id>', arguments: ChatRouteArguments.newlyCreated()); no profile / credential re-entry / failed connection -> '/servers' plus notice.",
+          "gates": [
+            "_controller.profile != null",
+            "!_launchProfileNeedsReentry",
+            "_controller.hasConnectedServer && !_controller.connectionLoading && !_controller.locationLoading"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "system-entry-launch-pinned-session",
+          "type": "gesture",
+          "label": "[launcher shortcut / widget row: pinned session]",
+          "key": null,
+          "line": 605,
+          "action": "navigate",
+          "target": "chat",
+          "targetWidget": "/chat/<sessionID>",
+          "effect": "_openSessionForLaunch: pushNamed('/chat/<launch.sessionID>') unless already on top; a launch for another saved profile is dropped with a notice.",
+          "gates": [
+            "_controller.profile?.id == launch.profileID",
+            "!_launchProfileNeedsReentry",
+            "_controller.hasConnectedServer && !_controller.connectionLoading && !_controller.locationLoading"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "system-entry-launch-activity",
+          "type": "gesture",
+          "label": "[Quick Settings tile: Activity]",
+          "key": null,
+          "line": 645,
+          "action": "navigate",
+          "target": "chats-home",
+          "targetWidget": "ChatsHomeScreen",
+          "effect": "_openActivityForLaunch: dispatches OpenChatsIntent(needsYou: true) at the shell root so Chats opens on its 'Needs you' filter; without a saved profile opens '/servers'.",
+          "gates": [
+            "_controller.profile != null"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "system-entry-session-link",
+          "type": "gesture",
+          "label": "[opencode-mobile://session handoff link]",
+          "key": null,
+          "line": 748,
+          "action": "navigate",
+          "target": "chat",
+          "targetWidget": "/chat/<sessionID>",
+          "effect": "_openSessionForLink: unknown server -> session-link-server-missing banner; other saved server -> _controller.connect(target), pushNamedAndRemoveUntil('/home') then pushNamed('/chat/<id>'); active server -> pushNamed('/chat/<id>').",
+          "gates": [
+            "saved profile with link.profileID exists and needs no credential re-entry"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "system-entry-team-link-gate",
+          "type": "gesture",
+          "label": "[opencode-mobile://team link or AI Team notification: gate]",
+          "key": null,
+          "line": 880,
+          "action": "navigate",
+          "target": "team-projects",
+          "targetWidget": "TeamProjectsScreen",
+          "effect": "_openTeamLink/_pushTeamDestination: pushes teamProjectDestination (TeamProjectsScreen) with the gate's project selected and its sheet opening once the orchestration snapshot settles; a profile without the plugin gets Chats on 'Needs you'; switches server first like the session link.",
+          "gates": [
+            "saved profile exists, no credential re-entry",
+            "_controller.hasConnectedServer && !_controller.connectionLoading && !_controller.locationLoading"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "system-entry-team-link-run",
+          "type": "gesture",
+          "label": "[opencode-mobile://team link or AI Team notification: run]",
+          "key": null,
+          "line": 889,
+          "action": "navigate",
+          "target": "team-conversation",
+          "targetWidget": "TeamConversationScreen",
+          "effect": "_pushTeamDestination: pushes TeamConversation.route(team, runId: link.id), the task's conversation (P0.3); without _controller.orchestration pushes plain ActivityScreen.",
+          "gates": [
+            "_controller.orchestration != null (else ActivityScreen)"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "system-entry-alert-quota",
+          "type": "gesture",
+          "label": "[notification tap: quota alert]",
+          "key": null,
+          "line": 982,
+          "action": "navigate",
+          "target": "usage-hub",
+          "targetWidget": "UsageHubScreen",
+          "effect": "_scheduleCodingAlertRoute: quotaMonitor.resolveRoute(...) then pushes UsageHubScreen(initialSection: remaining)(controller); unresolved -> snackbar quotaMonitorSourceChanged.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "system-entry-alert-monitored-request",
+          "type": "gesture",
+          "label": "[notification tap: monitored profile request]",
+          "key": null,
+          "line": 83,
+          "action": "other",
+          "target": null,
+          "targetWidget": "openMonitoredRequest",
+          "effect": "target.monitorToken non-empty: profileMonitor.routeForToken(...) then openMonitoredRequest(navigator.context, _controller, route) (lib/ui/screens/profile_monitor_screen.dart); mismatch -> snackbar monitorOpenFailed.",
+          "gates": [],
+          "destructive": false,
+          "file": "lib/main_parts/alerts_and_shortcuts.dart"
+        },
+        {
+          "id": "system-entry-alert-question",
+          "type": "gesture",
+          "label": "[notification tap: question]",
+          "key": null,
+          "line": 1033,
+          "action": "navigate",
+          "target": "chat",
+          "targetWidget": "/chat/<sessionID>",
+          "effect": "_pushAlertChat lands on the question's card in its conversation (landOnRequestID), where answering is inline.",
+          "gates": [
+            "_controller.hasConnectedServer"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "system-entry-alert-session",
+          "type": "gesture",
+          "label": "[notification tap: other coding alert]",
+          "key": null,
+          "line": 68,
+          "action": "navigate",
+          "target": "chat",
+          "targetWidget": "ChatScreen",
+          "effect": "Pushes ChatScreen(sessionID: target.sessionID).",
+          "gates": [
+            "_controller.hasConnectedServer"
+          ],
+          "destructive": false,
+          "file": "lib/main_parts/share_route.dart"
+        }
+      ]
+    },
+    {
+      "id": "share-session-failed-banner",
+      "title": "Shared text kept. Could not open a session. Retry when the connection is ready.",
+      "kind": "overlay",
+      "file": "lib/main.dart",
+      "widget": "_scheduleShareRoute",
+      "presentedBy": [],
+      "line": 427,
+      "purpose": "MaterialBanner shown through the app ScaffoldMessenger when creating the session for shared text fails.",
+      "reachedFrom": [
+        {
+          "page": "system-entry",
+          "element": "system-entry-share-text"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "share-session-failed-banner-retry",
+          "type": "button",
+          "label": "Retry",
+          "key": null,
+          "line": 431,
+          "action": "other",
+          "target": null,
+          "targetWidget": "ChatScreen",
+          "effect": "Clears _failedShareText, hides the banner and calls _scheduleShareRoute() again (createSession + push ChatScreen).",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "session-link-server-missing-banner",
+      "title": "This server is not saved on this phone. Add it under Servers, then scan the code again.",
+      "kind": "overlay",
+      "file": "lib/main_parts/link_routes.dart",
+      "widget": "_showSessionLinkServerMissing",
+      "presentedBy": [],
+      "line": 299,
+      "purpose": "MaterialBanner (key 'session-link-server-missing') for a session or AI Team link naming an unknown server.",
+      "reachedFrom": [
+        {
+          "page": "system-entry",
+          "element": "system-entry-session-link"
+        },
+        {
+          "page": "system-entry",
+          "element": "system-entry-team-link-gate"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "session-link-server-missing-banner-dismiss",
+          "type": "button",
+          "label": "Dismiss",
+          "key": null,
+          "line": 309,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "hideCurrentMaterialBanner().",
+          "gates": [],
+          "destructive": false,
+          "file": "lib/main_parts/link_routes.dart"
+        },
+        {
+          "id": "session-link-server-missing-banner-open-servers",
+          "type": "button",
+          "label": "Open Servers",
+          "key": null,
+          "line": 936,
+          "action": "navigate",
+          "target": "servers",
+          "targetWidget": "/servers",
+          "effect": "Hides the banner then _showServersForLaunch -> pushNamed('/servers').",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "desktop-release-notice",
+      "title": "OpenCode {tag} is available.",
+      "kind": "overlay",
+      "file": "lib/update/desktop_release_check.dart",
+      "widget": "DesktopReleaseNotice",
+      "presentedBy": [],
+      "line": 147,
+      "purpose": "Snackbar (12s, once per run) when the GitHub releases check finds a newer build; checks on start and resume, throttled to 15 minutes. Hard-coded English.",
+      "reachedFrom": [
+        {
+          "page": "system",
+          "element": null,
+          "trigger": "automatic: app start / resume when a newer release tag exists"
+        }
+      ],
+      "gates": [
+        "platformCapabilities.supportsDesktopReleaseCheck"
+      ],
+      "elements": [
+        {
+          "id": "desktop-release-notice-view",
+          "type": "button",
+          "label": "View",
+          "key": null,
+          "line": 246,
+          "action": "open-dialog",
+          "target": "external-link-dialog",
+          "targetWidget": "openExternalLink",
+          "effect": "openExternalLink(navigatorContext, trusted release URL or desktopReleasesPageUrl) -> confirmation dialog then launchUrl.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "shorebird-update-notice",
+      "title": "Shorebird update ready — restart to apply.",
+      "kind": "overlay",
+      "file": "lib/update/shorebird_update_notice.dart",
+      "widget": "ShorebirdUpdateNotice",
+      "presentedBy": [],
+      "line": 58,
+      "purpose": "Code-push notices via the app ScaffoldMessenger: a day-long 'Receiving Shorebird update…' progress snackbar (line 130, no action) and a 10s ready snackbar. Hard-coded English.",
+      "reachedFrom": [
+        {
+          "page": "system",
+          "element": null,
+          "trigger": "automatic: app start / resume when service.checkForUpdate() reports available or restartRequired"
+        }
+      ],
+      "gates": [
+        "platformCapabilities.supportsCodePush (ShorebirdAppUpdateService) && service.isAvailable"
+      ],
+      "elements": [
+        {
+          "id": "shorebird-update-notice-got-it",
+          "type": "button",
+          "label": "Got it",
+          "key": null,
+          "line": 157,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "SnackBarAction with empty callback; dismisses the snackbar.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "external-link-dialog",
+      "title": "Open external link? / Open insecure HTTP link?",
+      "kind": "dialog",
+      "file": "lib/ui/widgets/external_link.dart",
+      "widget": "openExternalLink",
+      "presentedBy": [
+        "openExternalLink"
+      ],
+      "line": 68,
+      "purpose": "The single confirmation every non-app-authored URL passes: shows the destination host (and an insecure warning for http). Non-http(s), credentialed, hostless or >2048-char URLs are blocked with a snackbar before the dialog.",
+      "reachedFrom": [
+        {
+          "page": "desktop-release-notice",
+          "element": "desktop-release-notice-view"
+        },
+        {
+          "page": "?",
+          "element": null,
+          "widget": "TailscaleSetupScreen",
+          "file": "lib/ui/screens/tailscale_setup_screen.dart",
+          "line": 150
+        },
+        {
+          "page": "?",
+          "element": null,
+          "widget": "DevelopmentServicesScreen",
+          "file": "lib/ui/screens/development_services_screen.dart",
+          "line": 433
+        },
+        {
+          "page": "?",
+          "element": null,
+          "widget": "AgentAccountScreen",
+          "file": "lib/ui/screens/agent_account_screen.dart",
+          "line": 390
+        },
+        {
+          "page": "?",
+          "element": null,
+          "widget": "ExternalAgentsScreen",
+          "file": "lib/ui/screens/external_agents_screen.dart",
+          "line": 892
+        },
+        {
+          "page": "?",
+          "element": null,
+          "widget": "WebSourcesScreen",
+          "file": "lib/ui/screens/web_sources_screen.dart",
+          "line": 198
+        },
+        {
+          "page": "?",
+          "element": null,
+          "widget": "IntegrationsScreen",
+          "file": "lib/ui/screens/library/integrations_screen.dart",
+          "line": 1663
+        },
+        {
+          "page": "?",
+          "element": null,
+          "widget": "MarkdownText link tap",
+          "file": "lib/ui/widgets/markdown.dart",
+          "line": 750
+        },
+        {
+          "page": "?",
+          "element": null,
+          "widget": "FormRenderer external field",
+          "file": "lib/ui/widgets/form_renderer.dart",
+          "line": 1132
+        }
+      ],
+      "gates": [
+        "safeExternalLinkUri(value) != null"
+      ],
+      "elements": [
+        {
+          "id": "external-link-dialog-cancel",
+          "type": "button",
+          "label": "Cancel",
+          "key": null,
+          "line": 96,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Navigator.pop(context, false) -> ExternalLinkOutcome.cancelled.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "external-link-dialog-open",
+          "type": "button",
+          "label": "Open link / Open HTTP link",
+          "key": null,
+          "line": 100,
+          "action": "external-link",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Navigator.pop(context, true) then launchUrl(uri, mode: LaunchMode.externalApplication); snackbar when no handler or on failure.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "confirm-sheet",
+      "title": "[Generic confirmation sheet: caller-supplied title]",
+      "kind": "sheet",
+      "file": "lib/ui/kit/kit_confirm_sheet.dart",
+      "widget": "showKitConfirm",
+      "presentedBy": [
+        "showConfirmSheet"
+      ],
+      "line": 58,
+      "purpose": "Shared bottom-sheet confirmation (icon, title, message, one primary action, cancel). Callers supply copy, keys and the destructive flag and perform the actual mutation after it returns true; caller agents record their own instances.",
+      "reachedFrom": [],
+      "gates": [
+        "routes?.isPending != false"
+      ],
+      "elements": [
+        {
+          "id": "confirm-sheet-confirm",
+          "type": "button",
+          "label": "<confirmLabel>",
+          "key": "<confirmKey>",
+          "line": 422,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Navigator.pop(context, true) (HapticFeedback.mediumImpact when destructive); the caller then performs the confirmed action.",
+          "gates": [],
+          "destructive": false,
+          "file": "lib/ui/kit/kit_confirm_sheet.dart"
+        },
+        {
+          "id": "confirm-sheet-cancel",
+          "type": "button",
+          "label": "<cancelLabel> (default 'Cancel')",
+          "key": null,
+          "line": 431,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Navigator.pop(context, false).",
+          "gates": [],
+          "destructive": false,
+          "file": "lib/ui/kit/kit_confirm_sheet.dart"
+        }
+      ]
+    },
+    {
+      "id": "file-drop-failed-dialog",
+      "title": "Could not attach dropped files",
+      "kind": "dialog",
+      "file": "lib/ui/desktop/file_drop.dart",
+      "widget": "DesktopFileDropTargetState._handle",
+      "presentedBy": [],
+      "line": 71,
+      "purpose": "Shown when the host's onDrop handler throws; never shows exception text.",
+      "reachedFrom": [
+        {
+          "page": "embedded-desktop-file-drop-target",
+          "element": "embedded-desktop-file-drop-target-drop"
+        }
+      ],
+      "gates": [
+        "desktopInteractions"
+      ],
+      "elements": [
+        {
+          "id": "file-drop-failed-dialog-close",
+          "type": "button",
+          "label": "Close",
+          "key": null,
+          "line": 85,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Navigator.of(context).pop().",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "embedded-desktop-file-drop-target",
+      "title": "Drop to attach",
+      "kind": "overlay",
+      "file": "lib/ui/desktop/file_drop.dart",
+      "widget": "DesktopFileDropTarget",
+      "presentedBy": [],
+      "line": 37,
+      "purpose": "Desktop drag-and-drop target wrapped around the chat composer; highlights with 'Drop to attach' (key 'composer-drop-highlight', hard-coded English) while dragging.",
+      "reachedFrom": [],
+      "gates": [
+        "desktopInteractions"
+      ],
+      "elements": [
+        {
+          "id": "embedded-desktop-file-drop-target-drop",
+          "type": "gesture",
+          "label": "[drop files]",
+          "key": "composer-drop-highlight",
+          "line": 96,
+          "action": "other",
+          "target": "file-drop-failed-dialog",
+          "targetWidget": null,
+          "effect": "DropTarget.onDragDone -> _handle(files) -> host onDrop(List<DroppedFile>) (ChatScreen attachment pipeline); a throw opens the drop-failed dialog.",
+          "gates": [],
+          "destructive": false,
+          "file": "lib/ui/desktop/file_drop.dart"
+        }
+      ],
+      "embeddedIn": [
+        "ChatScreen"
+      ]
+    },
+    {
+      "id": "embedded-context-menu-region",
+      "title": "[Desktop right-click context menu]",
+      "kind": "overlay",
+      "file": "lib/ui/desktop/context_menu.dart",
+      "widget": "ContextMenuRegion",
+      "presentedBy": [
+        "showContextMenu"
+      ],
+      "line": 39,
+      "purpose": "Desktop-only wrapper that turns a row's long-press actions into a showMenu context menu; hosts supply the ContextMenuAction list at click time and should record the concrete entries.",
+      "reachedFrom": [],
+      "gates": [
+        "desktopInteractions"
+      ],
+      "elements": [
+        {
+          "id": "embedded-context-menu-region-secondary-tap",
+          "type": "gesture",
+          "label": "[right-click]",
+          "key": null,
+          "line": 103,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "GestureDetector.onSecondaryTapDown -> _open(globalPosition) -> showContextMenu(context, position, widget.actions()); opens overflow menu.",
+          "gates": [],
+          "destructive": false,
+          "file": "lib/ui/kit/kit_context_region.dart"
+        },
+        {
+          "id": "embedded-context-menu-region-keyboard",
+          "type": "gesture",
+          "label": "Shift+F10 / Menu key",
+          "key": null,
+          "line": 81,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "CallbackShortcuts -> _openFromKeyboard opens the same menu at the row centre (row must have focus).",
+          "gates": [],
+          "destructive": false,
+          "file": "lib/ui/kit/kit_context_region.dart"
+        },
+        {
+          "id": "embedded-context-menu-region-item",
+          "type": "menu-item",
+          "label": "<action label>",
+          "key": "<action.menuKey>",
+          "line": 656,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "PopupMenuItem template: after selection calls actions[selected].onSelected() supplied by the host; destructive entries are rendered in the error colour.",
+          "gates": [],
+          "destructive": false,
+          "file": "lib/ui/kit/kit_menu.dart"
+        }
+      ],
+      "embeddedIn": [
+        "TerminalPage (terminal_screen.dart:493)",
+        "WorktreesScreen (worktrees_screen.dart:750)",
+        "FilesScreen (files_screen.dart:1040)",
+        "MessageView (chat/message_view.dart:1616)",
+        "GlobalSessionsScreen (global_sessions_screen.dart:1097)",
+        "ManagedWorkspacesScreen (managed_workspaces_screen.dart:528)"
+      ]
+    },
+    {
+      "id": "demo",
+      "title": "Offline demo",
+      "kind": "screen",
+      "file": "lib/ui/screens/demo_screen.dart",
+      "widget": "DemoScreen",
+      "presentedBy": [],
+      "line": 17,
+      "purpose": "Offline demo: the production ChatScreen (showAppBar: false, prefilled DemoCopy.prompt) over a route-owned DemoGateway and ephemeral stores, under a header with reset/exit and a disclosure line.",
+      "reachedFrom": [
+        {
+          "page": "?",
+          "element": null,
+          "widget": "ServersScreen (offline demo entry)",
+          "file": "lib/ui/screens/servers_screen.dart",
+          "line": 361
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "demo-reset",
+          "type": "icon-button",
+          "label": "Reset demo",
+          "key": null,
+          "line": 107,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_reset(): closes the gateway, recreates DemoGateway/DemoProfileStore/ConnectionController.isolated, bumps _generation to remount ChatScreen, disposes the old controller and clears its prefs.",
+          "gates": [],
+          "destructive": true
+        },
+        {
+          "id": "demo-exit",
+          "type": "icon-button",
+          "label": "Exit demo",
+          "key": null,
+          "line": 112,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_exit(): _gateway.close() then Navigator.pop().",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "demo-set-up-server",
+          "type": "button",
+          "label": "Set up your own server",
+          "key": null,
+          "line": 130,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_exit(): closes the gateway and pops back to the servers screen.",
+          "gates": [
+            "_gateway.hasFinished && MediaQuery.viewInsetsOf(context).bottom == 0"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "demo-chat",
+          "type": "card",
+          "label": "[embedded ChatScreen]",
+          "key": null,
+          "line": 147,
+          "action": "other",
+          "target": null,
+          "targetWidget": "ChatScreen",
+          "effect": "Embeds ChatScreen(sessionID: DemoGateway.sessionID, showAppBar: false, emptyState: _DemoTaskIntroduction, initialText: DemoCopy.prompt, handoffStore) under a ProviderScope overriding connProvider/bootstrapProvider; all chat elements apply.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "demo-team-projects",
+          "type": "button",
+          "label": "Try AI Team demo",
+          "key": "demo-team-projects",
+          "line": 115,
+          "action": "navigate",
+          "target": "team-project-demo",
+          "targetWidget": null,
+          "effect": "Opens isolated simulator without server setup; kept after Leave demo so compact headers preserve the direct exit.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "capabilities",
+      "title": "Tools",
+      "kind": "screen",
+      "file": "lib/ui/screens/capabilities_screen.dart",
+      "widget": "CapabilitiesScreen",
+      "presentedBy": [],
+      "line": 11,
+      "purpose": "Settings › Tools (target-ia §1.3 row 7, FG6): the one page for what the agent can use besides the model. Tabs MCP, Commands, Tools, Skills, References and External agents; each embeds another screen with embedded: true and is built on first visit. Without a shared catalog (Codex, Paseo, no saved server) only External agents shows, with one muted line and a Why.",
+      "reachedFrom": [
+        {
+          "page": "?",
+          "element": null,
+          "widget": "SettingsScreen._open",
+          "file": "lib/ui/screens/library_screen.dart",
+          "line": 138
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "capabilities-tab-mcp",
+          "type": "tab",
+          "label": "MCP",
+          "key": "capabilities-tab-MCP",
+          "line": 56,
+          "action": "other",
+          "target": "integrations",
+          "targetWidget": "IntegrationsScreen",
+          "effect": "Tab, first and the default -> IntegrationsScreen(controller, mode: mcp, embedded: true); Add MCP server is a button at the head of the list.",
+          "gates": [
+            "capabilities.serverCatalog"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "capabilities-tab-commands",
+          "type": "tab",
+          "label": "Commands",
+          "key": "capabilities-tab-Commands",
+          "line": 56,
+          "action": "other",
+          "target": "commands",
+          "targetWidget": "CommandsScreen",
+          "effect": "TabBar tab -> CommandsScreen(controller, embedded: true).",
+          "gates": [
+            "capabilities.serverCatalog"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "capabilities-tab-tools",
+          "type": "tab",
+          "label": "Tools",
+          "key": "capabilities-tab-Tools",
+          "line": 56,
+          "action": "other",
+          "target": "tools",
+          "targetWidget": "ToolsScreen",
+          "effect": "Tab -> ToolsScreen(controller, embedded: true); where the server does not list its tools it explains instead (capabilities.toolInventory).",
+          "gates": [
+            "capabilities.serverCatalog"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "capabilities-tab-skills",
+          "type": "tab",
+          "label": "Skills",
+          "key": "capabilities-tab-Skills",
+          "line": 56,
+          "action": "other",
+          "target": "skills",
+          "targetWidget": "SkillsScreen",
+          "effect": "TabBar tab -> SkillsScreen(controller, embedded: true).",
+          "gates": [
+            "capabilities.serverCatalog"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "capabilities-tab-references",
+          "type": "tab",
+          "label": "References",
+          "key": "capabilities-tab-References",
+          "line": 56,
+          "action": "other",
+          "target": "references",
+          "targetWidget": "ReferencesScreen",
+          "effect": "TabBar tab -> ReferencesScreen(controller, embedded: true).",
+          "gates": [
+            "capabilities.serverCatalog"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "capabilities-tab-external-agents",
+          "type": "tab",
+          "label": "External agents",
+          "key": "capabilities-tab-External agents",
+          "line": 56,
+          "action": "other",
+          "target": "external-agents",
+          "targetWidget": "ExternalAgentsScreen",
+          "effect": "Tab -> ExternalAgentsScreen(store, embedded: true); the store is made when the tab is first opened and disposed with the page. The only tab without a shared catalog.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "capabilities-unavailable-why",
+          "type": "link",
+          "label": "Why",
+          "key": "tools-unavailable-why",
+          "line": 175,
+          "action": "navigate",
+          "target": "server-capabilities",
+          "targetWidget": "ServerCapabilitiesScreen",
+          "effect": "Opens Available on this server.",
+          "gates": [
+            "the server shares no catalog and hides MCP and Commands & tools"
+          ],
+          "destructive": false
+        }
+      ]
+    }
+  ],
+  "notPages": [
+    {
+      "file": "lib/ui/navigation/chat_route.dart",
+      "reason": "ChatRouteArguments value class (discardIfUntouched) passed to '/chat/<id>'; no UI"
+    },
+    {
+      "file": "lib/ui/desktop/desktop_interaction.dart",
+      "reason": "desktopInteractions gate, shortcutModifierLabel, AppScrollBehavior, DesktopScrollbarArea, OwnScrollbar, DesktopSelectionArea, ClickCursor: behaviour wrappers with no surface and no callbacks of their own"
+    },
+    {
+      "file": "lib/ui/widgets/connection_failure.dart",
+      "reason": "ConnectionFailure.diagnose model + ConnectionFailureAction enum used by SavedServerConnectionCard; no widgets"
+    },
+    {
+      "file": "lib/ui/app_iconography.dart",
+      "reason": "icon constants, AppGlyph and AppBrandMark rendering widgets; no interactive element"
+    },
+    {
+      "file": "lib/ui/app_theme.dart",
+      "reason": "theme data, semantic colours and layout helpers; no surface"
+    },
+    {
+      "file": "lib/ui/theme_packs.dart",
+      "reason": "theme pack palettes and dynamic-colour pack; no surface"
+    },
+    {
+      "file": "lib/ui/early_l10n.dart",
+      "reason": "localization lookup helper; no UI"
+    },
+    {
+      "file": "lib/ui/permission_presentation.dart",
+      "reason": "permissionRequestTitle string helper; no UI"
+    },
+    {
+      "file": "lib/ui/screens/team/project_destination.dart",
+      "reason": "teamProjectDestination(): picks the AI Team project page for a link; no surface of its own"
+    }
+  ],
+  "notes": [
+    "ROUTE TABLE (lib/main.dart:1227-1260, initialRoute '/'):\n'/' -> _Root (ServersScreen when conn.profile == null or the profile requiresPasswordReentry/requiresCodexTokenReentry; HomeScreen when conn.hasConnectedServer; else the root-connecting card)\n'/servers' -> ServersScreen (RouteSettings.arguments 'edit-active' opens the active profile editor)\n'/home' -> HomeScreen\n'/activity' -> ActivityScreen(controller)\n'/requests' -> ActivityScreen(controller) (legacy deep link alias)\n'/guide' -> GuideScreen(embedded: false)\n'/about' -> AboutScreen\n'/termux-setup' -> TermuxSetupScreen — registered only if platformCapabilities.supportsTermux\n'/debug' -> AppDiagnosticsScreen(controller)\nonGenerateRoute: '/chat/<sessionID>' -> ChatScreen(sessionID, discardIfUntouched: arguments is ChatRouteArguments && arguments.discardIfUntouched); any other name -> null\nUnregistered route name used only for top-of-stack tracking: '/activity/launch' (main.dart:665, pushed as MaterialPageRoute of ActivityScreen)",
+    "main.dart opens no showDialog/showModalBottomSheet itself. Its surfaces are two MaterialBanners (share-session-failed-banner main.dart:427, session-link-server-missing-banner main.dart:925) and action-less snackbars via _messengerKey: shareWaitingForServer (367), _showLaunchNotice (693) with launchShortcutWaiting / launchUiSessionWaiting / launchShortcutNoServer / launchShortcutReentry / launchShortcutConnectionFailed / launchShortcutNewTaskFailed / launchUiSessionNoServer / launchUiSessionOtherServer / launchUiSessionReentry / launchUiSessionConnectionFailed / launchUiActivityNoServer / handoffUiLinkWaiting / handoffUiLinkReentry / handoffUiLinkConnectionFailed, quotaMonitorSourceChanged (991), monitorOpenFailed (1021), new-session failure productErrorText (1066).",
+    "MaterialApp.builder wrapper order (main.dart:1171-1209): Theme(AppTheme.forLocale) > MediaQuery(text scale capped at AppTheme.maxTextScale) > ShorebirdUpdateNotice > DesktopReleaseNotice > AppShortcuts > navigator child.",
+    "page 'system-entry' is a synthetic overlay page added so system-triggered edges into pages owned by other agents (ChatScreen, ServersScreen, QuotaMonitorScreen, RunScreen, openMonitoredRequest) carry a resolvable targetWidget; coordinator may fold its elements into those pages' reachedFrom as {page:'system'}.",
+    "ActivityScreen embeds ProfileMonitorInbox(controller, compact: true) (lib/ui/screens/profile_monitor_screen.dart, owned by g-servers) at activity_screen.dart:595 and :648; its interactive elements are not recorded here.",
+    "CompletionDigestCard (lib/ui/widgets/completion_digest.dart, owned by d-chat-sheets) also has a 'Copy digest' button (line ~84-102, clipboard + snackbar) that is internal to the widget; only the four host callbacks are recorded on 'activity'.",
+    "activity-digest-review has four possible targets chosen at runtime (activity_screen.dart:126-156); target is set to the first (permission-sheet) and the rest are listed in targetWidget.",
+    "TeamReceiptChip onOpen on Activity gate rows (activity_screen.dart:868) is folded into activity-team-gate-row; widget is in lib/ui/widgets/team_receipt.dart (i1-team-core).",
+    "ShortcutHelp lists shortcuts not bound in shortcuts.dart (Mod+Enter send, Mod+C copy transcript, F2/Shift+F2 recent model, context keys): they live in chat/composer code owned by other agents (shortcuts.dart:121-129).",
+    "Hard-coded English strings (not in app_en.arb): 'Try again' and 'Report a bug' in ProductErrorState (product_states.dart:242,252), 'Requires an OpenCode N server' (product_states.dart:410), 'Drop to attach' (file_drop.dart:133), desktop release snackbar + 'View' (desktop_release_check.dart:245-247), Shorebird snackbars + 'Got it' (shorebird_update_notice.dart:140,156-157), MaterialApp title 'OpenCode Mobile', fallback profile name 'OpenCode' (home_screen.dart:183).",
+    "No in-app caller of pushNamed('/activity'), '/requests' or '/home'-with-initialTab was found; HomeScreen.initialTab is only ever the default 0 in lib/.",
+    "CapabilitiesScreen tab bodies are other agents' screens in embedded mode; element targets use the '<owner>-<tab>-tab' naming and targetWidget for resolution.",
+    "slice P1.3/P1.5 (2026-09-27): the route table's '/termux-setup' (TermuxSetupScreen) is replaced by '/this-phone' (ThisPhoneScreen, still Android only); root-connecting's Termux action goes to This phone or phone setup, and its in-app 'Open setup' goes to phone setup start."
+  ]
+}
