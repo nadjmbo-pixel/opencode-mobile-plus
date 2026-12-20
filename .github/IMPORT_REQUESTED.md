@@ -1,0 +1,1 @@
+This marker triggers the GitHub Actions shallow import of Eslamasabry/opencode-mobile-next into the upstream-source branch. The import status is tracked in Actions.
