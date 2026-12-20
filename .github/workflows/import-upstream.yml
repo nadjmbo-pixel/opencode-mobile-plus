@@ -39,7 +39,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -C upstream-source
-          rsync -a --delete --exclude='.git' /tmp/opencode-mobile-upstream/ ./
+          # Keep this repository's own workflows; importing upstream workflow YAML
+          # requires an additional GitHub App permission that is not granted here.
+          rsync -a --delete --exclude='.git' --exclude='.github/workflows/***' /tmp/opencode-mobile-upstream/ ./
           git add -A
           if git diff --cached --quiet; then
             echo "No source changes to import."
