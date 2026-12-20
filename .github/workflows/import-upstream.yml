@@ -32,18 +32,18 @@ jobs:
         env:
           UPSTREAM_REF: ${{ github.event.inputs.upstream_ref || 'master' }}
         run: |
-          git clone --depth 1 --single-branch --branch "$UPSTREAM_REF" https://github.com/Eslamasabry/opencode-mobile-next.git upstream
+          git clone --depth 1 --single-branch --branch "$UPSTREAM_REF" https://github.com/Eslamasabry/opencode-mobile-next.git /tmp/opencode-mobile-upstream
 
       - name: Prepare source branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -C upstream-source
-          rsync -a --delete --exclude='.git' upstream/ ./
+          rsync -a --delete --exclude='.git' /tmp/opencode-mobile-upstream/ ./
           git add -A
           if git diff --cached --quiet; then
             echo "No source changes to import."
             exit 0
           fi
           git commit -m "Import upstream OpenCode Mobile source"
-          git push --force-with-lease origin upstream-source
+          git push --force origin upstream-source
