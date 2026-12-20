@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated with native/tools/strings/translate; English is the source. -->
+<resources>
+    <string name="agentsTileInstalling">Installation…</string>
+    <string name="agentsHelperNotConnected">Les agents du téléphone ne sont pas connectés.</string>
+    <string name="agentsHelperNotStarted">Les agents du téléphone ne sont pas connectés\u00A0: l’assistant des agents n’a pas démarré.</string>
+    <string name="agentsHelperNoAnswer">Les agents du téléphone ne sont pas connectés\u00A0: l’assistant des agents n’a pas répondu.</string>
+    <string name="agentsHelperKeyRefused">Les agents du téléphone ne sont pas connectés\u00A0: l’assistant des agents n’a pas accepté la clé de cette application.</string>
+    <string name="agentsHelperKeyUnreadable">Les agents du téléphone ne sont pas connectés\u00A0: ce téléphone n’a pas pu lire la clé de l’assistant des agents.</string>
+    <string name="agentsHelperNoLinux">Les agents du téléphone ne sont pas connectés\u00A0: le Linux intégré de ce téléphone n’est pas configuré.</string>
+    <string name="agentsTabsLabel">Où les agents s’exécutent</string>
+    <string name="agentsTabComputers">Sur des ordinateurs</string>
+    <string name="agentsPhoneReady">Ce téléphone est prêt</string>
+    <string name="agentsPhoneReadyDetails">Ce téléphone est prêt · %1$s · Android %2$s</string>
+    <string name="agentsCheckAgain">Actualiser</string>
+    <string name="agentsAddComputerLine">Utilisez Claude Code ou Pi sur un ordinateur qui exécute Paseo.</string>
+    <string name="agentsComputerLooking">Recherche d’agents sur cet ordinateur…</string>
+    <string name="agentsComputerReadFailed">Les agents de cet ordinateur n’ont pas pu être lus. Tirez vers le bas pour réessayer.</string>
+    <string name="agentsNewChat">Nouvelle conversation</string>
+    <string name="agentsNewChatWith">Nouvelle conversation avec %1$s</string>
+    <string name="agentsConversationsStored">Copier une conversation pour un autre agent</string>
+    <string name="agentsConversationsStoredOn">Copier une conversation de %1$s</string>
+    <string name="agentsHostAccount">Compte de l’hôte\u00A0: %1$s</string>
+    <string name="agentsHelperUpdateRequired">Les agents du téléphone ne sont pas connectés\u00A0: l’assistant des agents est absent ou trop ancien pour fonctionner.</string>
+    <string name="agentsHelperUpdateAction">Mettre à jour l’assistant des agents</string>
+    <string name="agentsInstallFailedDownload">%1$s n’a pas pu être installé\u00A0: le téléchargement ne s’est pas terminé. Vérifiez la connexion et réessayez.</string>
+    <string name="agentsInstallFailedChecksum">%1$s n’a pas pu être installé\u00A0: le fichier téléchargé n’était pas celui qu’attend l’application, il a donc été supprimé. Réessayez.</string>
+    <string name="agentsInstallFailedStorage">%1$s n’a pas pu être installé\u00A0: ce téléphone manque d’espace. Libérez de l’espace, puis réessayez.</string>
+    <string name="agentsInstallFailedVersion">%1$s n’a pas pu être installé\u00A0: la version reçue n’est pas celle qu’attend l’application. Réessayez.</string>
+    <string name="agentsInstallFailedUnknown">%1$s n’a pas pu être installé. Réessayez\u00A0; les détails contiennent ce que le téléphone a signalé.</string>
+    <string name="agentsInstallInterruptedNow">L’installation de %1$s a été interrompue avant la fin. Réessayez pour la poursuivre.</string>
+    <string name="agentsInstallFailedVersionOther">%1$s n’a pas pu être installé\u00A0: le téléchargement indique la version %2$s, et cette application fonctionne avec la %3$s. Réessayer n’y changera rien\u00A0; une mise à jour de cette application, si.</string>
+    <string name="agentsInstallFailedNotStarted">%1$s a été téléchargé mais n’a pas démarré sur ce téléphone, donc sa version n’a pas pu être vérifiée. Réessayez\u00A0; si cela se reproduit, les détails contiennent ce que le téléphone a signalé.</string>
+    <string name="agentsInstallFailedWithdrawn">%1$s n’a pas pu être installé\u00A0: la version %2$s, celle qu’installe cette application, n’est plus proposée au téléchargement. Réessayer n’y changera rien\u00A0; une mise à jour de cette application, si.</string>
+    <string name="agentsStateSignInUnchecked">Installé, mais cette app ne peut pas encore vérifier sa connexion</string>
+    <string name="agentsSignInUncheckedBody">Il ne peut pas encore servir aux conversations. Vous pouvez le supprimer.</string>
+    <string name="agentsStateSetUpAtFirstUse">Installé. Configurez-le la première fois que vous l’utilisez.</string>
+    <string name="agentsChipSetUp">Configurer</string>
+    <string name="agentsSetUpAction">Configurer %1$s</string>
+    <string name="agentsSetUpTypeAuth">Tapez /auth et suivez les étapes.</string>
+    <string name="agentsUpdateReading">vérification des mises à jour de vos agents</string>
+    <string name="agentsUpdateWaitingBusy">la mise à jour des agents attend que vos agents soient libres</string>
+    <string name="agentsUpdateWaitingSetup">la mise à jour des agents attend la fin de la configuration du téléphone</string>
+    <string name="agentsUpdateWaitingSwitch">la mise à jour des agents attend la fin du changement de serveur du téléphone</string>
+    <string name="agentsUpdateWaitingMetered">la mise à jour des agents attend le Wi-Fi</string>
+    <string name="agentsUpdateUpdating">mise à jour de %1$s</string>
+    <string name="agentsUpdateReadFailed">la mise à jour des agents n’a pas pu vérifier vos agents, elle réessaie à l’ouverture de l’app</string>
+    <string name="agentsUpdateRefused">la mise à jour des agents n’a pas pu démarrer, utilisez Installer sur l’agent</string>
+    <string name="agentsUpdateUpdated">%1$s mis à jour</string>
+    <string name="agentsUpdateNeedsSignIn">%1$s a besoin que vous vous connectiez</string>
+    <string name="agentsStateSignInNotConfirmed">Connexion non confirmée</string>
+    <string name="agentsSignInNotConfirmedBody">L’app n’a pas pu confirmer si %1$s est connecté. Vérifier à nouveau interroge %1$s maintenant.</string>
+    <string name="agentsCheckSignInAgain">Vérifier %1$s à nouveau</string>
+</resources>

@@ -1,0 +1,2850 @@
+{
+  "area": "e-workspace",
+  "pages": [
+    {
+      "id": "chats-home",
+      "title": "Chats",
+      "kind": "tab",
+      "area": "e-workspace",
+      "file": "lib/ui/screens/chats/chats_home_screen.dart",
+      "widget": "ChatsHomeScreen",
+      "presentedBy": [],
+      "line": 1,
+      "purpose": "The first tab: every conversation across projects, with Needs you and Running filter chips (the former Inbox). STUB in the shell branch; replaced by feat/chats-first-home.",
+      "reachedFrom": [
+        {
+          "page": "home-shell",
+          "element": "home-shell-tab-chats"
+        }
+      ],
+      "gates": [],
+      "elements": []
+    },
+    {
+      "id": "projects",
+      "title": "Projects",
+      "kind": "screen",
+      "file": "lib/ui/screens/projects_screen.dart",
+      "widget": "ProjectsScreen",
+      "presentedBy": [],
+      "line": 13,
+      "purpose": "Pick, search, rename or add the project folder the connection works in; read-only 'Project context' variant when the backend cannot manage projects.",
+      "reachedFrom": [],
+      "gates": [
+        "interactive list only when widget.controller.capabilities.projectManagement; otherwise a read-only 'Project context' page with no controls"
+      ],
+      "elements": [
+        {
+          "id": "projects-refresh",
+          "type": "icon-button",
+          "label": "Refresh projects",
+          "key": null,
+          "line": 259,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_load(): repository.listProjects().",
+          "gates": [
+            "disabled while _loading || _busyProjectID != null"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "projects-pull-refresh",
+          "type": "gesture",
+          "label": "[pull to refresh]",
+          "key": null,
+          "line": 265,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_load().",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "projects-search",
+          "type": "text-field",
+          "label": "Search projects or paths",
+          "key": "project-search",
+          "line": 273,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Filters _visibleProjects by name/directory through the _search listener.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "projects-search-clear",
+          "type": "icon-button",
+          "label": "Clear project search",
+          "key": null,
+          "line": 284,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_search.clear().",
+          "gates": [
+            "_search.text.isNotEmpty"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "projects-create-folder",
+          "type": "list-tile",
+          "label": "Create a new folder / In {directory} on this device",
+          "key": "projects-create-folder",
+          "line": 298,
+          "action": "open-dialog",
+          "target": "project-folder-new-dialog",
+          "targetWidget": "ProjectFolderActions.createFolder",
+          "effect": "_createFolder() -> ProjectFolderActions.createFolder(); on success pops the screen with true.",
+          "gates": [
+            "ProjectFolderActions.canCreate(widget.controller)"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "projects-open-folder",
+          "type": "list-tile",
+          "label": "Open a project folder / Enter the full path of a folder on the server",
+          "key": "projects-open-folder",
+          "line": 305,
+          "action": "open-dialog",
+          "target": "project-folder-open-dialog",
+          "targetWidget": "ProjectFolderActions.openFolder",
+          "effect": "_openFolder() -> ProjectFolderActions.openFolder() (the folder browser for OpenCode inside the app, the path dialog otherwise); on success pops with true.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "projects-error-retry",
+          "type": "button",
+          "label": "Try again",
+          "key": null,
+          "file": "lib/ui/widgets/product_states.dart",
+          "line": 319,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "ProductErrorState(onRetry: _load); the state's 'Report a bug' button belongs to product_states.dart's owner.",
+          "gates": [
+            "_error != null && projects == null"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "projects-project-tile",
+          "type": "list-tile",
+          "label": "<project name> / <directory>",
+          "key": "project-<project.id>",
+          "line": 428,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_select(project): controller.selectLocation(directory: project.directory) then pops with true; pops with false when it is already the active project.",
+          "gates": [
+            "disabled while busy"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "projects-project-rename",
+          "type": "icon-button",
+          "label": "Rename {name}",
+          "key": "rename-project-<project.id>",
+          "line": 420,
+          "action": "open-dialog",
+          "target": "projects-rename-dialog",
+          "targetWidget": "_RenameProjectDialog",
+          "effect": "_rename(project) opens _RenameProjectDialog.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "projects-refresh-error-retry",
+          "type": "icon-button",
+          "label": "Retry projects",
+          "key": "project-refresh-error",
+          "line": 352,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_load().",
+          "gates": [
+            "_error != null && projects != null"
+          ],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "projects-rename-dialog",
+      "title": "Rename project",
+      "kind": "dialog",
+      "file": "lib/ui/screens/projects_screen.dart",
+      "widget": "_rename",
+      "presentedBy": [],
+      "line": 237,
+      "purpose": "Rename a project's display name on the server.",
+      "reachedFrom": [
+        {
+          "page": "projects",
+          "element": "projects-project-rename"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "projects-rename-dialog-name",
+          "type": "text-field",
+          "label": "Project name",
+          "key": "project-name-input",
+          "line": 185,
+          "action": "submit",
+          "target": null,
+          "targetWidget": null,
+          "effect": "onSubmitted -> _submit() pops with the text.",
+          "gates": [],
+          "destructive": false,
+          "file": "lib/ui/screens/projects_screen.dart"
+        },
+        {
+          "id": "projects-rename-dialog-cancel",
+          "type": "button",
+          "label": "Cancel",
+          "key": null,
+          "line": 619,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Navigator.pop().",
+          "gates": [],
+          "destructive": false,
+          "file": "lib/ui/kit/kit_dialog.dart"
+        },
+        {
+          "id": "projects-rename-dialog-save",
+          "type": "button",
+          "label": "Save",
+          "key": "confirm-rename-project",
+          "line": 186,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_submit() pops with the text; ProjectsScreen._rename calls repository.renameProject(projectID, projectDirectory, name) (empty name resets to the folder name).",
+          "gates": [],
+          "destructive": false,
+          "file": "lib/ui/screens/projects_screen.dart"
+        }
+      ]
+    },
+    {
+      "id": "project-folder-new-dialog",
+      "title": "Create a new folder",
+      "kind": "dialog",
+      "file": "lib/ui/screens/project_folder_actions.dart",
+      "widget": "createFolder",
+      "presentedBy": [
+        "ProjectFolderActions.createFolder"
+      ],
+      "line": 92,
+      "purpose": "Ask for a folder name to create under the managed projects directory on the app-managed Termux server.",
+      "reachedFrom": [
+        {
+          "page": "projects",
+          "element": "projects-create-folder"
+        }
+      ],
+      "gates": [
+        "ProjectFolderActions.canCreate(controller)"
+      ],
+      "elements": [
+        {
+          "id": "project-folder-new-dialog-name",
+          "type": "text-field",
+          "label": "Folder name",
+          "key": "new-folder-name",
+          "line": 330,
+          "action": "submit",
+          "target": null,
+          "targetWidget": null,
+          "effect": "onChanged clears the validation problem; onSubmitted -> _submit().",
+          "gates": [],
+          "destructive": false,
+          "file": "lib/ui/screens/project_folder_actions.dart"
+        },
+        {
+          "id": "project-folder-new-dialog-cancel",
+          "type": "button",
+          "label": "Cancel",
+          "key": null,
+          "line": 350,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Navigator.pop().",
+          "gates": [],
+          "destructive": false,
+          "file": "lib/ui/screens/project_folder_actions.dart"
+        },
+        {
+          "id": "project-folder-new-dialog-create",
+          "type": "button",
+          "label": "Create",
+          "key": "new-folder-create",
+          "line": 353,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_submit(): validates with projectFolderNameProblem, pops with the name; createFolder() then runs TermuxBridge.createProjectFolder(name) and controller.selectLocation(directory: path).",
+          "gates": [],
+          "destructive": false,
+          "file": "lib/ui/screens/project_folder_actions.dart"
+        }
+      ]
+    },
+    {
+      "id": "project-folder-open-dialog",
+      "title": "Open a project folder",
+      "kind": "dialog",
+      "file": "lib/ui/widgets/remote_folder_picker.dart",
+      "widget": "RemoteFolderSheet",
+      "presentedBy": [
+        "ProjectFolderActions.openFolder"
+      ],
+      "line": 21,
+      "purpose": "Ask for an absolute server path, check it (inside the app's Ubuntu for OpenCode inside the app, on the server otherwise) and open it as the active project folder. From the folder browser the path starts at the folder it showed, and a missing folder can be created.",
+      "reachedFrom": [
+        {
+          "page": "projects",
+          "element": "projects-open-folder"
+        },
+        {
+          "page": "project-folder-browser",
+          "element": "project-folder-browser-enter-path"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "project-folder-open-dialog-path",
+          "type": "text-field",
+          "label": "Folder path",
+          "key": "open-folder-path",
+          "line": 305,
+          "action": "submit",
+          "target": null,
+          "targetWidget": null,
+          "effect": "onChanged clears the problem; onSubmitted -> _submit().",
+          "gates": [
+            "disabled while _checking"
+          ],
+          "destructive": false,
+          "file": "lib/ui/screens/project_folder_actions.dart"
+        },
+        {
+          "id": "project-folder-open-dialog-cancel",
+          "type": "button",
+          "label": "Cancel",
+          "key": null,
+          "line": 619,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Navigator.pop().",
+          "gates": [
+            "disabled while _checking"
+          ],
+          "destructive": false,
+          "file": "lib/ui/kit/kit_dialog.dart"
+        },
+        {
+          "id": "project-folder-open-dialog-open",
+          "type": "button",
+          "label": "Open",
+          "key": "open-folder-confirm",
+          "line": 306,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_submit(): workspaceDirectoryProblem(path) then controller.probeProjectFolder(path); pops with the path and openFolder() calls controller.selectLocation(directory: path).",
+          "gates": [
+            "disabled while _checking"
+          ],
+          "destructive": false,
+          "file": "lib/ui/screens/project_folder_actions.dart"
+        }
+      ]
+    },
+    {
+      "id": "project-folder-browser",
+      "title": "Open a project",
+      "kind": "sheet",
+      "file": "lib/ui/widgets/folder_browser.dart",
+      "widget": "FolderBrowserSheet",
+      "presentedBy": [
+        "ProjectFolderActions.openFolder"
+      ],
+      "line": 131,
+      "purpose": "A server on this phone: OpenCode inside the app (folders read from the built-in Ubuntu's files, so it works with the server stopped) or the OpenCode server this app runs in Termux (a short read-only script run inside Termux's Ubuntu through TermuxBridge.run, the path passed base64-encoded, bounded to 15 s in Termux and 25 s in the app). Browses from /root/projects up to /. A project (git repository, a project OpenCode knows, or any folder straight in /root/projects) opens with a tap; other folders are gone into. One primary opens the folder shown (never the home folder, / or the projects folder itself); New project makes a folder inside the folder shown (the app's Ubuntu: mkdir + git init; Termux: mkdir -p); Enter a path opens the path dialog. Remote servers, and Termux when it cannot run the app's commands, skip this sheet and go straight to the path dialog. Layout (2026-10-03, owner review): the sheet opens on a start page, title Open a project with Close in the header and no place line, menu or folder list: 1. New project (prominent; the name step swaps in place with \"Creates <folder>/<name>\", Create and open and a quiet Change folder that picks the parent in the browser and comes back; default folder is the host\u2019s project space, else Projects on the phone\u2019s storage), 2. Search this phone (phone-hosted servers only; the All files access consent first; a calm search step with a timer, a bar against the 10 s cap, folders checked and projects found, results as they come, Stop; then \"<m> found in 0:09\", Look deeper after the cap, an empty state with a way forward; back cancels), 3. Opened before (the recent folders with a Git badge when they hold .git, checked after and kept for the sheet; a tap opens; hidden when there are none). A quiet Choose a folder at the bottom opens the browser (one header row with back, the folder name and a more menu with Show hidden folders and Enter a path; the place menu when both places exist; one panel of folder rows; the pinned Open <folder>). A remote server keeps its own path sheet and has no search row because OpenCode lists files only inside a project.",
+      "reachedFrom": [
+        {
+          "page": "projects",
+          "element": "projects-open-folder"
+        }
+      ],
+      "gates": [
+        "isInAppServer(controller.profile, linux)",
+        "or isManagedPhoneProfile(profile) and TermuxBridge.capabilities(): installed, service available, protocol supported, permission granted"
+      ],
+      "elements": [
+        {
+          "id": "project-folder-browser-new",
+          "type": "list-tile",
+          "label": "New project (accent badge row)",
+          "key": "open-project-new",
+          "file": "lib/ui/widgets/folder_browser.dart",
+          "line": 609,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Start page: swaps in the name step in place; the project is made in the default folder.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "project-folder-browser-search",
+          "type": "list-tile",
+          "label": "Search this phone",
+          "key": "open-project-search",
+          "file": "lib/ui/widgets/folder_browser.dart",
+          "line": 622,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Start page: runs the All files access consent when missing, then swaps in the search step and starts the scan (10 s cap).",
+          "gates": [
+            "PhoneStoragePlace.scan set (phone-hosted server)"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "project-folder-browser-recent",
+          "type": "list-tile",
+          "label": "<folder name> / <path> / Git",
+          "key": "open-project-recent-<n>",
+          "file": "lib/ui/widgets/folder_browser.dart",
+          "line": 673,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Opened before row: pops FolderBrowserOpen(path), then openFolder() selects it. Git badge from a .git check (phone: dart:io; project space: the folder above it listed), cached for the sheet.",
+          "gates": [
+            "at least one recent folder"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "project-folder-browser-browse",
+          "type": "list-tile",
+          "label": "Choose a folder (quiet row)",
+          "key": "open-project-browse",
+          "file": "lib/ui/widgets/folder_browser.dart",
+          "line": 654,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Start page: swaps in the folder browser.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "project-folder-browser-name",
+          "type": "text-field",
+          "label": "Project name",
+          "key": "phone-new-folder-name",
+          "file": "lib/ui/widgets/folder_browser.dart",
+          "line": 545,
+          "action": "submit",
+          "target": null,
+          "targetWidget": null,
+          "effect": "New project step: autofocused name field; helper \"Creates <folder>/<name>\"; onSubmitted creates and opens.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "project-folder-browser-create",
+          "type": "button",
+          "label": "Create and open",
+          "key": "phone-new-folder-create",
+          "file": "lib/ui/widgets/folder_browser.dart",
+          "line": 534,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Checks the name, then pops FolderBrowserCreate(<default folder>/<name>) (FolderBrowserOpen when it is already there); openFolder() makes it and selects it.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "project-folder-browser-change",
+          "type": "link",
+          "label": "Change (inline link after \"In <folder> \u00b7\")",
+          "key": "phone-new-folder-change",
+          "file": "lib/ui/widgets/folder_browser.dart",
+          "line": 577,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "New project step: swaps in the folder browser to pick the parent folder; Use <folder> returns to the name step.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "project-folder-browser-use",
+          "type": "button",
+          "label": "Use <folder>",
+          "key": "folder-browser-use",
+          "file": "lib/ui/widgets/folder_browser.dart",
+          "line": 896,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Browser while picking a parent: sets the new project\u2019s folder and returns to the name step.",
+          "gates": [
+            "browser opened from Change folder"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "project-folder-browser-start-back",
+          "type": "icon-button",
+          "label": "Back (browser, first folder)",
+          "key": "folder-browser-start",
+          "file": "lib/ui/widgets/folder_browser.dart",
+          "line": 861,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Header leading control at the place\u2019s first folder: back to the start page (or the name step when picking a parent).",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "project-folder-browser-up",
+          "type": "icon-button",
+          "label": "Back chevron (Up one folder); Close at the place's first folder",
+          "key": "folder-browser-up",
+          "file": "lib/ui/widgets/folder_browser.dart",
+          "line": 866,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Header leading control: lists the folder above; at the place's first folder it is Close (X) and pops with no choice. The old \"Up one folder\" row, breadcrumb row and Place block are gone.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "project-folder-browser-folder",
+          "type": "list-tile",
+          "label": "<folder name> / Git repository | OpenCode project",
+          "key": "in-app-project-<name>",
+          "file": "lib/ui/widgets/folder_browser.dart",
+          "line": 1075,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "A project row pops FolderBrowserOpen(path): openFolder() then controller.selectLocation(directory: path). Any other folder (and the home folder even when it has .git) is listed instead.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "project-folder-browser-show-inside",
+          "type": "icon-button",
+          "label": "[Show the folders in <name>]",
+          "key": "folder-browse-<name>",
+          "file": "lib/ui/widgets/folder_browser.dart",
+          "line": 1088,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "A project row's chevron: lists the folders inside it.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "project-folder-browser-retry",
+          "type": "button",
+          "label": "Try again",
+          "key": "folder-browser-retry",
+          "file": "lib/ui/widgets/folder_browser.dart",
+          "line": 1172,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "After \"This folder can\u2019t be shown\": lists the folder again.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "project-folder-browser-open",
+          "type": "button",
+          "label": "Open <folder>",
+          "key": "folder-browser-open",
+          "file": "lib/ui/widgets/folder_browser.dart",
+          "line": 904,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Pops FolderBrowserOpen(folder shown); openFolder() selects it.",
+          "gates": [
+            "not the home folder, / or /root/projects; the folder listed"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "project-folder-browser-enter-path",
+          "type": "menu-item",
+          "label": "Enter a path (header more menu)",
+          "key": "in-app-enter-path",
+          "file": "lib/ui/widgets/folder_browser.dart",
+          "line": 879,
+          "action": "open-dialog",
+          "target": "project-folder-open-dialog",
+          "targetWidget": "_OpenFolderDialog",
+          "effect": "Pops FolderBrowserEnterPath(folder shown); openFolder() opens the path dialog starting at that folder.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "project-folder-browser-find-back",
+          "type": "icon-button",
+          "label": "Back (search step)",
+          "key": "phone-scan-back",
+          "file": "lib/ui/widgets/folder_browser.dart",
+          "line": 748,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Cancels a running search and returns to the start page.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "project-folder-browser-find-stop",
+          "type": "button",
+          "label": "Stop",
+          "key": "phone-scan-stop",
+          "file": "lib/ui/widgets/folder_browser.dart",
+          "line": 755,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "While searching: stops the scan and keeps what was found (\"<m> found in <time>\").",
+          "gates": [
+            "a search is running"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "project-folder-browser-find-found",
+          "type": "list-tile",
+          "label": "<project name> / <kind> \u00b7 <folder> / Git",
+          "key": "phone-scan-<path>",
+          "file": "lib/ui/widgets/folder_browser.dart",
+          "line": 833,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Pops FolderBrowserOpen(path): openFolder() then controller.selectLocation(directory: path), the same as Open <folder>.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "project-folder-browser-find-deeper",
+          "type": "button",
+          "label": "Look deeper",
+          "key": "phone-scan-deeper",
+          "file": "lib/ui/widgets/folder_browser.dart",
+          "line": 762,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "After \"Stopped after 10 seconds\": searches again from nothing with a 30 s cap.",
+          "gates": [
+            "the 10 s cap ended the search"
+          ],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "project-health",
+      "title": "Project health",
+      "kind": "screen",
+      "file": "lib/ui/screens/project_health_screen.dart",
+      "widget": "ProjectHealthScreen",
+      "presentedBy": [],
+      "line": 11,
+      "purpose": "Read-only health of the open project: version control branch and changed files, language services and formatters, with Git initialization.",
+      "reachedFrom": [
+        {
+          "page": "?",
+          "element": null,
+          "widget": "ChatScreen",
+          "file": "lib/ui/screens/chat_screen.dart",
+          "line": 5163
+        }
+      ],
+      "gates": [
+        "from Manage project: capabilities.projectManagement and a prepared repository"
+      ],
+      "elements": [
+        {
+          "id": "project-health-refresh",
+          "type": "icon-button",
+          "label": "Refresh project health",
+          "key": null,
+          "line": 199,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_load(): reloads version control, language services (if capabilities.languageServiceStatus) and formatters (if capabilities.formatterStatus).",
+          "gates": [
+            "disabled while _refreshing || _initializingGit"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "project-health-pull-refresh",
+          "type": "gesture",
+          "label": "[pull to refresh]",
+          "key": "project-health-list",
+          "line": 210,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_load().",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "project-health-section-retry",
+          "type": "button",
+          "label": "Try again (on a 'Status unavailable' row)",
+          "key": null,
+          "line": 240,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_HealthErrorTile.onRetry -> _load(); used by the version control (268), language services (402) and formatters (458) sections.",
+          "gates": [
+            "section error != null",
+            "disabled while _refreshing"
+          ],
+          "destructive": false,
+          "file": "lib/ui/screens/project_health_screen.dart"
+        },
+        {
+          "id": "project-health-git-init-gated",
+          "type": "list-tile",
+          "label": "Initialize Git (gated row)",
+          "key": null,
+          "file": "lib/ui/widgets/product_states.dart",
+          "line": 304,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "GatedRowTile(feature: 'git-init'): tapping shows the snackbar 'Requires an OpenCode {n} server' (GestureDetector at product_states.dart:405).",
+          "gates": [
+            "vcs.setupState == VersionControlSetupState.absent",
+            "!widget.capabilities.gitInit"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "project-health-git-init",
+          "type": "button",
+          "label": "Initialize Git",
+          "key": "initialize-git-repository",
+          "line": 316,
+          "action": "open-dialog",
+          "target": "project-health-git-init-dialog",
+          "targetWidget": "_initializeGit",
+          "effect": "_initializeGit() opens the confirmation dialog.",
+          "gates": [
+            "vcs.setupState == VersionControlSetupState.absent",
+            "widget.capabilities.gitInit",
+            "disabled while _initializingGit"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "project-health-git-init-retry",
+          "type": "button",
+          "label": "Try again",
+          "key": null,
+          "line": 343,
+          "action": "open-dialog",
+          "target": "project-health-git-init-dialog",
+          "targetWidget": "_initializeGit",
+          "effect": "_initializeGit() again after a failed initialization.",
+          "gates": [
+            "_gitInitializationError != null"
+          ],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "project-health-git-init-dialog",
+      "title": "Initialize Git repository?",
+      "kind": "dialog",
+      "file": "lib/ui/screens/project_health_screen.dart",
+      "widget": "_initializeGit",
+      "presentedBy": [],
+      "line": 92,
+      "purpose": "Confirm running git init in the project folder.",
+      "reachedFrom": [
+        {
+          "page": "project-health",
+          "element": "project-health-git-init"
+        },
+        {
+          "page": "project-health",
+          "element": "project-health-git-init-retry"
+        }
+      ],
+      "gates": [
+        "widget.capabilities.gitInit"
+      ],
+      "elements": [
+        {
+          "id": "project-health-git-init-dialog-cancel",
+          "type": "button",
+          "label": "Cancel",
+          "key": null,
+          "line": 99,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Navigator.pop(context, false).",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "project-health-git-init-dialog-confirm",
+          "type": "button",
+          "label": "Initialize Git",
+          "key": "confirm-git-initialization",
+          "line": 104,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Pops true; _initializeGit calls repository.initializeGitRepository() then _load() and shows a snackbar.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "managed-workspaces",
+      "title": "Cloud environments",
+      "kind": "screen",
+      "file": "lib/ui/screens/managed_workspaces_screen.dart",
+      "widget": "ManagedWorkspacesScreen",
+      "presentedBy": [],
+      "line": 13,
+      "purpose": "List, discover, create, open and remove adapter-backed managed workspaces (cloud environments) for the project.",
+      "reachedFrom": [
+        {
+          "page": "project-hub",
+          "element": "project-hub-workspaces"
+        }
+      ],
+      "gates": [
+        "widget.controller.capabilities.managedWorkspaces",
+        "project != null"
+      ],
+      "elements": [
+        {
+          "id": "managed-workspaces-sync",
+          "type": "icon-button",
+          "label": "Discover existing environments",
+          "key": "sync-managed-workspaces",
+          "line": 236,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_sync(): repository.syncWorkspaceList(projectDirectory) then _load() and a snackbar.",
+          "gates": [
+            "disabled while busy (_syncing || _creating || _busyWorkspaceID != null)"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "managed-workspaces-refresh",
+          "type": "icon-button",
+          "label": "Refresh cloud environments",
+          "key": null,
+          "line": 248,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_load().",
+          "gates": [
+            "disabled while busy || _loading"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "managed-workspaces-create",
+          "type": "fab",
+          "label": "New environment",
+          "key": "create-managed-workspace",
+          "line": 258,
+          "action": "open-dialog",
+          "target": "managed-workspaces-create-dialog",
+          "targetWidget": "_CreateWorkspaceDialog",
+          "effect": "_create() opens _CreateWorkspaceDialog; FAB at normal text scale, bottom FilledButton (line 279, same key) when text scale > 20/14.",
+          "gates": [
+            "adapters?.isNotEmpty == true",
+            "disabled while busy"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "managed-workspaces-pull-refresh",
+          "type": "gesture",
+          "label": "[pull to refresh]",
+          "key": "managed-workspaces-list",
+          "line": 295,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_load().",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "managed-workspaces-error-retry",
+          "type": "button",
+          "label": "Try again",
+          "key": null,
+          "file": "lib/ui/widgets/product_states.dart",
+          "line": 304,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "ProductErrorState(onRetry: _load).",
+          "gates": [
+            "_workspaceError != null && workspaces == null"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "managed-workspaces-tile",
+          "type": "list-tile",
+          "label": "<workspace name> / <branch \u00b7 type \u00b7 status \u00b7 directory>",
+          "key": "managed-workspace-<workspace.id>",
+          "line": 524,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "onOpen -> _open(workspace): controller.selectLocation(directory, workspace: id) then pops the screen with true.",
+          "gates": [
+            "disabled while busy"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "managed-workspaces-tile-menu",
+          "type": "icon-button",
+          "label": "Environment actions",
+          "key": null,
+          "line": 491,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "opens overflow menu",
+          "gates": [
+            "enabled: !busy"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "managed-workspaces-tile-menu-open",
+          "type": "menu-item",
+          "label": "Open | Open again",
+          "key": null,
+          "line": 501,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "onOpen -> _open(workspace).",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "managed-workspaces-tile-menu-remove",
+          "type": "menu-item",
+          "label": "Remove",
+          "key": null,
+          "line": 513,
+          "action": "open-dialog",
+          "target": "managed-workspaces-remove-dialog",
+          "targetWidget": "_RemoveWorkspaceDialog",
+          "effect": "onRemove -> _remove(workspace) opens _RemoveWorkspaceDialog.",
+          "gates": [],
+          "destructive": true
+        },
+        {
+          "id": "managed-workspaces-tile-context-open",
+          "type": "menu-item",
+          "label": "Open | Open again",
+          "key": "environment-menu-open",
+          "line": 542,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "onOpen.",
+          "gates": [
+            "desktop only: ContextMenuRegion is a pass-through off desktop",
+            "!busy"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "managed-workspaces-tile-context-remove",
+          "type": "menu-item",
+          "label": "Remove",
+          "key": "environment-menu-remove",
+          "line": 551,
+          "action": "open-dialog",
+          "target": "managed-workspaces-remove-dialog",
+          "targetWidget": "_RemoveWorkspaceDialog",
+          "effect": "onRemove.",
+          "gates": [
+            "desktop only: ContextMenuRegion is a pass-through off desktop",
+            "!busy"
+          ],
+          "destructive": true
+        },
+        {
+          "id": "managed-workspaces-refresh-error-retry",
+          "type": "icon-button",
+          "label": "Retry cloud environments",
+          "key": null,
+          "line": 347,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_load().",
+          "gates": [
+            "_workspaceError != null && workspaces != null"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "managed-workspaces-adapter-error-retry",
+          "type": "icon-button",
+          "label": "Retry workspace adapters",
+          "key": "workspace-adapter-error",
+          "line": 371,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_load(); same control at line 410 when adapters are already loaded.",
+          "gates": [
+            "_adapterError != null"
+          ],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "managed-workspaces-create-dialog",
+      "title": "New managed workspace",
+      "kind": "dialog",
+      "file": "lib/ui/screens/managed_workspaces_screen.dart",
+      "widget": "_CreateWorkspaceBody",
+      "presentedBy": [],
+      "line": 654,
+      "purpose": "Pick an adapter and optional branch for a new managed workspace.",
+      "reachedFrom": [
+        {
+          "page": "managed-workspaces",
+          "element": "managed-workspaces-create"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "managed-workspaces-create-dialog-adapter",
+          "type": "dropdown",
+          "label": "Adapter",
+          "key": "workspace-adapter-picker",
+          "line": 597,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "setState(_type = value).",
+          "gates": [],
+          "destructive": false,
+          "file": "lib/ui/screens/managed_workspaces_screen.dart"
+        },
+        {
+          "id": "managed-workspaces-create-dialog-branch",
+          "type": "text-field",
+          "label": "Branch (optional)",
+          "key": "workspace-branch-input",
+          "line": 620,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Optional branch name.",
+          "gates": [],
+          "destructive": false,
+          "file": "lib/ui/screens/managed_workspaces_screen.dart"
+        },
+        {
+          "id": "managed-workspaces-create-dialog-cancel",
+          "type": "button",
+          "label": "Cancel",
+          "key": null,
+          "line": 644,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Navigator.pop().",
+          "gates": [],
+          "destructive": false,
+          "file": "lib/ui/screens/managed_workspaces_screen.dart"
+        },
+        {
+          "id": "managed-workspaces-create-dialog-confirm",
+          "type": "button",
+          "label": "Create and open",
+          "key": "confirm-create-managed-workspace",
+          "line": 653,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Pops a _WorkspaceDraft; _create calls repository.createManagedWorkspace(projectDirectory, type, branch), controller.selectLocation(...) and pops the screen with true.",
+          "gates": [],
+          "destructive": false,
+          "file": "lib/ui/screens/managed_workspaces_screen.dart"
+        }
+      ]
+    },
+    {
+      "id": "managed-workspaces-remove-dialog",
+      "title": "Remove {name}?",
+      "kind": "dialog",
+      "file": "lib/ui/screens/managed_workspaces_screen.dart",
+      "widget": "_remove",
+      "presentedBy": [],
+      "line": 260,
+      "purpose": "Type-to-confirm permanent removal of a managed workspace.",
+      "reachedFrom": [
+        {
+          "page": "managed-workspaces",
+          "element": "managed-workspaces-tile-menu-remove"
+        },
+        {
+          "page": "managed-workspaces",
+          "element": "managed-workspaces-tile-context-remove"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "managed-workspaces-remove-dialog-confirm-text",
+          "type": "text-field",
+          "label": "Type {name} to confirm",
+          "key": "remove-managed-workspace-confirmation",
+          "line": 709,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "setState to enable the confirm button when the text equals workspace.name.",
+          "gates": [],
+          "destructive": false,
+          "file": "lib/ui/screens/managed_workspaces_screen.dart"
+        },
+        {
+          "id": "managed-workspaces-remove-dialog-cancel",
+          "type": "button",
+          "label": "Cancel",
+          "key": null,
+          "line": 431,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Navigator.pop(context, false).",
+          "gates": [],
+          "destructive": false,
+          "file": "lib/ui/kit/kit_confirm_sheet.dart"
+        },
+        {
+          "id": "managed-workspaces-remove-dialog-confirm",
+          "type": "button",
+          "label": "Remove permanently",
+          "key": "confirm-remove-managed-workspace",
+          "line": 276,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Pops true; _remove moves the controller back to the project directory if this workspace is active, then repository.removeManagedWorkspace(projectDirectory, id) and _load().",
+          "gates": [
+            "enabled only when the typed text == workspace.name"
+          ],
+          "destructive": true,
+          "file": "lib/ui/screens/managed_workspaces_screen.dart"
+        }
+      ]
+    },
+    {
+      "id": "worktrees",
+      "title": "Worktrees",
+      "kind": "screen",
+      "file": "lib/ui/screens/worktrees_screen.dart",
+      "widget": "WorktreesScreen",
+      "presentedBy": [],
+      "line": 32,
+      "purpose": "List the project's main copy and its worktrees with each row's state word; open, start a conversation in, create (pinned primary), reset and delete them.",
+      "reachedFrom": [],
+      "gates": [
+        "widget.controller.capabilities.projectManagement",
+        "project != null"
+      ],
+      "elements": [
+        {
+          "id": "worktrees-refresh",
+          "type": "icon-button",
+          "label": "Refresh worktrees",
+          "key": null,
+          "line": 421,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_load().",
+          "gates": [
+            "enabled when _busyDirectory == null && !_creating"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "worktrees-create",
+          "type": "fab",
+          "label": "New worktree",
+          "key": "create-worktree",
+          "line": 433,
+          "action": "open-dialog",
+          "target": "worktrees-create-dialog",
+          "targetWidget": "_CreateWorktreeDialog",
+          "effect": "_create() opens _CreateWorktreeDialog; FAB at normal text scale, bottom FilledButton (line 454, same key) when text scale > 20/14.",
+          "gates": [
+            "widget.controller.capabilities.worktreeCreate",
+            "disabled while _creating"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "worktrees-empty-create",
+          "type": "button",
+          "label": "New worktree",
+          "key": null,
+          "line": 497,
+          "action": "open-dialog",
+          "target": "worktrees-create-dialog",
+          "targetWidget": "_CreateWorktreeDialog",
+          "effect": "Action of the teaching empty state (key no-worktrees): _create(), the same as worktrees-create.",
+          "gates": [
+            "the worktree list is empty (not failed)",
+            "widget.controller.capabilities.worktreeCreate"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "worktrees-pull-refresh",
+          "type": "gesture",
+          "label": "[pull to refresh]",
+          "key": "worktrees-list",
+          "line": 470,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_load().",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "worktrees-primary-tile",
+          "type": "list-tile",
+          "label": "<project folder> / Default project \u00b7 {directory}",
+          "key": "primary-worktree",
+          "line": 596,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_open(project.directory): controller.selectLocation(directory) then pops the screen with true.",
+          "gates": [
+            "disabled when busy or already current"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "worktrees-glossary-label",
+          "type": "link",
+          "label": "Worktrees (term)",
+          "key": "worktrees-section-label",
+          "file": "lib/ui/screens/worktrees_screen.dart",
+          "line": 553,
+          "action": "other",
+          "target": null,
+          "targetWidget": "KitTerm",
+          "effect": "KitTerm: a tap, long-press or hover shows the worktree explanation in a bubble anchored to the word (the info-label sheet was removed by slice-P3.1).",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "worktrees-error-retry",
+          "type": "button",
+          "label": "Try again",
+          "key": null,
+          "file": "lib/ui/widgets/product_states.dart",
+          "line": 494,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "ProductErrorState(onRetry: _load).",
+          "gates": [
+            "_loadError != null"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "worktrees-tile",
+          "type": "list-tile",
+          "label": "<worktree name> / <branch | directory | Preparing\u2026 | Setup failed>",
+          "key": "worktree-<worktree.directory>",
+          "line": 697,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "onOpen -> _open(worktree.directory): controller.selectLocation(directory) then pops with true; a preparing worktree only shows a snackbar.",
+          "gates": [
+            "disabled when busy || preparing || current"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "worktrees-tile-menu",
+          "type": "icon-button",
+          "label": "Worktree actions",
+          "key": null,
+          "line": 706,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "opens overflow menu",
+          "gates": [
+            "enabled: !busy"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "worktrees-tile-menu-open",
+          "type": "menu-item",
+          "label": "Open",
+          "key": null,
+          "line": 655,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "onOpen -> _open(directory).",
+          "gates": [
+            "!current && !preparing && failure == null"
+          ],
+          "destructive": false,
+          "file": "lib/ui/screens/worktrees_screen.dart"
+        },
+        {
+          "id": "worktrees-tile-menu-reset",
+          "type": "menu-item",
+          "label": "Reset",
+          "key": null,
+          "line": 675,
+          "action": "open-dialog",
+          "target": "worktrees-reset-dialog",
+          "targetWidget": "_confirmReset",
+          "effect": "onReset -> _reset(worktree): inspects changes with repository.listWorktreeFileStatuses, then opens the reset confirmation.",
+          "gates": [
+            "widget.controller.capabilities.worktreeReset",
+            "!preparing && failure == null"
+          ],
+          "destructive": true,
+          "file": "lib/ui/screens/worktrees_screen.dart"
+        },
+        {
+          "id": "worktrees-tile-menu-remove",
+          "type": "menu-item",
+          "label": "Remove",
+          "key": null,
+          "line": 682,
+          "action": "open-dialog",
+          "target": "worktrees-remove-dialog",
+          "targetWidget": "_RemoveWorktreeDialog",
+          "effect": "onRemove -> _remove(worktree): inspects changes, then opens _RemoveWorktreeDialog.",
+          "gates": [],
+          "destructive": true,
+          "file": "lib/ui/screens/worktrees_screen.dart"
+        },
+        {
+          "id": "worktrees-tile-context-open",
+          "type": "menu-item",
+          "label": "Open",
+          "key": "worktree-menu-open",
+          "line": 32,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "onOpen.",
+          "gates": [
+            "desktop only: ContextMenuRegion is a pass-through off desktop",
+            "!busy",
+            "!current && !preparing && failure == null"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "worktrees-tile-context-reset",
+          "type": "menu-item",
+          "label": "Reset",
+          "key": "worktree-menu-reset",
+          "line": 32,
+          "action": "open-dialog",
+          "target": "worktrees-reset-dialog",
+          "targetWidget": "_confirmReset",
+          "effect": "onReset.",
+          "gates": [
+            "desktop only: ContextMenuRegion is a pass-through off desktop",
+            "!busy",
+            "capabilities.worktreeReset && !preparing && failure == null"
+          ],
+          "destructive": true
+        },
+        {
+          "id": "worktrees-tile-context-remove",
+          "type": "menu-item",
+          "label": "Remove",
+          "key": "worktree-menu-remove",
+          "line": 32,
+          "action": "open-dialog",
+          "target": "worktrees-remove-dialog",
+          "targetWidget": "_RemoveWorktreeDialog",
+          "effect": "onRemove.",
+          "gates": [
+            "desktop only: ContextMenuRegion is a pass-through off desktop",
+            "!busy"
+          ],
+          "destructive": true
+        }
+      ]
+    },
+    {
+      "id": "worktrees-create-dialog",
+      "title": "New worktree",
+      "kind": "dialog",
+      "file": "lib/ui/screens/worktrees_screen.dart",
+      "widget": "_create",
+      "presentedBy": [],
+      "line": 217,
+      "purpose": "Optional name for a new worktree (showKitInputDialog); the create call runs inside the dialog and a failure stays under the field.",
+      "reachedFrom": [
+        {
+          "page": "worktrees",
+          "element": "worktrees-create"
+        }
+      ],
+      "gates": [
+        "capabilities.worktreeCreate"
+      ],
+      "elements": [
+        {
+          "id": "worktrees-create-dialog-name",
+          "type": "text-field",
+          "label": "Name (optional)",
+          "key": "worktree-name-field",
+          "line": 217,
+          "action": "submit",
+          "target": null,
+          "targetWidget": null,
+          "effect": "onSubmitted pops with the trimmed value.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "worktrees-create-dialog-cancel",
+          "type": "button",
+          "label": "Cancel",
+          "key": null,
+          "line": 217,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Navigator.pop().",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "worktrees-create-dialog-create",
+          "type": "button",
+          "label": "Create",
+          "key": "confirm-create-worktree",
+          "line": 217,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Pops with the trimmed name; _create calls repository.createWorktree(projectDirectory, name) and tracks preparation for 45 s.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "worktrees-reset-dialog",
+      "title": "Reset {name}?",
+      "kind": "dialog",
+      "file": "lib/ui/screens/worktrees_screen.dart",
+      "widget": "_reset",
+      "presentedBy": [],
+      "line": 349,
+      "purpose": "Confirm discarding all changes in a worktree (typed name when it has changes); the reset runs inside the question.",
+      "reachedFrom": [
+        {
+          "page": "worktrees",
+          "element": "worktrees-tile-menu-reset"
+        },
+        {
+          "page": "worktrees",
+          "element": "worktrees-tile-context-reset"
+        }
+      ],
+      "gates": [
+        "capabilities.worktreeReset"
+      ],
+      "elements": [
+        {
+          "id": "worktrees-reset-dialog-cancel",
+          "type": "button",
+          "label": "Cancel",
+          "key": null,
+          "line": 371,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Navigator.pop(context, false).",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "worktrees-reset-dialog-confirm",
+          "type": "button",
+          "label": "Reset worktree",
+          "key": "confirm-reset-worktree",
+          "line": 383,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Pops true; _reset calls repository.resetWorktree(projectDirectory, directory), re-selects the location when it is current, then _load().",
+          "gates": [],
+          "destructive": true
+        }
+      ]
+    },
+    {
+      "id": "worktrees-remove-dialog",
+      "title": "Delete {name}?",
+      "kind": "dialog",
+      "file": "lib/ui/screens/worktrees_screen.dart",
+      "widget": "_remove",
+      "presentedBy": [],
+      "line": 390,
+      "purpose": "Type-to-confirm permanent deletion of a worktree and its branch, with a changed-files warning; the removal runs inside the question.",
+      "reachedFrom": [
+        {
+          "page": "worktrees",
+          "element": "worktrees-tile-menu-remove"
+        },
+        {
+          "page": "worktrees",
+          "element": "worktrees-tile-context-remove"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "worktrees-remove-dialog-confirm-text",
+          "type": "text-field",
+          "label": "Type {name} to confirm",
+          "key": "remove-worktree-confirmation",
+          "line": 390,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "setState to enable the confirm button when the text equals worktree.name.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "worktrees-remove-dialog-cancel",
+          "type": "button",
+          "label": "Cancel",
+          "key": null,
+          "line": 390,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Navigator.pop(context, false).",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "worktrees-remove-dialog-confirm",
+          "type": "button",
+          "label": "Remove permanently",
+          "key": "confirm-remove-worktree",
+          "line": 390,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Pops true; _remove switches the controller to the project directory when this worktree is current, then repository.removeWorktree(projectDirectory, directory) and _load().",
+          "gates": [
+            "enabled only when the typed text == worktree.name"
+          ],
+          "destructive": true
+        }
+      ]
+    },
+    {
+      "id": "global-sessions",
+      "title": "All conversations",
+      "kind": "screen",
+      "file": "lib/ui/screens/global_sessions_screen.dart",
+      "widget": "GlobalSessionsScreen",
+      "presentedBy": [],
+      "line": 29,
+      "purpose": "Server-wide conversation finder: search titles across every project, narrow by project (one filter menu) and Active / Archived (archived conversations are a filter of this page, P3.12), open (switching Work to that project), open related, copy handoff or continue a conversation here.",
+      "reachedFrom": [
+        {
+          "page": "?",
+          "element": null,
+          "widget": "ChatScreen",
+          "file": "lib/ui/screens/chat_screen.dart",
+          "line": 5124
+        }
+      ],
+      "gates": [
+        "from Workspace: capabilities.globalSessionSearch"
+      ],
+      "elements": [
+        {
+          "id": "global-sessions-search",
+          "type": "text-field",
+          "label": "Search session titles (hint: Across every folder on this server)",
+          "key": "global-session-search",
+          "line": 541,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_searchChanged: invalidates in-flight pages and, after a 300 ms debounce, _reload() -> repository.listGlobalSessions(search, includeArchived, limit: 50).",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "global-sessions-search-clear",
+          "type": "icon-button",
+          "label": "Clear search",
+          "key": null,
+          "line": 554,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_search.clear() and _reload().",
+          "gates": [
+            "_search.text.isNotEmpty"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "global-sessions-include-archived",
+          "type": "chip",
+          "label": "Include archived (Archived at large text)",
+          "key": "include-archived-sessions",
+          "line": 576,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "FilterChip: setState(_includeArchived) and _reload().",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "global-sessions-folder-all",
+          "type": "chip",
+          "label": "All folders | Loaded folders",
+          "key": "global-session-folder-all",
+          "line": 600,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "ChoiceChip: _folderFilter = null.",
+          "gates": [
+            "groups.length > 1"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "global-sessions-folder-chip",
+          "type": "chip",
+          "label": "<folder label>",
+          "key": "global-session-folder-<directory>",
+          "line": 615,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "ChoiceChip: toggles _folderFilter to this group's directory (local filter, no request).",
+          "gates": [
+            "groups.length > 1"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "global-sessions-error-retry",
+          "type": "button",
+          "label": "Try again",
+          "key": null,
+          "file": "lib/ui/screens/global_sessions_screen.dart",
+          "line": 677,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "KitStateView primary (the unplugged drawing, \"Couldn't load conversations\") -> _loadMore when more pages remain and pagination is sane, else _reload.",
+          "gates": [
+            "_error != null && _results.isEmpty"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "global-sessions-error-report-bug",
+          "type": "button",
+          "label": "Report a bug",
+          "key": "product-error-report-bug",
+          "file": "lib/ui/screens/global_sessions_screen.dart",
+          "line": 683,
+          "action": "other",
+          "target": null,
+          "targetWidget": "openBugReport",
+          "effect": "KitStateView tertiary -> openBugReport(context).",
+          "gates": [
+            "_error != null && _results.isEmpty"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "global-sessions-empty-action",
+          "type": "button",
+          "label": "Refresh | Clear search",
+          "key": null,
+          "file": "lib/ui/screens/global_sessions_screen.dart",
+          "line": 710,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "KitStateView: with no query, a tertiary Refresh -> _reload() under the fresh-sheet drawing; with a query that matched nothing, a secondary Clear search that clears it and reloads, under the magnifier.",
+          "gates": [
+            "_results.isEmpty && !_hasMore"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "global-sessions-pull-refresh",
+          "type": "gesture",
+          "label": "[pull to refresh]",
+          "key": "global-sessions-list",
+          "line": 700,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_reload().",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "global-sessions-scroll-load-more",
+          "type": "gesture",
+          "label": "[scroll near end]",
+          "key": null,
+          "line": 218,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_scrollChanged -> _loadMore() when extentAfter <= 280, more pages exist and no error.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "global-sessions-row",
+          "type": "list-tile",
+          "label": "<session title> / Working \u00b7 <relative time> \u00b7 <path>",
+          "key": "global-session-<session.id>",
+          "line": 988,
+          "action": "navigate",
+          "target": "chat",
+          "targetWidget": "/chat/<sessionId>",
+          "effect": "onTap -> guarded(_open(result)): controller.selectLocationForExistingSession(directory, workspace), verifies with repository.getSessionDetails, then pushNamed('/chat/<id>').",
+          "gates": [
+            "disabled while opening/stealing",
+            "guarded(): refuses with e7WorkspaceLocationChangedReturn when SessionNavigationScope no longer matches the controller"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "global-sessions-row-menu",
+          "type": "icon-button",
+          "label": "Session actions",
+          "key": "global-session-actions-<session.id>",
+          "line": 1058,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "opens overflow menu",
+          "gates": [
+            "hidden (spinner) while busy"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "global-sessions-row-menu-open",
+          "type": "menu-item",
+          "label": "Open",
+          "key": null,
+          "line": 1069,
+          "action": "navigate",
+          "target": "chat",
+          "targetWidget": "/chat/<sessionId>",
+          "effect": "onTap -> _open(result).",
+          "gates": [
+            "guarded(): refuses with e7WorkspaceLocationChangedReturn when SessionNavigationScope no longer matches the controller"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "global-sessions-row-menu-related",
+          "type": "menu-item",
+          "label": "Open related",
+          "key": null,
+          "line": 1073,
+          "action": "navigate",
+          "target": "session-relations",
+          "targetWidget": "SessionRelationsScreen",
+          "effect": "onRelated -> _open(result, related: true): switches location, then pushes SessionRelationsScreen(controller, sessionID); a session picked there is opened with pushNamed('/chat/<id>'). Also a CustomSemanticsAction (978).",
+          "gates": [
+            "guarded(): refuses with e7WorkspaceLocationChangedReturn when SessionNavigationScope no longer matches the controller"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "global-sessions-row-menu-handoff",
+          "type": "menu-item",
+          "label": "Continue on computer",
+          "key": null,
+          "line": 1077,
+          "action": "open-sheet",
+          "target": "continue-on-computer-sheet",
+          "targetWidget": "showContinueOnComputerSheet",
+          "effect": "showSessionHandoff re-reads the session and opens the continue-on-computer sheet with its resume command (the handoff dialog merged into it, slice-P3.11a).",
+          "gates": [
+            "guarded(): refuses with e7WorkspaceLocationChangedReturn when SessionNavigationScope no longer matches the controller"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "global-sessions-row-menu-steal",
+          "type": "menu-item",
+          "label": "Continue here",
+          "key": "steal-session-<session.id>",
+          "line": 1082,
+          "action": "open-sheet",
+          "target": "global-sessions-continue-here-sheet",
+          "targetWidget": "_steal",
+          "effect": "onSteal -> _steal(result) opens the confirm sheet. Also a CustomSemanticsAction (982).",
+          "gates": [
+            "widget.controller.capabilities.sessionSteal && _isElsewhere(result) (a workspace is involved on either side and the session is elsewhere)",
+            "guarded(): refuses with e7WorkspaceLocationChangedReturn when SessionNavigationScope no longer matches the controller"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "global-sessions-row-context-open",
+          "type": "menu-item",
+          "label": "Open",
+          "key": "global-session-menu-open",
+          "line": 1100,
+          "action": "navigate",
+          "target": "chat",
+          "targetWidget": "/chat/<sessionId>",
+          "effect": "onTap.",
+          "gates": [
+            "desktop only: ContextMenuRegion is a pass-through off desktop",
+            "!busy"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "global-sessions-row-context-steal",
+          "type": "menu-item",
+          "label": "Continue here",
+          "key": "global-session-menu-steal",
+          "line": 1107,
+          "action": "open-sheet",
+          "target": "global-sessions-continue-here-sheet",
+          "targetWidget": "_steal",
+          "effect": "onSteal.",
+          "gates": [
+            "desktop only: ContextMenuRegion is a pass-through off desktop",
+            "onSteal != null && !busy"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "global-sessions-row-unread-badge",
+          "type": "banner",
+          "label": "[unread / review state badge]",
+          "key": null,
+          "file": "lib/ui/widgets/session_read_state.dart",
+          "line": 1030,
+          "action": "other",
+          "target": null,
+          "targetWidget": "SessionUnreadBadge",
+          "effect": "SessionUnreadBadge is display-only.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "global-sessions-footer-retry",
+          "type": "button",
+          "label": "Retry",
+          "key": null,
+          "line": 763,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_reload when the failure was a refresh or pagination must restart, else _loadMore.",
+          "gates": [
+            "_error != null with rows loaded"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "global-sessions-load-more",
+          "type": "button",
+          "label": "Load more sessions",
+          "key": "global-sessions-load-more",
+          "line": 786,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_loadMore(): repository.listGlobalSessions(cursor: _nextCursor).",
+          "gates": [
+            "_hasMore"
+          ],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "global-sessions-continue-here-sheet",
+      "title": "Move to {project}?",
+      "kind": "sheet",
+      "file": "lib/ui/screens/global_sessions_screen.dart",
+      "widget": "_steal",
+      "presentedBy": [],
+      "line": 578,
+      "purpose": "Confirm moving (stealing) a conversation into the current project: names both projects, how to move it back, and warns when it is working; the move runs inside the question.",
+      "reachedFrom": [
+        {
+          "page": "global-sessions",
+          "element": "global-sessions-row-menu-steal"
+        },
+        {
+          "page": "global-sessions",
+          "element": "global-sessions-row-context-steal"
+        }
+      ],
+      "gates": [
+        "widget.controller.capabilities.sessionSteal && _isElsewhere(result)"
+      ],
+      "elements": [
+        {
+          "id": "global-sessions-continue-here-sheet-confirm",
+          "type": "button",
+          "label": "Continue here",
+          "key": null,
+          "line": 473,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Returns true; _steal calls repository.stealSessionIntoWorkspace(session.id), shows a snackbar and pushNamed('/chat/<stolenID>').",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "global-sessions-continue-here-sheet-cancel",
+          "type": "button",
+          "label": "Cancel",
+          "key": null,
+          "line": 473,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Pops the confirm sheet with false (showConfirmSheet in lib/ui/widgets/confirm_sheet.dart:86); nothing changes.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "session-destination-sheet",
+      "title": "Move session",
+      "kind": "sheet",
+      "file": "lib/ui/screens/session_destination_sheet.dart",
+      "widget": "_SessionDestinationSheet",
+      "presentedBy": [
+        "showSessionDestinationSheet"
+      ],
+      "line": 65,
+      "purpose": "Pick a destination for the session: another directory of the project (mode move) or a connected managed workspace / the local project (mode warp).",
+      "reachedFrom": [
+        {
+          "page": "?",
+          "element": null,
+          "widget": "ChatScreen (_ChatCommandAction.move)",
+          "file": "lib/ui/screens/chat_screen.dart",
+          "line": 5174
+        },
+        {
+          "page": "?",
+          "element": null,
+          "widget": "ChatScreen (_ChatCommandAction.warp)",
+          "file": "lib/ui/screens/chat_screen.dart",
+          "line": 5184
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "session-destination-sheet-close",
+          "type": "icon-button",
+          "label": "Close",
+          "key": null,
+          "line": 378,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Navigator.pop().",
+          "gates": [
+            "disabled while _working"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "session-destination-sheet-filter",
+          "type": "text-field",
+          "label": "Filter destinations",
+          "key": "session-destination-search",
+          "line": 410,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "setState(_query) filters the list locally.",
+          "gates": [
+            "(destinations?.length ?? 0) > 6"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "session-destination-sheet-error-retry",
+          "type": "button",
+          "label": "Try again",
+          "key": null,
+          "file": "lib/ui/screens/session_destination_sheet.dart",
+          "line": 276,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "ProductErrorState.onRetry -> _load().",
+          "gates": [
+            "_error != null && _destinations == null"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "session-destination-sheet-destination",
+          "type": "list-tile",
+          "label": "<destination title> / <directory or type \u00b7 status>",
+          "key": "move-destination-<directory> | warp-destination-<workspaceID or directory>",
+          "line": 481,
+          "action": "open-dialog",
+          "target": "session-destination-confirm-dialog",
+          "targetWidget": "_confirmTransfer",
+          "effect": "_select(item) opens the transfer confirmation (_confirmTransfer).",
+          "gates": [
+            "enabled: !_working && !item.current && !(warp && status != 'connected')"
+          ],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "session-destination-confirm-dialog",
+      "title": "Move session?",
+      "kind": "dialog",
+      "file": "lib/ui/screens/session_destination_sheet.dart",
+      "widget": "perform",
+      "presentedBy": [],
+      "line": 88,
+      "purpose": "Confirm the move and whether uncommitted working changes travel with the session.",
+      "reachedFrom": [
+        {
+          "page": "session-destination-sheet",
+          "element": "session-destination-sheet-destination"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "session-destination-confirm-dialog-cancel",
+          "type": "button",
+          "label": "Cancel",
+          "key": null,
+          "line": 328,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Navigator.pop() (null = abort).",
+          "gates": [],
+          "destructive": false,
+          "file": "lib/ui/screens/session_destination_sheet.dart"
+        },
+        {
+          "id": "session-destination-confirm-dialog-without-changes",
+          "type": "button",
+          "label": "Move only",
+          "key": "session-destination-without-changes",
+          "line": 334,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Pops false; _select runs controller.moveSessionToDirectory(..., moveChanges: false) or controller.warpSessionToWorkspace(..., copyChanges: false), then closes the sheet with a snackbar.",
+          "gates": [
+            "_changes.isNotEmpty"
+          ],
+          "destructive": false,
+          "file": "lib/ui/screens/session_destination_sheet.dart"
+        },
+        {
+          "id": "session-destination-confirm-dialog-confirm",
+          "type": "button",
+          "label": "Move with changes | Copy changes and move | Move",
+          "key": "session-destination-confirm",
+          "line": 339,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Pops (hasChanges && !unknownChanges); _select runs controller.moveSessionToDirectory(sessionID, directory, moveChanges) in move mode or controller.warpSessionToWorkspace(sessionID, directory, workspaceID, copyChanges) in warp mode.",
+          "gates": [],
+          "destructive": false,
+          "file": "lib/ui/screens/session_destination_sheet.dart"
+        }
+      ]
+    },
+    {
+      "id": "console-organization-sheet",
+      "title": "Switch organization",
+      "kind": "sheet",
+      "file": "lib/ui/screens/session_destination_sheet.dart",
+      "widget": "_ConsoleOrganizationSheet",
+      "presentedBy": [
+        "showConsoleOrganizationSheet"
+      ],
+      "line": 488,
+      "purpose": "List OpenCode Console organizations grouped by account and switch the active one.",
+      "reachedFrom": [
+        {
+          "page": "?",
+          "element": null,
+          "widget": "ChatScreen",
+          "file": "lib/ui/screens/chat_screen.dart",
+          "line": 5224
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "console-organization-sheet-close",
+          "type": "icon-button",
+          "label": "Close",
+          "key": null,
+          "line": 601,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Navigator.pop().",
+          "gates": [
+            "disabled while _working"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "console-organization-sheet-error-retry",
+          "type": "button",
+          "label": "Try again",
+          "key": null,
+          "file": "lib/ui/screens/session_destination_sheet.dart",
+          "line": 611,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "ProductErrorState.onRetry -> _load().",
+          "gates": [
+            "organizations == null && _error != null"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "console-organization-sheet-org",
+          "type": "list-tile",
+          "label": "<organization name> / <org id>",
+          "key": "console-org-<accountID>-<orgID>",
+          "line": 666,
+          "action": "open-dialog",
+          "target": "console-organization-switch-dialog",
+          "targetWidget": "_switch",
+          "effect": "_switch(organization) opens the switch confirmation.",
+          "gates": [
+            "enabled: !_working && !organization.active"
+          ],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "console-organization-switch-dialog",
+      "title": "Switch organization?",
+      "kind": "dialog",
+      "file": "lib/ui/screens/session_destination_sheet.dart",
+      "widget": "_switch",
+      "presentedBy": [],
+      "line": 544,
+      "purpose": "Confirm switching the active Console organization.",
+      "reachedFrom": [
+        {
+          "page": "console-organization-sheet",
+          "element": "console-organization-sheet-org"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "console-organization-switch-dialog-cancel",
+          "type": "button",
+          "label": "Cancel",
+          "key": null,
+          "line": 553,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Navigator.pop(false).",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "console-organization-switch-dialog-confirm",
+          "type": "button",
+          "label": "Switch",
+          "key": "console-org-confirm",
+          "line": 558,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Pops true; _switch calls controller.switchConsoleOrganization(organization), closes the sheet and shows a snackbar.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "isolated-task-sheet",
+      "title": "New task in a fresh worktree",
+      "kind": "sheet",
+      "file": "lib/ui/screens/isolated_task_sheet.dart",
+      "widget": "IsolatedTaskSheet",
+      "presentedBy": [
+        "showIsolatedTaskSheet"
+      ],
+      "line": 39,
+      "purpose": "Create a fresh worktree for the project, wait for it to be prepared and open a new session in it (non-dismissible sheet with phase-dependent actions).",
+      "reachedFrom": [],
+      "gates": [
+        "capabilities.projectManagement && capabilities.worktreeCreate",
+        "_selectedWorkspaceID == null and a project is selected"
+      ],
+      "elements": [
+        {
+          "id": "isolated-task-sheet-close",
+          "type": "icon-button",
+          "label": "Close",
+          "key": "isolated-task-close",
+          "line": 191,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_close(): cancels the launch when launch.canCancel (never deletes the worktree) and pops.",
+          "gates": [
+            "disabled while phase == IsolatedTaskPhase.opening"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "isolated-task-sheet-back",
+          "type": "gesture",
+          "label": "[system back]",
+          "key": null,
+          "line": 157,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "PopScope(canPop: !busy): cancels a cancellable launch on pop.",
+          "gates": [
+            "blocked while phase == opening"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "isolated-task-sheet-name",
+          "type": "text-field",
+          "label": "Worktree name (optional)",
+          "key": "isolated-task-name",
+          "line": 225,
+          "action": "submit",
+          "target": null,
+          "targetWidget": null,
+          "effect": "onSubmitted -> _start().",
+          "gates": [
+            "form state: !_invalid && _launch == null"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "isolated-task-sheet-start",
+          "type": "button",
+          "label": "Create and start",
+          "key": "isolated-task-start",
+          "line": 239,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_start(): controller.startIsolatedTask(project, expectedScope, name, readinessTimeout); when the launch reaches ready it auto-opens (launch.open()) and the sheet pops with the Session.",
+          "gates": [
+            "form state: !_invalid && _launch == null"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "isolated-task-sheet-stop-waiting",
+          "type": "button",
+          "label": "Stop waiting",
+          "key": "isolated-task-stop",
+          "line": 403,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_close(): launch.cancel() and pop; the worktree is kept. (Also TextButton at 411 in the unconfirmed phase.)",
+          "gates": [
+            "phase in idle/creating/preparing/unconfirmed"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "isolated-task-sheet-keep-waiting",
+          "type": "button",
+          "label": "Keep waiting",
+          "key": "isolated-task-keep-waiting",
+          "line": 416,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "launch.keepWaiting().",
+          "gates": [
+            "phase == IsolatedTaskPhase.unconfirmed"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "isolated-task-sheet-open-anyway",
+          "type": "button",
+          "label": "Open anyway",
+          "key": "isolated-task-open-anyway",
+          "line": 421,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "launch.open(acceptUnconfirmed: true).",
+          "gates": [
+            "phase == IsolatedTaskPhase.unconfirmed"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "isolated-task-sheet-retry-open",
+          "type": "button",
+          "label": "Try again",
+          "key": "isolated-task-retry-open",
+          "line": 430,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "launch.open() again after a failed open.",
+          "gates": [
+            "phase == ready && launch.openError != null"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "isolated-task-sheet-dismiss",
+          "type": "button",
+          "label": "Close",
+          "key": "isolated-task-dismiss",
+          "line": 448,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_close(). (Also TextButton at 436 when ready with an open error.)",
+          "gates": [
+            "phase in failed/cancelled, or ready with openError"
+          ],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "running-work-sheet",
+      "title": "Tasks",
+      "kind": "sheet",
+      "file": "lib/ui/screens/running_work_sheet.dart",
+      "widget": "RunningWorkSheet",
+      "presentedBy": [
+        "showRunningWorkSheet"
+      ],
+      "line": 72,
+      "purpose": "Running work for the current session: related running agents and managed shell commands, with a run-in-background request.",
+      "reachedFrom": [
+        {
+          "page": "?",
+          "element": null,
+          "widget": "ChatScreen._openRunningWork",
+          "file": "lib/ui/screens/chat_screen.dart",
+          "line": 839
+        }
+      ],
+      "gates": [
+        "opener requires _conn.capabilities.projectManagement (chat_screen.dart:835)"
+      ],
+      "elements": [
+        {
+          "id": "running-work-sheet-refresh",
+          "type": "icon-button",
+          "label": "Refresh",
+          "key": null,
+          "line": 287,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_refresh().",
+          "gates": [
+            "disabled when disconnected || !_scopeMatches"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "running-work-sheet-close",
+          "type": "icon-button",
+          "label": "Close",
+          "key": null,
+          "line": 292,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Navigator.pop().",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "running-work-sheet-run-in-background",
+          "type": "button",
+          "label": "Run in background | Requesting background work\u2026",
+          "key": null,
+          "line": 309,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Awaits widget.onBackground() (host callback returning BackgroundWorkResult), stores the result and _refresh().",
+          "gates": [
+            "widget.onBackground != null && (canBackground || _promoting || _promotion != null)",
+            "disabled when disconnected || !_scopeMatches || _promoting || !canBackground"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "running-work-sheet-retry",
+          "type": "button",
+          "label": "Try again",
+          "key": null,
+          "line": 360,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_refresh().",
+          "gates": [
+            "_error != null"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "running-work-sheet-agent",
+          "type": "list-tile",
+          "label": "<agent label> / Running | Idle",
+          "key": "work-agent-<session.id>",
+          "line": 405,
+          "action": "navigate",
+          "target": "chat",
+          "targetWidget": "/chat/<sessionId>",
+          "effect": "Pops the sheet with entry.session.id; the opener (ChatScreen._openRunningWork) navigates to that session.",
+          "gates": [
+            "agents.isNotEmpty"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "running-work-sheet-shell",
+          "type": "list-tile",
+          "label": "<command> / <status> \u00b7 <elapsed>",
+          "key": "work-shell-<shell.id>",
+          "line": 428,
+          "action": "navigate",
+          "target": "shell-output",
+          "targetWidget": "ShellOutputScreen",
+          "effect": "Pushes ShellOutputScreen(controller, shell) and refreshes on return.",
+          "gates": [
+            "_shells.isNotEmpty",
+            "disabled when disconnected; no-op unless _scopeMatches && conn.status == StreamStatus.connected"
+          ],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "shell-output",
+      "title": "Command output",
+      "kind": "screen",
+      "file": "lib/ui/screens/running_work_sheet.dart",
+      "widget": "ShellOutputScreen",
+      "presentedBy": [],
+      "line": 455,
+      "purpose": "Live output of one managed shell command, with copy, follow, timeout and stop.",
+      "reachedFrom": [
+        {
+          "page": "running-work-sheet",
+          "element": "running-work-sheet-shell"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "shell-output-copy",
+          "type": "icon-button",
+          "label": "Copy output",
+          "key": null,
+          "line": 697,
+          "action": "copy",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Clipboard.setData(output) and a snackbar.",
+          "gates": [
+            "output.isNotEmpty"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "shell-output-refresh",
+          "type": "icon-button",
+          "label": "Refresh",
+          "key": null,
+          "line": 711,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_refresh(reconcile: true).",
+          "gates": [
+            "_sameScope && _connected && !_stopped"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "shell-output-scroll",
+          "type": "gesture",
+          "label": "[drag scroll up]",
+          "key": null,
+          "line": 721,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Dragging away from the bottom turns _follow off.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "shell-output-timeout",
+          "type": "button",
+          "label": "Change timeout",
+          "key": null,
+          "line": 756,
+          "action": "open-sheet",
+          "target": "shell-output-timeout-sheet",
+          "targetWidget": "_timeout",
+          "effect": "_timeout() opens the timeout sheet.",
+          "gates": [
+            "_output.available && _output.shell.running && !_stopped",
+            "_canMutate"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "shell-output-stop",
+          "type": "button",
+          "label": "Stop command",
+          "key": null,
+          "line": 764,
+          "action": "open-dialog",
+          "target": "shell-output-stop-dialog",
+          "targetWidget": "_stop",
+          "effect": "_stop() opens the stop confirmation.",
+          "gates": [
+            "_output.available && _output.shell.running && !_stopped",
+            "_canMutate"
+          ],
+          "destructive": true
+        },
+        {
+          "id": "shell-output-follow",
+          "type": "toggle",
+          "label": "Follow output",
+          "key": null,
+          "line": 777,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "setState(_follow); refreshes when turned on.",
+          "gates": [
+            "!_stopped && _output.available && (running || hasMore)",
+            "enabled when _sameScope && _connected"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "shell-output-retry",
+          "type": "button",
+          "label": "Try again",
+          "key": null,
+          "line": 798,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_refresh(reconcile: true).",
+          "gates": [
+            "_output.error != null"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "shell-output-more",
+          "type": "button",
+          "label": "Load more output",
+          "key": null,
+          "line": 827,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_refresh().",
+          "gates": [
+            "_output.hasMore && !_stopped && _sameScope && _connected"
+          ],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "shell-output-stop-dialog",
+      "title": "Stop this command?",
+      "kind": "dialog",
+      "file": "lib/ui/screens/running_work_sheet.dart",
+      "widget": "_stop",
+      "presentedBy": [],
+      "line": 577,
+      "purpose": "Confirm stopping a running managed shell.",
+      "reachedFrom": [
+        {
+          "page": "shell-output",
+          "element": "shell-output-stop"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "shell-output-stop-dialog-cancel",
+          "type": "button",
+          "label": "Cancel",
+          "key": null,
+          "line": 584,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Navigator.pop(false).",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "shell-output-stop-dialog-confirm",
+          "type": "button",
+          "label": "Stop command",
+          "key": null,
+          "line": 592,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Pops true; _stop calls controller.repository.stopManagedShell(shell.id).",
+          "gates": [],
+          "destructive": true
+        }
+      ]
+    },
+    {
+      "id": "shell-output-timeout-sheet",
+      "title": "Time remaining",
+      "kind": "sheet",
+      "file": "lib/ui/screens/running_work_sheet.dart",
+      "widget": "_timeout",
+      "presentedBy": [],
+      "line": 608,
+      "purpose": "Pick a new timeout for the running command.",
+      "reachedFrom": [
+        {
+          "page": "shell-output",
+          "element": "shell-output-timeout"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "shell-output-timeout-sheet-option",
+          "type": "list-tile",
+          "label": "1 minute | 5 minutes | 15 minutes | 1 hour | No timeout",
+          "key": null,
+          "line": 637,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Pops with the seconds; _timeout calls controller.repository.setManagedShellTimeout(shell.id, Duration or null) and shows a snackbar.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "embedded-mobile-task-list",
+      "title": "[Task list tool view]",
+      "kind": "overlay",
+      "file": "lib/ui/widgets/mobile_task_view.dart",
+      "widget": "MobileTaskList",
+      "presentedBy": [],
+      "line": 11,
+      "purpose": "Renders an agent todo list inside a tool card with progress, a filter and copy.",
+      "reachedFrom": [],
+      "gates": [],
+      "embeddedIn": [
+        "ToolCard (lib/ui/widgets/tool_card.dart:1229)"
+      ],
+      "elements": [
+        {
+          "id": "embedded-mobile-task-list-copy-all",
+          "type": "button",
+          "label": "Copy all tasks",
+          "key": "mobile-tasks-copy-all",
+          "file": "lib/ui/widgets/mobile_task_view.dart",
+          "line": 95,
+          "action": "copy",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_copyAll(): Clipboard.setData(view.toPlainText()) and a snackbar.",
+          "gates": [
+            "disabled while _copying"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "embedded-mobile-task-list-filter",
+          "type": "toggle",
+          "label": "Show unfinished only",
+          "key": "mobile-tasks-filter",
+          "file": "lib/ui/widgets/mobile_task_view.dart",
+          "line": 154,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "toggle(): setState(_unfinishedOnly = !_unfinishedOnly) (local view filter; button variants at 154/160).",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    }
+  ],
+  "notPages": [
+    {
+      "file": "lib/ui/widgets/session_title.dart",
+      "reason": "pure function presentedSessionTitle(); no widget, no surface and no interactive element"
+    },
+    {
+      "file": "lib/ui/widgets/session_read_state.dart",
+      "reason": "SessionViewObserver (lifecycle observer wrapping chat content) and SessionUnreadBadge (display-only badge); no callbacks. Referenced as display elements on workspace and global-sessions."
+    },
+    {
+      "file": "lib/ui/screens/chats/new_chat_screen.dart",
+      "reason": "showNewChat(): STUB in the shell branch (feat/chats-first-home owns the real sheet and its ledger pages)."
+    }
+  ],
+  "notes": [
+    "lib/ui/widgets/running_agents_strip.dart:114 RunningAgentsStrip is not instantiated anywhere under lib/ (only test/running_agents_strip_test.dart:68); chat_screen.dart:64 and running_work_sheet.dart:12 import the file for RunningAgentEntry only. Emitted as embedded overlay with empty embeddedIn.",
+    "lib/ui/screens/workspace_screen.dart:610/621/632 embed ReturnBriefPanel, TeamCard and TermuxAttentionLine (other agents' widgets); recorded as single card/banner elements with targetWidget. TeamCard.onOpen -> TeamHomeScreen (line 854) is the only AI Team entry point in this file.",
+    "lib/ui/screens/workspace_screen.dart:2233 _WorkspaceFolderChooser replaces the whole tab body; modelled as separate page 'workspace-folder-chooser' (kind tab) reached from home-shell-tab-workspace.",
+    "ProductErrorState (lib/ui/widgets/product_states.dart) also renders a 'Report a bug' button; only its 'Try again' retry is recorded here, the rest belongs to that widget's owner.",
+    "Unresolved openers outside this area: lib/ui/screens/chat_screen.dart:839 (showRunningWorkSheet), :5124 (GlobalSessionsScreen), :5163 (ProjectHealthScreen), :5174/:5184 (showSessionDestinationSheet move/warp), :5224 (showConsoleOrganizationSheet).",
+    "Targets outside this area referenced by targetWidget: TeamHomeScreen, TerminalPage, BackgroundSettingsScreen, DevelopmentServicesScreen, SessionRelationsScreen, showSessionHandoff, InfoLabel.show, '/chat/<sessionId>' named route.",
+    "lib/ui/screens/manage_project_screen.dart:31 ManageProjectScreen.isAvailable always returns true, so the 'Manage project' entry in the context sheet is effectively ungated.",
+    "lib/ui/screens/workspace_screen.dart:1106 'Stop sharing' (unshare) runs without any confirmation, unlike share/archive/delete."
+  ]
+}

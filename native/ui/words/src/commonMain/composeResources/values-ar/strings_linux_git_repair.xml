@@ -1,0 +1,17 @@
+<resources>
+    <string name="linuxGitRepairAction">إصلاح سجل مشروع تالف</string>
+    <string name="linuxGitRepairWorking">جارٍ إصلاح سجل المشروع…</string>
+    <string name="linuxGitRepairHealthy">سجل هذا المشروع يُقرأ بشكل سليم. لا شيء يحتاج إلى إصلاح.</string>
+    <plurals name="linuxGitRepairRestored">
+        <item quantity="zero">لم يُسترجع أي ملف من السجل.</item>
+        <item quantity="one">استُرجع ملف واحد من السجل. عاد المشروع يُقرأ بشكل سليم.</item>
+        <item quantity="two">استُرجع ملفان من السجل. عاد المشروع يُقرأ بشكل سليم.</item>
+        <item quantity="few">استُرجعت %1$d ملفات من السجل. عاد المشروع يُقرأ بشكل سليم.</item>
+        <item quantity="many">استُرجع %1$d ملفًا من السجل. عاد المشروع يُقرأ بشكل سليم.</item>
+        <item quantity="other">استُرجع %1$d ملف من السجل. عاد المشروع يُقرأ بشكل سليم.</item>
+    </plurals>
+    <string name="linuxGitRepairMissing">تعذّر استرجاع جزء من السجل. انسخ المشروع من جديد أو استعد نسخة احتياطية.</string>
+    <string name="linuxGitRepairNotProject">لا يمكن هنا إصلاح إلا المشاريع الموجودة في مجلد مشاريع هذا الهاتف.</string>
+    <string name="linuxGitRepairFailed">لم يتمكن الهاتف من إتمام إصلاح السجل. حاول مرة أخرى.</string>
+    <string name="linuxGitRepairDetailLocal">يسترجع ملفات السجل من نسخ موجودة داخل هذا المشروع. ملفات مشروعك تبقى كما هي.</string>
+</resources>

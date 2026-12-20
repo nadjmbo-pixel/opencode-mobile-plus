@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated with native/tools/strings/translate; English is the source. -->
+<resources>
+    <string name="homeOpeningFailed">%1$s não está respondendo</string>
+    <string name="homeOpeningFailedBody">Confira se o servidor está ligado e se este celular consegue acessá-lo e tente novamente.</string>
+    <string name="homeWatchedServers">Servidores monitorados</string>
+    <string name="homeInboxCount">Caixa de entrada · %1$s</string>
+    <string name="homeSourcesFailed">Não foi possível alterar as conexões desta lista. Tente novamente.</string>
+    <string name="homeWatchedOpenBody">Vamos conferir se este mesmo pedido ainda espera neste servidor antes de abrir a conversa dele.</string>
+    <string name="homeWatchedOpenFailed">Não foi possível abrir este pedido. Atualize os servidores monitorados e tente novamente.</string>
+    <string name="homeRefreshWatched">Atualizar servidores monitorados</string>
+    <string name="homeMonitorOff">Desligado. Ligue para verificar os pedidos pendentes deste servidor.</string>
+    <string name="homeMonitorWaiting">Esperando a próxima verificação</string>
+    <string name="homeMonitorChecking">Verificando pedidos pendentes</string>
+    <string name="homeMonitorCurrent">Os pedidos pendentes estão em dia</string>
+    <string name="homeMonitorUnavailable">Não está respondendo. Os pedidos dele não são mostrados.</string>
+    <string name="homeMonitorWifi">Esperando o Wi-Fi</string>
+    <string name="homeMonitorPaused">As verificações ficam pausadas enquanto o app e o serviço em segundo plano estão parados.</string>
+    <string name="homeNewBlockedBody">As novas conversas começam em %1$s. Ele ainda não responde, então nada foi iniciado.</string>
+    <string name="homeNewBlockedOpening">%1$s ainda está abrindo. Tente novamente em instantes.</string>
+    <string name="homePhoneOffStart">Iniciar o OpenCode neste celular</string>
+    <string name="homePhoneOffTitle">O OpenCode neste celular está desligado</string>
+    <string name="homeNewWaitingOpening">Nova conversa abre assim que %1$s responder.</string>
+    <string name="homeNewWaitingCancel">Cancelar Nova conversa</string>
+</resources>

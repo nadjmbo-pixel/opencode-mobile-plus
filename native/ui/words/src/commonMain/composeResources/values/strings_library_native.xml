@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nlibTitle">Commands and tools</string>
+    <string name="nlibCommands">Commands</string>
+    <string name="nlibSkills">Skills</string>
+    <string name="nlibReferences">References</string>
+    <string name="nlibProviders">Providers</string>
+    <string name="nlibMcp">MCP servers</string>
+    <string name="nlibSearch">Search this list</string>
+    <string name="nlibRefresh">Refresh</string>
+    <string name="nlibBack">Back</string>
+    <string name="nlibUnavailable">Connect to a server that shares its commands and tools.</string>
+    <string name="nlibEmpty">Nothing here yet. Refresh after adding tools on the server.</string>
+    <string name="nlibNoMatch">No matches. Try another search.</string>
+    <string name="nlibLoadFailed">Some tools could not be loaded. Your last list is kept.</string>
+    <string name="nlibFailed">The change could not be confirmed. Refresh to see what the server kept.</string>
+    <string name="nlibChanged">The server or project changed. Open this page again before acting.</string>
+    <string name="nlibDone">Done</string>
+    <string name="nlibUncertain">The server may have received this. Check the conversation before trying again.</string>
+    <string name="nlibStaged">Finish or clear the pending revert before adding a skill.</string>
+    <string name="nlibUnsupported">This server cannot do that from the app.</string>
+    <string name="nlibSaved">Saved. Refresh the model list to check availability.</string>
+    <string name="nlibStorage">Sign-in recovery could not be saved. Keep this page open and retry saving.</string>
+    <string name="nlibWaiting">Finish signing in on the server or in the browser.</string>
+    <string name="nlibEnded">This sign-in ended. Forget it to start again.</string>
+    <string name="nlibCopy">Copy</string>
+    <string name="nlibCopyMention">Copy %1$s</string>
+    <string name="nlibCopyPath">Copy path</string>
+    <string name="nlibAddReference">Add reference to conversation</string>
+    <string name="nlibReferenceHelp">A reference gives the agent access to this folder when you send your message.</string>
+    <string name="nlibConversation">Conversation</string>
+    <string name="nlibUntitled">Untitled conversation</string>
+    <string name="nlibArguments">Command arguments</string>
+    <string name="nlibArgumentsHelper">Passed to the command when it runs. Leave empty to use its defaults.</string>
+    <string name="nlibRunIn">Run in</string>
+    <string name="nlibRunCommand">Run command</string>
+    <string name="nlibRunNow">Run agent now</string>
+    <string name="nlibAddSkill">Add skill to conversation</string>
+    <string name="nlibSkillHelp">Adds these instructions to this conversation. Run agent now also asks the agent to continue.</string>
+    <string name="nlibRendered">Rendered</string>
+    <string name="nlibRaw">Raw</string>
+    <string name="nlibView">View instructions</string>
+    <string name="nlibCopyCommand">Copy slash command</string>
+    <string name="nlibConnected">Connected</string>
+    <string name="nlibDisconnected">Not connected</string>
+    <string name="nlibServerManaged">Managed on the server</string>
+    <string name="nlibKey">API key</string>
+    <string name="nlibSaveKey">Save API key</string>
+    <string name="nlibGetKey">Get an API key</string>
+    <string name="nlibStartSignIn">Start sign-in on the server</string>
+    <string name="nlibSignInHelp">The server runs its own sign-in. Only start it if you trust this server.</string>
+    <string name="nlibConnect">Connect</string>
+    <string name="nlibDisconnect">Disconnect provider</string>
+    <string name="nlibDisconnectBody">Stored accounts are removed. Accounts configured in the server environment remain.</string>
+    <string name="nlibAccounts">Manage accounts</string>
+    <string name="nlibAccountsHelp">Only account names are shown here. Keys and tokens stay on the server.</string>
+    <string name="nlibUseAccount">Use this account</string>
+    <string name="nlibRename">Rename account</string>
+    <string name="nlibLabel">Account name</string>
+    <string name="nlibRemoveAccount">Remove account</string>
+    <string name="nlibActive">Active</string>
+    <string name="nlibEnvironment">Server environment</string>
+    <string name="nlibRemoveQuestion">Remove this account?</string>
+    <string name="nlibDisconnectQuestion">Disconnect this provider?</string>
+    <string name="nlibForget">Forget sign-in on this phone</string>
+    <string name="nlibForgetQuestion">Forget this sign-in?</string>
+    <string name="nlibForgetHelp">This stops this phone tracking the attempt. It does not cancel anything on the server.</string>
+    <string name="nlibCancelSignIn">Cancel sign-in</string>
+    <string name="nlibCheckSignIn">Check sign-in now</string>
+    <string name="nlibCode">Authorization code or callback URL</string>
+    <string name="nlibFinish">Finish signing in</string>
+    <string name="nlibBrowser">Open browser</string>
+    <string name="nlibBrowserQuestion">Open this sign-in page?</string>
+    <string name="nlibBrowserBody">You will leave the app. Check the destination host before continuing.</string>
+    <string name="nlibDeviceCode">One-time code</string>
+    <string name="nlibRetrySave">Try saving again</string>
+    <string name="nlibAddMcp">Add an MCP server</string>
+    <string name="nlibMcpName">Server name</string>
+    <string name="nlibMcpUrl">Server URL</string>
+    <string name="nlibMcpCommand">Command arguments, one per line</string>
+    <string name="nlibMcpRemote">Remote</string>
+    <string name="nlibMcpLocal">Local</string>
+    <string name="nlibMcpRuntime">Added for this project until the server restarts. Existing names are never overwritten.</string>
+    <string name="nlibMcpConnect">Connect MCP server</string>
+    <string name="nlibMcpDisconnect">Disconnect MCP server</string>
+    <string name="nlibMcpRemove">Remove until restart</string>
+    <string name="nlibMcpRemoveQuestion">Remove this MCP server until restart?</string>
+    <string name="nlibMcpRemoveHelp">The running connection is removed. The server configuration remains and may restore it on restart.</string>
+    <string name="nlibMcpAuth">Sign in on the server to make these tools available.</string>
+    <string name="nlibRequired">Enter a value for every required field.</string>
+    <string name="nlibDetails">Details</string>
+    <string name="nlibUnusable">Signed in · models are not available yet</string>
+    <string name="nlibCustomAdd">Add a provider</string>
+    <string name="nlibCustomIntro">For an OpenAI-compatible endpoint that is not in this list, such as your own model server. Its key is added next, on its row, and is never written into the settings file.</string>
+    <string name="nlibCustomName">Name</string>
+    <string name="nlibCustomNameHint">My model server</string>
+    <string name="nlibCustomId">Provider ID</string>
+    <string name="nlibCustomIdHelper">Shown before each model, like my-server/llama-3. Lowercase letters, digits, dots, dashes and underscores.</string>
+    <string name="nlibCustomAddress">Address</string>
+    <string name="nlibCustomAddressHelper">The base address of an OpenAI-compatible API, usually ending in /v1.</string>
+    <string name="nlibCustomModels">Model IDs, one per line</string>
+    <string name="nlibCustomModelsHelper">Exactly as the endpoint names them.</string>
+    <string name="nlibCustomSave">Save provider</string>
+    <string name="nlibCustomNameMissing">Enter a name.</string>
+    <string name="nlibCustomNameInvalid">Use one line of at most 80 characters.</string>
+    <string name="nlibCustomIdMissing">Enter a provider ID.</string>
+    <string name="nlibCustomIdInvalid">Start with a letter or digit, then use lowercase letters, digits, dots, dashes or underscores, at most 64 in all.</string>
+    <string name="nlibCustomIdTaken">This server already has a provider with this ID. Choose another one.</string>
+    <string name="nlibCustomAddressInvalid">Enter an address that starts with http:// or https://, with no spaces.</string>
+    <string name="nlibCustomAddressCredentials">Leave the user name and password out of the address. The key is added next, on the provider’s row.</string>
+    <string name="nlibCustomModelsMissing">Add at least one model ID.</string>
+    <string name="nlibCustomModelInvalid">Model IDs can’t contain spaces or #. Put one ID on each line.</string>
+    <string name="nlibCustomModelsTooMany">Add at most 64 model IDs.</string>
+    <string name="nlibCustomUnavailableTitle">Only on this phone’s own OpenCode</string>
+    <string name="nlibCustomUnavailableBody">This server keeps its own settings, and the app has no way to change them. Add the provider in that server’s settings on the computer it runs on, and it shows in this list.</string>
+    <string name="nlibCustomLoadedTitle">%1$s is ready</string>
+    <string name="nlibCustomLoadedBody">OpenCode on this phone has loaded it. Add its key next. If the endpoint needs no key, type any word.</string>
+    <string name="nlibCustomAddKey">Add key for %1$s</string>
+    <string name="nlibCustomSavedTitle">%1$s is saved</string>
+    <string name="nlibCustomSavedBody">OpenCode on this phone has not loaded it yet. Restarting OpenCode loads it. A reply that is running stops.</string>
+    <string name="nlibCustomRestart">Restart OpenCode on this phone</string>
+    <string name="nlibCustomRestartFailedTitle">%1$s is saved, but OpenCode did not restart</string>
+    <string name="nlibCustomRestartFailedBody">Try again, or start OpenCode from This phone. The provider loads when OpenCode starts.</string>
+    <string name="nlibCustomNotLoadedTitle">%1$s is saved but not loaded</string>
+    <string name="nlibCustomNotLoadedBody">OpenCode restarted but does not list it yet. Try restarting it again.</string>
+    <string name="nlibCustomRefusedTitle">Nothing was saved</string>
+    <string name="nlibCustomRefusedCheck">OpenCode did not answer, so the app could not check that this ID is free. Try again when OpenCode is running.</string>
+    <string name="nlibCustomRefusedNotSetUp">OpenCode on this phone is not set up yet. Finish setup on This phone, then try again.</string>
+    <string name="nlibCustomRefusedUnreadable">OpenCode’s settings file on this phone has edits the app can’t read safely, such as comments.</string>
+    <string name="nlibCustomRefusedHandKept">OpenCode on this phone also has a hand-kept settings file. The app leaves hand-kept settings alone.</string>
+    <string name="nlibCustomRefusedUnsafe">OpenCode’s settings folder on this phone has an unexpected owner or link, so the app did not touch it.</string>
+    <string name="nlibCustomRefusedBusy">Another change to OpenCode’s settings is in progress. Try again in a moment.</string>
+    <string name="nlibCustomRefusedDeclared">OpenCode’s settings already have a provider with this ID. Choose another ID.</string>
+    <string name="nlibCustomRefusedFailed">The settings file could not be written. Try again.</string>
+    <string name="nlibRegistry">Browse the public catalog</string>
+    <string name="nlibRegistryLoad">Load the public catalog</string>
+    <string name="nlibRegistryConsent">Loads server listings from registry.modelcontextprotocol.io without your server credentials. Listings are suggestions. Review the connection form before saving. This choice and the safe list are kept for this server.</string>
+    <string name="nlibRegistryManual">Enter a server by hand</string>
+    <string name="nlibRegistryForget">Stop using the public catalog</string>
+    <string name="nlibRegistryFailed">The public catalog could not be loaded. Saved listings are kept; you can enter a server by hand.</string>
+    <string name="nlibRegistryUnsupported">This listing needs a setup the app cannot fill in. Enter it by hand.</string>
+    <string name="nlibRegistryNodeQuestion">Add Node tools on this phone first?</string>
+    <string name="nlibRegistryNodeBody">This listing starts an npm package on the server. Phone setup can add Node, or you can continue to review the command.</string>
+    <string name="nlibRegistryAddNode">Open phone tools</string>
+    <string name="nlibRegistryContinue">Review the connection form</string>
+    <string name="nlibMcpDirectory">Working directory (optional)</string>
+    <string name="nlibMcpOAuth">Detect browser sign-in</string>
+    <string name="nlibMcpTimeout">Timeout in milliseconds (optional)</string>
+    <string name="nlibMcpEnvironmentName">Environment variable name</string>
+    <string name="nlibMcpHeaderName">Header name</string>
+    <string name="nlibMcpSecretValue">Value</string>
+    <string name="nlibMcpAddVariable">Add this value</string>
+    <string name="nlibRegistryNeedsSettings">Review the required settings and command arguments before saving.</string>
+    <string name="nlibRegistrySaveFailed">The catalog preference could not be saved. Try again before leaving this page.</string>
+    <!-- Row supporting line of a provider added from this app; %1$s = Connected / Not connected / Not loaded -->
+    <string name="nlibCustomAddedByYou">Added by you · %1$s</string>
+    <!-- Row supporting line: the entry is in OpenCode’s settings but the server does not list it yet -->
+    <string name="nlibCustomNotLoaded">Not loaded</string>
+    <!-- Provider sheet line: who added this provider and where -->
+    <string name="nlibCustomAddedByYouHere">Added by you on this phone</string>
+    <!-- Provider sheet: the model ids it declares; %2$s = the ids joined with a space -->
+    <plurals name="nlibCustomModelsCount">
+        <item quantity="one">%1$d model: %2$s</item>
+        <item quantity="other">%1$d models: %2$s</item>
+    </plurals>
+    <!-- Provider sheet row: change what was typed when the provider was added -->
+    <string name="nlibCustomEdit">Edit provider</string>
+    <!-- Supporting line of the Edit provider row -->
+    <string name="nlibCustomEditHint">Name, address and models</string>
+    <!-- Edit form: why the provider ID cannot be changed -->
+    <string name="nlibCustomIdFixed">Fixed: conversations and defaults use it. To use another ID, remove this provider and add it again.</string>
+    <!-- Edit saved, waiting for the restart -->
+    <string name="nlibCustomEditSavedBody">OpenCode on this phone loads the change when it restarts. A reply that is running stops.</string>
+    <!-- Edit done: the server lists the provider again after the restart -->
+    <string name="nlibCustomEditDoneTitle">%1$s is updated</string>
+    <!-- Edit or Remove refused: the entry was changed by hand since the sheet was opened -->
+    <string name="nlibCustomChangedByHand">This provider was changed by hand in OpenCode’s settings since you opened it. The app leaves hand-written settings alone.</string>
+    <!-- Provider sheet notice: the entry in the settings file was not written by this app -->
+    <string name="nlibCustomHandTitle">Set up by hand in OpenCode’s settings</string>
+    <!-- Provider sheet notice body for a hand-written entry -->
+    <string name="nlibCustomHandBody">The app leaves hand-written settings alone. Change or remove it in OpenCode’s settings file on this phone.</string>
+    <!-- Provider sheet destructive answer: forget this provider -->
+    <string name="nlibCustomRemove">Remove provider</string>
+    <!-- Remove question; %1$s = the provider’s name -->
+    <string name="nlibCustomRemoveQuestion">Remove %1$s?</string>
+    <!-- Remove question body -->
+    <string name="nlibCustomRemoveBody">OpenCode on this phone forgets this provider. You can add it again later.</string>
+    <!-- Remove consequence; shown only when a key is saved -->
+    <string name="nlibCustomRemoveKey">Its saved key is removed.</string>
+    <!-- Remove consequence -->
+    <string name="nlibCustomRemoveModels">Its models leave the model list.</string>
+    <!-- Remove consequence -->
+    <string name="nlibCustomRemoveRestart">OpenCode on this phone restarts to finish. A reply that is running stops.</string>
+    <!-- Remove refused: nothing was changed -->
+    <string name="nlibCustomRemoveNothingTitle">Nothing was removed</string>
+    <!-- Remove refused: the server on this phone did not answer, so its key could not be removed -->
+    <string name="nlibCustomRemoveNoServer">OpenCode on this phone is not answering, so its key could not be removed. Start OpenCode from This phone, then try again.</string>
+    <!-- Remove partly done: the key is gone, the settings entry stayed -->
+    <string name="nlibCustomRemovePartTitle">%1$s is not removed yet</string>
+    <!-- Remove partly done body -->
+    <string name="nlibCustomRemovePartBody">Its key is removed, but OpenCode’s settings file could not be written. Try again.</string>
+    <!-- Remove done in the settings, waiting for the restart -->
+    <string name="nlibCustomRemovedWaitTitle">%1$s is removed from the settings</string>
+    <!-- Remove done: key and entry are gone and OpenCode restarted -->
+    <string name="nlibCustomRemovedTitle">%1$s is removed</string>
+    <!-- Remove done body -->
+    <string name="nlibCustomRemovedBody">Its key and its entry in OpenCode’s settings are gone. OpenCode on this phone restarted.</string>
+    <!-- Add the same ID again; %1$s = the name typed -->
+    <string name="nlibCustomReplaceQuestion">Replace %1$s?</string>
+    <!-- Replace question body; %1$s = the provider ID -->
+    <string name="nlibCustomReplaceBody">OpenCode on this phone already has a provider with the ID %1$s, added from this app.</string>
+    <!-- Replace consequence -->
+    <string name="nlibCustomReplaceModels">Its address and models become the ones you typed.</string>
+    <!-- Replace consequence -->
+    <string name="nlibCustomReplaceKey">Its key stays.</string>
+    <!-- Replace consequence -->
+    <string name="nlibCustomReplaceRestart">OpenCode on this phone restarts to load it. A reply that is running stops.</string>
+    <!-- Replace confirm answer -->
+    <string name="nlibCustomReplace">Replace provider</string>
+    <!-- Above the restart steps -->
+    <string name="nlibCustomStepsLabel">Restarting takes three steps</string>
+    <!-- Restart step 1 of 3 -->
+    <string name="nlibCustomStepStop">Stop OpenCode on this phone</string>
+    <!-- Restart step 2 of 3 -->
+    <string name="nlibCustomStepStart">Start OpenCode on this phone</string>
+    <!-- Restart step 3 of 3 after an add or an edit; %1$s = the provider’s name -->
+    <string name="nlibCustomStepCheck">Check that it lists %1$s</string>
+    <!-- Restart step 3 of 3 after a remove; %1$s = the provider’s name -->
+    <string name="nlibCustomStepCheckGone">Check that it no longer lists %1$s</string>
+    <!-- Restart in progress title -->
+    <string name="nlibCustomRestartingTitle">Restarting OpenCode on this phone</string>
+    <!-- Restart in progress body -->
+    <string name="nlibCustomRestartingBody">Waiting is normal: it loads the change as it starts.</string>
+    <!-- Remove done in the settings, but restarting OpenCode failed; %1$s = the provider’s name -->
+    <string name="nlibCustomRemoveRestartFailedTitle">%1$s is removed, but OpenCode did not restart</string>
+    <!-- Remove restart failed body -->
+    <string name="nlibCustomRemoveRestartFailedBody">Try again, or start OpenCode from This phone. It stays in the list until OpenCode restarts.</string>
+    <!-- Remove done in the settings and OpenCode restarted, but it still lists the provider; %1$s = the provider’s name -->
+    <string name="nlibCustomRemoveNotGoneTitle">%1$s is removed, but OpenCode still lists it</string>
+    <!-- Remove not gone after restart body -->
+    <string name="nlibCustomRemoveNotGoneBody">Restart OpenCode again. If it is still listed after that, open Details.</string>
+</resources>

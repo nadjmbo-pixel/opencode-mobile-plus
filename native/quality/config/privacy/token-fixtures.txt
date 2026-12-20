@@ -1,0 +1,16 @@
+# Files allowed to contain token-shaped strings (test fixtures and canaries, never live secrets). One path per line.
+# This list may only shrink: PrivacyLeakGuardTest fails on an entry that no longer matches, and caps the length.
+docs/design/native-rewrite-2026-11-01/plan/16-security-privacy-release.md
+native/core/security/src/commonTest/kotlin/io/github/eslamasabry/oc/core/security/RedactorTest.kt
+native/engine/analytics/src/commonTest/kotlin/io/github/eslamasabry/oc/engine/analytics/AnalyticsPrivacyTest.kt
+native/engine/attention/src/commonTest/kotlin/io/github/eslamasabry/oc/engine/attention/notify/NotificationTextTest.kt
+native/engine/composer/src/commonTest/kotlin/io/github/eslamasabry/oc/engine/composer/PhraseChipsTest.kt
+native/engine/composer/src/commonTest/kotlin/io/github/eslamasabry/oc/engine/composer/StashTest.kt
+native/engine/diagnostics/src/commonTest/kotlin/io/github/eslamasabry/oc/engine/diagnostics/crash/CrashConsentRowsTest.kt
+native/engine/diagnostics/src/commonTest/kotlin/io/github/eslamasabry/oc/engine/diagnostics/job/FailedJobReportTest.kt
+native/engine/diagnostics/src/commonTest/kotlin/io/github/eslamasabry/oc/engine/diagnostics/report/ReportProblemStartupTest.kt
+native/engine/diagnostics/src/commonTest/kotlin/io/github/eslamasabry/oc/engine/diagnostics/report/ReportProblemTest.kt
+native/feature/chat/src/commonTest/kotlin/io/github/eslamasabry/oc/feature/chat/header/TranscriptCopyTest.kt
+native/protocol/codex/src/commonTest/kotlin/io/github/eslamasabry/oc/protocol/codex/handoff/HandoffRecordTest.kt
+native/protocol/oc2/src/commonTest/kotlin/io/github/eslamasabry/oc/protocol/oc2/adapter/Oc2CoreProjectionTest.kt
+native/ui/kit/src/desktopTest/kotlin/io/github/eslamasabry/oc/ui/kit/rb/o02/KitRedactParityTest.kt

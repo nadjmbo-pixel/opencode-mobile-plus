@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated with native/tools/strings/translate; English is the source. -->
+<resources>
+    <string name="agentsTileInstalling">Đang cài đặt…</string>
+    <string name="agentsHelperNotConnected">Tác nhân trên điện thoại chưa được kết nối.</string>
+    <string name="agentsHelperNotStarted">Tác nhân trên điện thoại chưa được kết nối: trình hỗ trợ tác nhân chưa khởi động.</string>
+    <string name="agentsHelperNoAnswer">Tác nhân trên điện thoại chưa được kết nối: trình hỗ trợ tác nhân không phản hồi.</string>
+    <string name="agentsHelperKeyRefused">Tác nhân trên điện thoại chưa được kết nối: trình hỗ trợ tác nhân không chấp nhận khóa của ứng dụng này.</string>
+    <string name="agentsHelperKeyUnreadable">Tác nhân trên điện thoại chưa được kết nối: điện thoại này không đọc được khóa của trình hỗ trợ tác nhân.</string>
+    <string name="agentsHelperNoLinux">Tác nhân trên điện thoại chưa được kết nối: Linux tích hợp của điện thoại này chưa được thiết lập.</string>
+    <string name="agentsTabsLabel">Nơi tác nhân chạy</string>
+    <string name="agentsTabComputers">Trên máy tính</string>
+    <string name="agentsPhoneReady">Điện thoại này đã sẵn sàng</string>
+    <string name="agentsPhoneReadyDetails">Điện thoại này đã sẵn sàng · %1$s · Android %2$s</string>
+    <string name="agentsCheckAgain">Làm mới</string>
+    <string name="agentsAddComputerLine">Dùng Claude Code hoặc Pi trên máy tính đang chạy Paseo.</string>
+    <string name="agentsComputerLooking">Đang tìm tác nhân trên máy tính này…</string>
+    <string name="agentsComputerReadFailed">Không đọc được các tác nhân của máy tính này. Hãy kéo xuống để thử lại.</string>
+    <string name="agentsNewChat">Cuộc trò chuyện mới</string>
+    <string name="agentsNewChatWith">Cuộc trò chuyện mới với %1$s</string>
+    <string name="agentsConversationsStored">Sao chép cuộc trò chuyện cho tác nhân khác</string>
+    <string name="agentsConversationsStoredOn">Sao chép cuộc trò chuyện từ %1$s</string>
+    <string name="agentsHostAccount">Tài khoản trên máy chủ: %1$s</string>
+    <string name="agentsHelperUpdateRequired">Các tác nhân trên điện thoại chưa được kết nối: trình hỗ trợ tác nhân bị thiếu hoặc quá cũ để chạy.</string>
+    <string name="agentsHelperUpdateAction">Cập nhật trình hỗ trợ tác nhân</string>
+    <string name="agentsInstallFailedDownload">Không thể cài đặt %1$s: quá trình tải xuống chưa hoàn tất. Hãy kiểm tra kết nối và thử lại.</string>
+    <string name="agentsInstallFailedChecksum">Không thể cài đặt %1$s: tệp tải về không phải tệp mà ứng dụng mong đợi nên đã bị loại bỏ. Hãy thử lại.</string>
+    <string name="agentsInstallFailedStorage">Không thể cài đặt %1$s: điện thoại này không đủ dung lượng. Hãy giải phóng bớt dung lượng rồi thử lại.</string>
+    <string name="agentsInstallFailedVersion">Không thể cài đặt %1$s: phiên bản tải về không phải phiên bản ứng dụng mong đợi. Hãy thử lại.</string>
+    <string name="agentsInstallFailedUnknown">Không thể cài đặt %1$s. Hãy thử lại; phần Chi tiết có thông tin điện thoại báo về.</string>
+    <string name="agentsInstallInterruptedNow">Việc cài đặt %1$s bị gián đoạn trước khi xong. Hãy thử lại để tiếp tục.</string>
+    <string name="agentsInstallFailedVersionOther">Không thể cài đặt %1$s: bản tải về cho biết là phiên bản %2$s, còn ứng dụng này hoạt động với %3$s. Thử lại sẽ không thay đổi điều này; cập nhật ứng dụng này thì có.</string>
+    <string name="agentsInstallFailedNotStarted">%1$s đã được tải về nhưng không khởi động trên điện thoại này, nên không thể kiểm tra phiên bản. Hãy thử lại; nếu vẫn xảy ra, phần Chi tiết có thông tin điện thoại báo về.</string>
+    <string name="agentsInstallFailedWithdrawn">Không thể cài đặt %1$s: phiên bản %2$s, phiên bản ứng dụng này cài đặt, không còn được cung cấp để tải về. Thử lại sẽ không thay đổi điều này; cập nhật ứng dụng này thì có.</string>
+    <string name="agentsStateSignInUnchecked">Đã cài đặt, nhưng ứng dụng này chưa kiểm tra được việc đăng nhập</string>
+    <string name="agentsSignInUncheckedBody">Chưa dùng được cho cuộc trò chuyện. Bạn có thể gỡ bỏ nó.</string>
+    <string name="agentsStateSetUpAtFirstUse">Đã cài đặt. Hãy thiết lập trong lần dùng đầu tiên.</string>
+    <string name="agentsChipSetUp">Thiết lập</string>
+    <string name="agentsSetUpAction">Thiết lập %1$s</string>
+    <string name="agentsSetUpTypeAuth">Gõ /auth rồi làm theo các bước.</string>
+    <string name="agentsUpdateReading">đang kiểm tra bản cập nhật cho các tác nhân của bạn</string>
+    <string name="agentsUpdateWaitingBusy">cập nhật tác nhân đợi đến khi các tác nhân của bạn rảnh</string>
+    <string name="agentsUpdateWaitingSetup">cập nhật tác nhân đợi thiết lập điện thoại xong</string>
+    <string name="agentsUpdateWaitingSwitch">cập nhật tác nhân đợi việc chuyển máy chủ điện thoại xong</string>
+    <string name="agentsUpdateWaitingMetered">cập nhật tác nhân đợi Wi-Fi</string>
+    <string name="agentsUpdateUpdating">đang cập nhật %1$s</string>
+    <string name="agentsUpdateReadFailed">cập nhật tác nhân không kiểm tra được các tác nhân của bạn, sẽ thử lại khi mở ứng dụng</string>
+    <string name="agentsUpdateRefused">cập nhật tác nhân không bắt đầu được, hãy dùng Cài đặt trên tác nhân</string>
+    <string name="agentsUpdateUpdated">đã cập nhật %1$s</string>
+    <string name="agentsUpdateNeedsSignIn">%1$s cần bạn đăng nhập</string>
+    <string name="agentsStateSignInNotConfirmed">Chưa xác nhận đăng nhập</string>
+    <string name="agentsSignInNotConfirmedBody">Ứng dụng không thể xác nhận %1$s đã đăng nhập hay chưa. Kiểm tra lại sẽ hỏi %1$s ngay bây giờ.</string>
+    <string name="agentsCheckSignInAgain">Kiểm tra lại %1$s</string>
+</resources>

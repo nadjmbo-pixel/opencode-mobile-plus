@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated with native/tools/strings/translate; English is the source. -->
+<resources>
+    <string name="agentsTileInstalling">Instalando…</string>
+    <string name="agentsHelperNotConnected">Los agentes del teléfono no están conectados.</string>
+    <string name="agentsHelperNotStarted">Los agentes del teléfono no están conectados: el ayudante de agentes no se inició.</string>
+    <string name="agentsHelperNoAnswer">Los agentes del teléfono no están conectados: el ayudante de agentes no respondió.</string>
+    <string name="agentsHelperKeyRefused">Los agentes del teléfono no están conectados: el ayudante de agentes no aceptó la clave de esta app.</string>
+    <string name="agentsHelperKeyUnreadable">Los agentes del teléfono no están conectados: este teléfono no pudo leer la clave del ayudante de agentes.</string>
+    <string name="agentsHelperNoLinux">Los agentes del teléfono no están conectados: el Linux integrado de este teléfono no está configurado.</string>
+    <string name="agentsTabsLabel">Dónde se ejecutan los agentes</string>
+    <string name="agentsTabComputers">En computadoras</string>
+    <string name="agentsPhoneReady">Este teléfono está listo</string>
+    <string name="agentsPhoneReadyDetails">Este teléfono está listo · %1$s · Android %2$s</string>
+    <string name="agentsCheckAgain">Actualizar</string>
+    <string name="agentsAddComputerLine">Usa Claude Code o Pi en una computadora que ejecute Paseo.</string>
+    <string name="agentsComputerLooking">Buscando agentes en esta computadora…</string>
+    <string name="agentsComputerReadFailed">No se pudieron leer los agentes de esta computadora. Desliza hacia abajo para intentarlo de nuevo.</string>
+    <string name="agentsNewChat">Nueva conversación</string>
+    <string name="agentsNewChatWith">Nueva conversación con %1$s</string>
+    <string name="agentsConversationsStored">Copiar una conversación para otro agente</string>
+    <string name="agentsConversationsStoredOn">Copiar una conversación de %1$s</string>
+    <string name="agentsHostAccount">Cuenta del equipo anfitrión: %1$s</string>
+    <string name="agentsHelperUpdateRequired">Los agentes del teléfono no están conectados: falta el ayudante de agentes o es demasiado antiguo para ejecutarse.</string>
+    <string name="agentsHelperUpdateAction">Actualizar el ayudante de agentes</string>
+    <string name="agentsInstallFailedDownload">No se pudo instalar %1$s: la descarga no terminó. Revisa la conexión e inténtalo de nuevo.</string>
+    <string name="agentsInstallFailedChecksum">No se pudo instalar %1$s: lo descargado no era el archivo que la app espera, así que se descartó. Inténtalo de nuevo.</string>
+    <string name="agentsInstallFailedStorage">No se pudo instalar %1$s: a este teléfono le falta espacio. Libera espacio e inténtalo de nuevo.</string>
+    <string name="agentsInstallFailedVersion">No se pudo instalar %1$s: la versión que llegó no es la que la app espera. Inténtalo de nuevo.</string>
+    <string name="agentsInstallFailedUnknown">No se pudo instalar %1$s. Inténtalo de nuevo; en Detalles está lo que informó el teléfono.</string>
+    <string name="agentsInstallInterruptedNow">La instalación de %1$s se interrumpió antes de terminar. Inténtalo de nuevo para continuar.</string>
+    <string name="agentsInstallFailedVersionOther">No se pudo instalar %1$s: la descarga dice ser la versión %2$s, y esta app funciona con %3$s. Intentarlo de nuevo no lo cambiará; una actualización de esta app sí.</string>
+    <string name="agentsInstallFailedNotStarted">%1$s se descargó, pero no arrancó en este teléfono, así que no se pudo comprobar su versión. Inténtalo de nuevo; si vuelve a pasar, en Detalles está lo que informó el teléfono.</string>
+    <string name="agentsInstallFailedWithdrawn">No se pudo instalar %1$s: la versión %2$s, la que instala esta app, ya no se ofrece para descargar. Intentarlo de nuevo no lo cambiará; una actualización de esta app sí.</string>
+    <string name="agentsStateSignInUnchecked">Instalado, pero esta app aún no puede comprobar su inicio de sesión</string>
+    <string name="agentsSignInUncheckedBody">Aún no se puede usar en conversaciones. Puedes quitarlo.</string>
+    <string name="agentsStateSetUpAtFirstUse">Instalado. Configúralo la primera vez que lo uses.</string>
+    <string name="agentsChipSetUp">Configurar</string>
+    <string name="agentsSetUpAction">Configurar %1$s</string>
+    <string name="agentsSetUpTypeAuth">Escribe /auth y sigue los pasos.</string>
+    <string name="agentsUpdateReading">revisando las actualizaciones de tus agentes</string>
+    <string name="agentsUpdateWaitingBusy">la actualización de agentes espera a que tus agentes estén libres</string>
+    <string name="agentsUpdateWaitingSetup">la actualización de agentes espera a que termine la configuración del teléfono</string>
+    <string name="agentsUpdateWaitingSwitch">la actualización de agentes espera a que termine el cambio de servidor del teléfono</string>
+    <string name="agentsUpdateWaitingMetered">la actualización de agentes espera a una red Wi-Fi</string>
+    <string name="agentsUpdateUpdating">actualizando %1$s</string>
+    <string name="agentsUpdateReadFailed">la actualización de agentes no pudo revisar tus agentes, lo intenta de nuevo al abrir la app</string>
+    <string name="agentsUpdateRefused">la actualización de agentes no pudo empezar, usa Instalar en el agente</string>
+    <string name="agentsUpdateUpdated">%1$s actualizado</string>
+    <string name="agentsUpdateNeedsSignIn">%1$s necesita que inicies sesión</string>
+    <string name="agentsStateSignInNotConfirmed">Inicio de sesión sin confirmar</string>
+    <string name="agentsSignInNotConfirmedBody">La app no pudo confirmar si %1$s tiene la sesión iniciada. Al comprobar de nuevo se le pregunta a %1$s ahora.</string>
+    <string name="agentsCheckSignInAgain">Comprobar %1$s de nuevo</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="scheduleActionWhen">Schedule for %1$s</string>
+    <plurals name="scheduleActionHours">
+        <item quantity="one">Schedule every hour</item>
+        <item quantity="other">Schedule every %1$d hours</item>
+    </plurals>
+</resources>

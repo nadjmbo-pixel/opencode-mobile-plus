@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated with native/tools/strings/translate; English is the source. -->
+<resources>
+    <string name="p12NewDefaultModel">Модель по умолчанию</string>
+    <string name="p12NewDefaultAgent">Агент по умолчанию</string>
+    <string name="p12NewAgent">Агент</string>
+    <string name="p12NewFolder">Папка проекта</string>
+    <string name="p12NewUseFolder">Использовать эту папку</string>
+    <string name="p12NewDraftFailed">Не удалось сохранить сообщение на этом телефоне. Не закрывайте эту страницу и повторите попытку.</string>
+    <string name="p12NewCreationUnconfirmed">Сервер не подтвердил, был ли создан чат. Прежде чем начинать другой, проверьте раздел «Чаты». Ваше сообщение сохранено здесь.</string>
+    <string name="p12NewBoundProject">Это подключение использует свою сохранённую папку проекта. Чтобы работать с другой папкой, добавьте ещё одно подключение.</string>
+    <string name="p12NewDeliveryUnconfirmed">Сервер не подтвердил это сообщение. Откройте созданный чат и проверьте его, прежде чем начинать другой. Ваш текст сохранён здесь.</string>
+    <string name="p12NewOpenCreated">Открыть созданный чат</string>
+    <string name="chatsNewFolderMissing">Папки этого проекта больше нет на сервере. Создайте её заново как пустой проект или выберите другой проект.</string>
+    <string name="chatsNewFolderRemake">Создать папку заново</string>
+    <string name="chatsNewFolderChooseAnother">Выбрать другой проект</string>
+    <string name="chatSendFolderMissing">Папки этого проекта больше нет на сервере, поэтому сообщение не отправлено. Начните новый чат, чтобы создать папку заново, или выберите другой проект.</string>
+    <string name="chatsNewPhoneFolderAccess">Агенты не могут открывать папки в памяти этого телефона, пока вы не разрешите этому приложению доступ ко всем файлам.</string>
+    <string name="chatsNewPhoneFolderAllow">Разрешить доступ к памяти телефона</string>
+    <string name="chatsNewPhoneFolderRestartServer">OpenCode на этом телефоне был запущен до того, как вы выбрали эту папку, поэтому пока её не видит. Перезапустите его, чтобы работать здесь.</string>
+    <string name="chatsNewPhoneFolderRestartServerAction">Перезапустить OpenCode на этом телефоне</string>
+    <string name="chatsNewPhoneFolderRestartAgents">Агенты телефона были запущены до того, как вы выбрали эту папку, поэтому %1$s пока её не видит. Перезапустите их, чтобы работать здесь.</string>
+    <string name="chatsNewPhoneFolderRestartAgentsAction">Перезапустить агентов телефона</string>
+    <string name="chatsNewPhoneFolderMissing">Этой папки больше нет в памяти телефона. Выберите другую папку.</string>
+    <string name="chatsNewPhoneFolderDenied">%1$s не может открывать или изменять файлы в этой папке. Выберите другую папку в памяти телефона.</string>
+    <string name="chatsNewPhoneFolderRestartFailed">Не удалось перезапустить. Если агент ещё работает, повторите попытку, когда он закончит.</string>
+    <string name="chatsNewPhoneFolderWhere">Работает в %1$s, в памяти телефона, где нельзя хранить ссылки и напрямую запускать программы.</string>
+    <string name="chatsNewPhoneFolderWhy">Почему</string>
+    <string name="chatsNewPhoneFolderHelpTitle">Работа в памяти телефона</string>
+    <string name="chatsNewPhoneFolderHelp">Android отводит память телефона всем приложениям, как карту памяти. В ней нельзя хранить ссылки между файлами, и программа, которая в ней лежит, не запустится.\n\nПоэтому в этой папке устанавливайте пакеты командой npm install --no-bin-links, а скрипт запускайте как sh script.sh вместо ./script.sh. Git здесь не учитывает режимы файлов. У проектов в собственной папке приложения таких ограничений нет.\n\nКогда Claude Code или Codex запускается здесь, ему сообщают то же самое.</string>
+    <string name="chatPhoneFolderAccess">Папка этого разговора находится в памяти телефона, а у приложения больше нет доступа ко всем файлам. Ничего не отправляется, пока вы снова его не разрешите.</string>
+    <string name="chatPhoneFolderRestartServer">OpenCode на этом телефоне не увидит папку этого разговора, пока не будет перезапущен. До тех пор ничего не отправляется.</string>
+    <string name="chatPhoneFolderRestartAgents">Агенты телефона не увидят папку этого разговора, пока не будут перезапущены. До тех пор ничего не отправляется.</string>
+    <string name="chatPhoneFolderMissing">Папки этого разговора больше нет в памяти телефона, поэтому отправить здесь ничего нельзя.</string>
+    <string name="chatPhoneFolderDenied">Агент не может открывать или изменять файлы в папке этого разговора в памяти телефона, поэтому отправить здесь ничего нельзя.</string>
+    <string name="chatSendPhoneFolder">Не отправлено: сейчас агент не может добраться до папки этого разговора в памяти телефона. Строка вверху подскажет, что делать.</string>
+    <string name="chatsNewPhoneFolderChecking">Проверяем эту папку в памяти телефона…</string>
+    <string name="chatsNewPhoneFolderAllowing">Включите доступ ко всем файлам на странице Android и вернитесь сюда.</string>
+    <string name="chatsNewPhoneFolderRestartingAgents">Перезапускаем агентов телефона, чтобы %1$s увидел эту папку. Это займёт около полминуты.</string>
+    <string name="chatsNewPhoneFolderRestartingServer">Перезапускаем OpenCode на этом телефоне, чтобы он увидел эту папку…</string>
+    <string name="chatsNewPhoneFolderRestartedAgents">Агенты телефона перезапущены. %1$s теперь видит эту папку.</string>
+    <string name="chatsNewPhoneFolderRestartedServer">OpenCode на этом телефоне перезапущен и теперь видит эту папку.</string>
+    <string name="chatsNewPhoneFolderAllowed">Доступ к памяти телефона включён. %1$s теперь может работать в этой папке.</string>
+    <string name="chatsNewStorageFolderNew">Новая папка здесь</string>
+    <string name="chatsNewStorageFolderNewDetail">Создаёт пустую папку внутри %1$s и работает в ней</string>
+    <string name="chatsNewStorageFolderDialogTitle">Новая папка в %1$s</string>
+    <string name="chatsNewStorageFolderDialogHelper">Пустая папка в памяти телефона. Больше в неё ничего не добавляется.</string>
+    <string name="chatPhoneFolderRestartingAgents">Перезапускаем агентов телефона, чтобы агент этого разговора увидел его папку. Это займёт около полминуты.</string>
+    <string name="chatsNewPhoneFolderRestartBoth">Агенты телефона и его OpenCode были запущены до того, как вы выбрали эту папку, поэтому %1$s пока её не видит. Перезапустите их, чтобы работать здесь.</string>
+    <string name="chatsNewPhoneFolderRestartBothAction">Перезапустить агентов телефона и OpenCode</string>
+    <string name="chatsNewPhoneFolderRestartingBoth">Перезапускаем агентов телефона и OpenCode, чтобы каждый агент увидел эту папку. Это займёт около полминуты.</string>
+    <string name="chatsNewPhoneFolderRestartedBoth">Агенты телефона и OpenCode перезапущены. Каждый агент теперь видит эту папку.</string>
+    <string name="chatsNewPhoneFolderWaitingServer">OpenCode на этом телефоне пишет ответ, поэтому перезапустится сам, когда ответ закончится. Ничего не прерывается.</string>
+    <string name="chatsNewPhoneFolderWaitingAgents">Агент на этом телефоне работает, поэтому агенты телефона перезапустятся сами, когда он закончит. Ничего не прерывается.</string>
+</resources>

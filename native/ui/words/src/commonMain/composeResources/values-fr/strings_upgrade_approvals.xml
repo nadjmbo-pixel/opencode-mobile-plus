@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated with native/tools/strings/translate; English is the source. -->
+<resources>
+    <string name="approvalToolLabel">Outil\u00A0: %1$s</string>
+    <string name="approvalToolTerminal">Commande de terminal</string>
+    <string name="approvalToolEdit">Modification de fichier</string>
+    <string name="approvalToolRead">Lecture de fichier</string>
+    <string name="approvalToolWeb">Requête web</string>
+    <string name="approvalToolOutside">En dehors de ce projet</string>
+    <string name="approvalToolOther">Autre outil</string>
+    <string name="approvalCopyAsk">Copier ce qu'il demande d'exécuter</string>
+    <string name="approvalCopied">Copié</string>
+    <string name="approvalAllow">Autoriser</string>
+    <string name="approvalAlwaysAllowExact">Toujours autoriser %1$s</string>
+    <string name="approvalDeny">Refuser</string>
+    <string name="approvalReplyLabel">Indiquez-lui quoi faire à la place</string>
+    <string name="approvalReplySend">Refuser et envoyer</string>
+    <string name="approvalReplyJustDeny">Refuser seulement</string>
+    <string name="approvalReplyBack">Retour</string>
+    <string name="approvalReplyEmpty">Écrivez ce qu'il doit faire à la place, ou choisissez Refuser seulement.</string>
+    <string name="approvalAllowedWhat">Autorisé\u00A0: %1$s</string>
+    <string name="approvalAlwaysAllowedWhat">Toujours autorisé\u00A0: %1$s</string>
+    <string name="approvalDenied">Refusé</string>
+    <string name="approvalDeniedInstead">Refusé, avec la demande de faire ceci à la place : « %1$s »</string>
+    <string name="approvalChangeOf">La modification de %1$s</string>
+    <string name="approvalChangeMissing">L'agent n'a pas dit ce qu'il va écrire.</string>
+    <string name="approvalCopyChange">Copier la modification</string>
+    <string name="approvalScopeAnyFileChange">toute modification de fichier</string>
+    <string name="approvalScopeFileChangesMatching">toute modification de fichiers correspondant à %1$s</string>
+    <string name="approvalScopeCommandFamily">%1$s avec n’importe quels arguments</string>
+    <string name="approvalScopeEverything">toute demande de ce type</string>
+    <string name="approvalScopeMatching">toute demande correspondant à %1$s</string>
+    <string name="approvalAlwaysCoversWords">Toujours autoriser couvrirait aussi %1$s.</string>
+    <string name="approvalAlwaysPattern">Motif de Toujours autoriser</string>
+    <string name="approvalNoteDenyOnly">Envoyé uniquement si vous choisissez Refuser.</string>
+    <string name="approvalNewFileOf">Nouveau fichier\u00A0: %1$s</string>
+</resources>

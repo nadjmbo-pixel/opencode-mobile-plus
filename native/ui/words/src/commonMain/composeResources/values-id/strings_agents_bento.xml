@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated with native/tools/strings/translate; English is the source. -->
+<resources>
+    <string name="agentsTileInstalling">Memasang…</string>
+    <string name="agentsHelperNotConnected">Agen ponsel tidak terhubung.</string>
+    <string name="agentsHelperNotStarted">Agen ponsel tidak terhubung: pembantu agen tidak mulai.</string>
+    <string name="agentsHelperNoAnswer">Agen ponsel tidak terhubung: pembantu agen tidak menjawab.</string>
+    <string name="agentsHelperKeyRefused">Agen ponsel tidak terhubung: pembantu agen tidak menerima kunci aplikasi ini.</string>
+    <string name="agentsHelperKeyUnreadable">Agen ponsel tidak terhubung: ponsel ini tidak dapat membaca kunci pembantu agen.</string>
+    <string name="agentsHelperNoLinux">Agen ponsel tidak terhubung: Linux bawaan ponsel ini belum disiapkan.</string>
+    <string name="agentsTabsLabel">Tempat agen berjalan</string>
+    <string name="agentsTabComputers">Di komputer</string>
+    <string name="agentsPhoneReady">Ponsel ini siap</string>
+    <string name="agentsPhoneReadyDetails">Ponsel ini siap · %1$s · Android %2$s</string>
+    <string name="agentsCheckAgain">Muat ulang</string>
+    <string name="agentsAddComputerLine">Pakai Claude Code atau Pi di komputer yang menjalankan Paseo.</string>
+    <string name="agentsComputerLooking">Mencari agen di komputer ini…</string>
+    <string name="agentsComputerReadFailed">Agen di komputer ini tidak dapat dibaca. Tarik ke bawah untuk mencoba lagi.</string>
+    <string name="agentsNewChat">Percakapan baru</string>
+    <string name="agentsNewChatWith">Percakapan baru dengan %1$s</string>
+    <string name="agentsConversationsStored">Salin percakapan untuk agen lain</string>
+    <string name="agentsConversationsStoredOn">Salin percakapan dari %1$s</string>
+    <string name="agentsHostAccount">Akun host: %1$s</string>
+    <string name="agentsHelperUpdateRequired">Agen ponsel tidak terhubung: pembantu agen tidak ada atau terlalu lama untuk dijalankan.</string>
+    <string name="agentsHelperUpdateAction">Perbarui pembantu agen</string>
+    <string name="agentsInstallFailedDownload">%1$s tidak dapat dipasang: unduhan tidak selesai. Periksa koneksi lalu coba lagi.</string>
+    <string name="agentsInstallFailedChecksum">%1$s tidak dapat dipasang: yang terunduh bukan file yang diharapkan aplikasi, jadi dibuang. Coba lagi.</string>
+    <string name="agentsInstallFailedStorage">%1$s tidak dapat dipasang: ponsel ini kekurangan ruang. Kosongkan ruang, lalu coba lagi.</string>
+    <string name="agentsInstallFailedVersion">%1$s tidak dapat dipasang: versi yang diterima bukan yang diharapkan aplikasi. Coba lagi.</string>
+    <string name="agentsInstallFailedUnknown">%1$s tidak dapat dipasang. Coba lagi; Detail berisi apa yang dilaporkan ponsel.</string>
+    <string name="agentsInstallInterruptedNow">Pemasangan %1$s terhenti sebelum selesai. Coba lagi untuk melanjutkan.</string>
+    <string name="agentsInstallFailedVersionOther">%1$s tidak dapat dipasang: unduhan menyebut dirinya versi %2$s, sedangkan aplikasi ini bekerja dengan %3$s. Mencoba lagi tidak akan mengubahnya; pembaruan aplikasi ini akan mengubahnya.</string>
+    <string name="agentsInstallFailedNotStarted">%1$s sudah diunduh tetapi tidak berjalan di ponsel ini, jadi versinya tidak dapat diperiksa. Coba lagi; jika terjadi lagi, Detail berisi apa yang dilaporkan ponsel.</string>
+    <string name="agentsInstallFailedWithdrawn">%1$s tidak dapat dipasang: versi %2$s, yang dipasang aplikasi ini, tidak lagi tersedia untuk diunduh. Mencoba lagi tidak akan mengubahnya; pembaruan aplikasi ini akan mengubahnya.</string>
+    <string name="agentsStateSignInUnchecked">Terpasang, tetapi aplikasi ini belum bisa memeriksa status masuknya</string>
+    <string name="agentsSignInUncheckedBody">Belum bisa dipakai untuk percakapan. Anda bisa menghapusnya.</string>
+    <string name="agentsStateSetUpAtFirstUse">Terpasang. Siapkan saat pertama kali digunakan.</string>
+    <string name="agentsChipSetUp">Siapkan</string>
+    <string name="agentsSetUpAction">Siapkan %1$s</string>
+    <string name="agentsSetUpTypeAuth">Ketik /auth lalu ikuti langkahnya.</string>
+    <string name="agentsUpdateReading">memeriksa pembaruan agen Anda</string>
+    <string name="agentsUpdateWaitingBusy">pembaruan agen menunggu sampai agen Anda menganggur</string>
+    <string name="agentsUpdateWaitingSetup">pembaruan agen menunggu penyiapan ponsel selesai</string>
+    <string name="agentsUpdateWaitingSwitch">pembaruan agen menunggu pemindahan server ponsel selesai</string>
+    <string name="agentsUpdateWaitingMetered">pembaruan agen menunggu Wi-Fi</string>
+    <string name="agentsUpdateUpdating">memperbarui %1$s</string>
+    <string name="agentsUpdateReadFailed">pembaruan agen tidak dapat memeriksa agen Anda, akan dicoba lagi saat aplikasi dibuka</string>
+    <string name="agentsUpdateRefused">pembaruan agen tidak dapat dimulai, gunakan Pasang pada agen</string>
+    <string name="agentsUpdateUpdated">%1$s diperbarui</string>
+    <string name="agentsUpdateNeedsSignIn">%1$s perlu Anda masuk</string>
+    <string name="agentsStateSignInNotConfirmed">Status masuk belum dikonfirmasi</string>
+    <string name="agentsSignInNotConfirmedBody">Aplikasi tidak dapat memastikan apakah %1$s sudah masuk. Memeriksa lagi akan menanyakan %1$s sekarang.</string>
+    <string name="agentsCheckSignInAgain">Periksa %1$s lagi</string>
+</resources>

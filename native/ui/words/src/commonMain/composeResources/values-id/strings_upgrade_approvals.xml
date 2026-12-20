@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated with native/tools/strings/translate; English is the source. -->
+<resources>
+    <string name="approvalToolLabel">Alat: %1$s</string>
+    <string name="approvalToolTerminal">Perintah terminal</string>
+    <string name="approvalToolEdit">Perubahan file</string>
+    <string name="approvalToolRead">Pembacaan file</string>
+    <string name="approvalToolWeb">Permintaan web</string>
+    <string name="approvalToolOutside">Di luar proyek ini</string>
+    <string name="approvalToolOther">Alat lain</string>
+    <string name="approvalCopyAsk">Salin yang diminta untuk dijalankan</string>
+    <string name="approvalCopied">Tersalin</string>
+    <string name="approvalAllow">Izinkan</string>
+    <string name="approvalAlwaysAllowExact">Selalu izinkan %1$s</string>
+    <string name="approvalDeny">Tolak</string>
+    <string name="approvalReplyLabel">Beri tahu apa yang harus dilakukan</string>
+    <string name="approvalReplySend">Tolak dan kirim</string>
+    <string name="approvalReplyJustDeny">Tolak saja</string>
+    <string name="approvalReplyBack">Kembali</string>
+    <string name="approvalReplyEmpty">Tulis apa yang harus dilakukan, atau pilih Tolak saja.</string>
+    <string name="approvalAllowedWhat">Diizinkan: %1$s</string>
+    <string name="approvalAlwaysAllowedWhat">Selalu diizinkan: %1$s</string>
+    <string name="approvalDenied">Ditolak</string>
+    <string name="approvalDeniedInstead">Ditolak, diminta melakukan ini sebagai gantinya: “%1$s”</string>
+    <string name="approvalChangeOf">Perubahan pada %1$s</string>
+    <string name="approvalChangeMissing">Agen tidak menyebutkan apa yang akan ditulis.</string>
+    <string name="approvalCopyChange">Salin perubahan</string>
+    <string name="approvalScopeAnyFileChange">perubahan file apa pun</string>
+    <string name="approvalScopeFileChangesMatching">perubahan apa pun pada file yang cocok dengan %1$s</string>
+    <string name="approvalScopeCommandFamily">%1$s dengan argumen apa pun</string>
+    <string name="approvalScopeEverything">setiap permintaan seperti ini</string>
+    <string name="approvalScopeMatching">permintaan apa pun yang cocok dengan %1$s</string>
+    <string name="approvalAlwaysCoversWords">Selalu izinkan juga akan mencakup %1$s.</string>
+    <string name="approvalAlwaysPattern">Pola Selalu izinkan</string>
+    <string name="approvalNoteDenyOnly">Hanya dikirim jika Anda memilih Tolak.</string>
+    <string name="approvalNewFileOf">File baru: %1$s</string>
+</resources>

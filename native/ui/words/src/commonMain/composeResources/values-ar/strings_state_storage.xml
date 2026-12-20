@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stateStorageAppTitle">السماح بالوصول إلى ملفات هذا الهاتف</string>
+    <string name="stateStorageAppBody">هذا المشروع في مساحة التخزين المشتركة. فعّل الوصول إلى جميع الملفات لتطبيق OpenCode Mobile، ثم ارجع إلى هنا.</string>
+    <string name="stateStorageAppAction">فتح إعدادات الوصول إلى الملفات</string>
+</resources>

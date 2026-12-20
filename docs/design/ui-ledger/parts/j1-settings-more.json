@@ -1,0 +1,2563 @@
+{
+  "area": "j1-settings-more",
+  "pages": [
+    {
+      "id": "settings",
+      "title": "Settings",
+      "kind": "tab",
+      "file": "lib/ui/screens/settings_screen.dart",
+      "widget": "SettingsScreen",
+      "presentedBy": [],
+      "line": 61,
+      "purpose": "The one Settings hub (root tab 4 of the shell, also pushed by Ctrl/Cmd+,): a search field, then five groups of at most five rows (target-ia \u00a71.3, slice-P3.10): the server under its own name (This server, Saved servers, On this phone), Agent (Model, Providers and accounts, Tools, AI Team), Conversations (Always allowed actions, Show reasoning, Show timestamps and usage, Default shell, Voice), This app (Notifications, Keep running, Appearance, Privacy and data, Usage) and an unlabelled Help panel (Setup guide, Report a problem, Available on this server, About). Row titles, keywords, gates and tap actions come from the app-wide search index (lib/ui/search/search_index.dart); the hub decides order, the live values and the two switches. Rows the connected server cannot serve are absent and each group says how many in one muted line with a Why (KitGroupNote) that opens Available on this server. Typing also lists what sits inside second-level screens ('Inside settings') and places outside Settings ('Go to').",
+      "reachedFrom": [
+        {
+          "page": "home-shell",
+          "element": "home-shell-tab-more"
+        },
+        {
+          "page": "global-shortcuts",
+          "element": "global-shortcuts-settings"
+        },
+        {
+          "page": "system",
+          "element": null,
+          "trigger": "desktop command \"Settings\" / shortcut \"$mod + 4\" -> go(3) (lib/main.dart:1129)"
+        },
+        {
+          "page": "system",
+          "element": null,
+          "trigger": "desktop shortcut \"$mod + ,\" -> _openSettings pushes SettingsScreen (lib/main.dart:1072)"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "settings-category-server",
+          "type": "list-tile",
+          "label": "This server",
+          "key": "settings-category-server",
+          "line": 286,
+          "action": "navigate",
+          "target": "server-page",
+          "targetWidget": "ServerPageScreen",
+          "effect": "Pushes ServerPageScreen(controller) via _open. Subtitle \"<server name> \u00b7 <health line>\" from _checkHealth (runs on open); wrapped in KeyedSubtree settings-connection-summary.",
+          "gates": [
+            "row hidden when it does not match the search query (_HubRow.matches(_query))"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "settings-server-try-again",
+          "type": "icon-button",
+          "label": "Try again",
+          "key": "settings-server-try-again",
+          "line": 240,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_checkHealth(): controller.prepareActionTransport() then api.health(); replaces the chevron of the This server row.",
+          "gates": [
+            "_healthError != null && !_checking"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "settings-saved-servers",
+          "type": "list-tile",
+          "label": "Saved servers",
+          "key": "settings-saved-servers",
+          "line": 289,
+          "action": "navigate",
+          "target": "servers",
+          "targetWidget": "/servers",
+          "effect": "Navigator.pushNamed('/servers'). Subtitle \"Add, edit, or switch OpenCode servers\".",
+          "gates": [
+            "row hidden when it does not match the search query (_HubRow.matches(_query))"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "settings-on-this-phone",
+          "type": "list-tile",
+          "label": "On this phone",
+          "key": "settings-on-this-phone",
+          "line": 290,
+          "action": "navigate",
+          "target": "termux-setup-installed",
+          "targetWidget": "openThisPhone",
+          "effect": "The 'On this phone' search entry (search_index.dart settings-on-this-phone): openThisPhone when a phone server (in app or Termux) is saved, else openPhoneSetupStart.",
+          "gates": [
+            "platformCapabilities.supportsTermux",
+            "row hidden when it does not match the search query (_HubRow.matches(_query))"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "settings-model-and-mode",
+          "type": "list-tile",
+          "label": "Model and mode",
+          "key": "settings-model-and-mode",
+          "line": 315,
+          "action": "open-sheet",
+          "target": "model-picker-sheet",
+          "targetWidget": "showModelPicker",
+          "effect": "showModelPicker(context). Subtitle \"<model> \u00b7 <variant> \u00b7 <agent>\" from _modelAndModeSummary.",
+          "gates": [
+            "row hidden when it does not match the search query (_HubRow.matches(_query))"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "settings-providers",
+          "type": "list-tile",
+          "label": "Providers and accounts",
+          "key": "settings-providers",
+          "line": 299,
+          "action": "navigate",
+          "target": "integrations",
+          "targetWidget": null,
+          "effect": "Opens Providers (IntegrationsScreen, providers mode); on a server without a catalog but with an agent account (Codex) opens the account page instead.",
+          "gates": [
+            "capabilities.serverCatalog || capabilities.agentAccount"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "settings-tools",
+          "type": "list-tile",
+          "label": "Tools",
+          "key": "settings-tools",
+          "line": 300,
+          "action": "navigate",
+          "target": "capabilities",
+          "targetWidget": null,
+          "effect": "Opens Settings \u203a Tools: one page with MCP, Commands, Tools, Skills, References and External agents tabs.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "settings-ai-team",
+          "type": "list-tile",
+          "label": "AI Team",
+          "key": "settings-ai-team",
+          "line": 347,
+          "action": "navigate",
+          "target": "team-intro",
+          "targetWidget": "TeamPage",
+          "effect": "The search index entry 'settings-ai-team': openTeamPage, the one AI Team page on or off (P3.4). Subtitle from teamStateLine, the same words as the Plugins row: 'Turning on\u2026' while this phone installs it (PhoneSetup.engine), 'On \u00b7 This phone', or 'Off \u00b7 A team of agents for bigger jobs'.",
+          "gates": [
+            "controller.profile != null"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "settings-show-reasoning",
+          "type": "toggle",
+          "label": "Show reasoning",
+          "key": "settings-show-reasoning",
+          "line": 335,
+          "action": "toggle-setting",
+          "target": null,
+          "targetWidget": null,
+          "effect": "controller.setTranscriptReasoningExpanded(value): the model reasoning opens under each answer in every conversation.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "settings-show-timestamps",
+          "type": "toggle",
+          "label": "Show timestamps and usage",
+          "key": "settings-show-timestamps",
+          "line": 347,
+          "action": "toggle-setting",
+          "target": null,
+          "targetWidget": null,
+          "effect": "controller.setTranscriptTimestampsVisible(value): each message shows its time, tokens and cost.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "settings-default-shell",
+          "type": "list-tile",
+          "label": "Default shell",
+          "key": "default-shell-settings-entry",
+          "line": 214,
+          "action": "open-sheet",
+          "target": "coding-settings-shell-sheet",
+          "targetWidget": "_chooseShell",
+          "effect": "DefaultShellRow: loads repository.loadTerminalShellSettings() on first build and on resume; tap opens the shell sheet (_chooseShell) or retries a failed load (_loadShellSettings).",
+          "gates": [
+            "controller.capabilities.shellSettings (search index gate; the row is absent otherwise \u2014 UX plan rule 7; Help \u2192 'Available on this server' lists it as not available)"
+          ],
+          "destructive": false,
+          "file": "lib/ui/screens/settings/default_shell_row.dart"
+        },
+        {
+          "id": "settings-voice",
+          "type": "list-tile",
+          "label": "Voice",
+          "key": "settings-voice",
+          "line": 331,
+          "action": "open-sheet",
+          "target": "voice-model-setup-sheet",
+          "targetWidget": "showVoiceModelSetupSheet",
+          "effect": "_openVoice(): VoiceModelManager.shared() then showVoiceModelSetupSheet(context, models).",
+          "gates": [
+            "platformCapabilities.supportsVoice",
+            "row hidden when it does not match the search query (_HubRow.matches(_query))"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "settings-category-background",
+          "type": "list-tile",
+          "label": "Notifications",
+          "key": "settings-category-background",
+          "line": 339,
+          "action": "navigate",
+          "target": "notifications-settings",
+          "targetWidget": "NotificationsSettingsScreen",
+          "effect": "Pushes NotificationsSettingsScreen(controller) via _open. On Android the subtitle is \"Background: <_backgroundSummary>\"; elsewhere there is none.",
+          "gates": [
+            "row hidden when it does not match the search query (_HubRow.matches(_query))"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "settings-category-appearance",
+          "type": "list-tile",
+          "label": "Appearance",
+          "key": "settings-category-appearance",
+          "line": 347,
+          "action": "navigate",
+          "target": "appearance-settings",
+          "targetWidget": "AppearanceSettingsScreen",
+          "effect": "Pushes AppearanceSettingsScreen(controller) via _open. Subtitle \"<appearance label> \u00b7 <theme pack label>\".",
+          "gates": [
+            "row hidden when it does not match the search query (_HubRow.matches(_query))"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "settings-category-privacy",
+          "type": "list-tile",
+          "label": "Privacy and data",
+          "key": "settings-category-privacy",
+          "line": 376,
+          "action": "navigate",
+          "target": "privacy-settings",
+          "targetWidget": null,
+          "effect": "Opens Privacy and data.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "settings-category-usage",
+          "type": "list-tile",
+          "label": "Usage",
+          "key": "settings-category-usage",
+          "line": 371,
+          "action": "navigate",
+          "target": "usage-hub",
+          "targetWidget": "UsageHubScreen",
+          "effect": "Pushes UsageHubScreen(controller) via _open. Subtitle names the sections that apply (\"Spent \u00b7 Remaining\").",
+          "gates": [
+            "UsageHubScreen.sectionsFor(controller).isNotEmpty (supportsUsageStatistics || profile != null)",
+            "row hidden when it does not match the search query (_HubRow.matches(_query))"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "settings-setup-guide",
+          "type": "list-tile",
+          "label": "Setup guide",
+          "key": "settings-setup-guide",
+          "line": 383,
+          "action": "navigate",
+          "target": "guide",
+          "targetWidget": "GuideScreen",
+          "effect": "Pushes GuideScreen(embedded: false) via _open.",
+          "gates": [
+            "row hidden when it does not match the search query (_HubRow.matches(_query))"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "settings-report-bug",
+          "type": "list-tile",
+          "label": "Report a bug",
+          "key": "library-report-bug",
+          "line": 405,
+          "action": "external-link",
+          "target": null,
+          "targetWidget": "openBugReport",
+          "effect": "openBugReport(context): prefilled GitHub issue opened externally (clipboard fallback).",
+          "gates": [
+            "row hidden when it does not match the search query (_HubRow.matches(_query))"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "settings-server-capabilities",
+          "type": "list-tile",
+          "label": "Available on this server",
+          "key": "settings-server-capabilities",
+          "line": 386,
+          "action": "navigate",
+          "target": "server-capabilities",
+          "targetWidget": "ServerCapabilitiesScreen",
+          "effect": "Search index entry settings-server-capabilities: pushes ServerCapabilitiesScreen(controller).",
+          "gates": [
+            "controller.isConnected"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "settings-about-notices",
+          "type": "list-tile",
+          "label": "About",
+          "key": "settings-about-notices",
+          "line": 402,
+          "action": "navigate",
+          "target": "about",
+          "targetWidget": null,
+          "effect": "Opens About.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "settings-unavailable-why",
+          "type": "link",
+          "label": "Why",
+          "key": "settings-unavailable-why-<group>",
+          "line": 445,
+          "action": "navigate",
+          "target": "server-capabilities",
+          "targetWidget": null,
+          "effect": "The group's muted line '{count} settings aren't available on this server': opens Available on this server.",
+          "gates": [
+            "a hub row of the group is hidden by the connected server"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "settings-group-door",
+          "type": "list-tile",
+          "label": "{group word}",
+          "key": "settings-group-{slug}",
+          "file": "lib/ui/screens/settings/settings_group_page.dart",
+          "line": 391,
+          "action": "navigate",
+          "target": "settings-group",
+          "targetWidget": null,
+          "effect": "Opens the group's page.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "settings-disconnect-sheet",
+      "title": "Disconnect from {server}?",
+      "kind": "sheet",
+      "file": "lib/ui/screens/settings_screen.dart",
+      "widget": "_disconnect",
+      "presentedBy": [
+        "showConfirmSheet",
+        "confirmDisconnectServer"
+      ],
+      "line": 127,
+      "purpose": "Confirms disconnecting from the current server, disclosing how many queued prompts and drafts stop moving. One sheet (confirmDisconnectServer in lib/ui/widgets/safety_confirms.dart) for every door: Settings, the server switcher and the phone server card.",
+      "reachedFrom": [
+        {
+          "page": "settings",
+          "element": "settings-disconnect"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "settings-disconnect-sheet-confirm",
+          "type": "button",
+          "label": "Disconnect",
+          "key": "confirm-disconnect",
+          "line": 134,
+          "action": "mutate",
+          "target": "servers",
+          "targetWidget": "/servers",
+          "effect": "Returns true; _disconnect then awaits controller.disconnect() and Navigator.pushNamedAndRemoveUntil('/servers', (_) => false).",
+          "gates": [],
+          "destructive": true
+        },
+        {
+          "id": "settings-disconnect-sheet-cancel",
+          "type": "button",
+          "label": "Cancel",
+          "key": null,
+          "line": 127,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "showConfirmSheet default cancel (lib/ui/widgets/confirm_sheet.dart:86) pops false; nothing changes.",
+          "gates": [],
+          "destructive": false
+        }
+      ],
+      "sheetKey": "disconnect-confirm-sheet"
+    },
+    {
+      "id": "notifications-settings",
+      "title": "Notifications",
+      "kind": "screen",
+      "file": "lib/ui/screens/settings/notifications_settings_screen.dart",
+      "widget": "NotificationsSettingsScreen",
+      "presentedBy": [],
+      "line": 10,
+      "purpose": "Notifications and background: one list, in order: what notifies, quiet hours, saved-server monitoring, the background connection, Keep running (what to allow on this phone) and What runs by itself. Keep running and What runs by itself used to be pages of their own.",
+      "reachedFrom": [
+        {
+          "page": "settings",
+          "element": "settings-category-background"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "notifications-settings-finished-runs",
+          "type": "toggle",
+          "label": "Finished runs",
+          "key": "notify-finished-runs",
+          "line": 110,
+          "action": "toggle-setting",
+          "target": null,
+          "targetWidget": null,
+          "effect": "controller.setNotifyFinishedRuns(value): persists oc.notify.finishedRuns; off dismisses posted status alerts and _settleSessionAttention stops posting complete/error alerts.",
+          "gates": [
+            "platformCapabilities.supportsNotifications"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "notifications-settings-requests",
+          "type": "toggle",
+          "label": "Approvals and questions",
+          "key": "notify-requests",
+          "line": 120,
+          "action": "toggle-setting",
+          "target": null,
+          "targetWidget": null,
+          "effect": "controller.setNotifyRequests(value): persists oc.notify.requests; gates _showInputAlert on the connected server and ProfileMonitor request alerts for saved servers.",
+          "gates": [
+            "platformCapabilities.supportsNotifications"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "notifications-settings-check-ins",
+          "type": "toggle",
+          "label": "Check in on long runs",
+          "key": "notify-check-ins",
+          "line": 131,
+          "action": "toggle-setting",
+          "target": null,
+          "targetWidget": null,
+          "effect": "controller.updateSharedNotifyRules: sets or clears the shared checkInAfterMinutes (default 30) for every monitored server; ProfileMonitor.sharedRulesChanged retires posted reminders.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "notifications-settings-check-in-after",
+          "type": "dropdown",
+          "label": "Check in after \u2014 {minutes} minutes (ProfileNotifyRules.checkInChoices)",
+          "key": "notify-check-in-after",
+          "line": 158,
+          "action": "toggle-setting",
+          "target": null,
+          "targetWidget": null,
+          "effect": "controller.updateSharedNotifyRules(checkInAfterMinutes: minutes).",
+          "gates": [
+            "rules.checkInAfterMinutes != null"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "notifications-settings-quota-alerts",
+          "type": "toggle",
+          "label": "Quota thresholds",
+          "key": "notify-quota-alerts",
+          "line": 190,
+          "action": "toggle-setting",
+          "target": null,
+          "targetWidget": null,
+          "effect": "controller.updateSharedNotifyRules(quotaAlerts: value): the one device-alert choice every quota source reads (ProviderQuotaMonitor.alertsFor); off dismisses posted quota alerts.",
+          "gates": [
+            "platformCapabilities.supportsNotifications"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "notifications-settings-quiet-hours",
+          "type": "toggle",
+          "label": "Quiet hours",
+          "key": "notify-quiet-hours",
+          "line": 208,
+          "action": "toggle-setting",
+          "target": null,
+          "targetWidget": null,
+          "effect": "controller.updateSharedNotifyRules: sets 22:00\u201308:00 or clears the ONE quiet-hours pair (oc.notify.quietStart/End) read by ProfileMonitor.rulesFor, ProviderQuotaMonitor.quietFor and the connected server's coding alerts.",
+          "gates": [
+            "platformCapabilities.supportsNotifications"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "notifications-settings-quiet-start",
+          "type": "list-tile",
+          "label": "Quiet hours start",
+          "key": "notify-quiet-start",
+          "line": 225,
+          "action": "open-dialog",
+          "target": "notifications-settings-quiet-time-dialog",
+          "targetWidget": "_quietTime",
+          "effect": "Opens the time picker for the shared start.",
+          "gates": [
+            "platformCapabilities.supportsNotifications",
+            "rules.quietEnabled"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "notifications-settings-quiet-end",
+          "type": "list-tile",
+          "label": "Quiet hours end",
+          "key": "notify-quiet-end",
+          "line": 231,
+          "action": "open-dialog",
+          "target": "notifications-settings-quiet-time-dialog",
+          "targetWidget": "_quietTime",
+          "effect": "Opens the time picker for the shared end.",
+          "gates": [
+            "platformCapabilities.supportsNotifications",
+            "rules.quietEnabled"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "background-settings-live-switch",
+          "type": "toggle",
+          "label": "Stay connected in the background",
+          "key": "background-live-switch",
+          "line": 247,
+          "action": "toggle-setting",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_toggleBackground(value) -> controller.setKeepLiveInBackground(value) (persists the keepLiveInBackground preference and starts/stops the Android foreground service); snackbar with backgroundLive.lastError or \"Android did not enable background mode.\" when the result differs. Disabled while controller.backgroundLive.busy.",
+          "gates": [
+            "platformCapabilities.supportsBackgroundService"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "background-settings-battery-row",
+          "type": "list-tile",
+          "label": "Allow unrestricted battery access / Unrestricted battery access allowed",
+          "key": "background-battery-row",
+          "line": 256,
+          "action": "external-link",
+          "target": null,
+          "targetWidget": null,
+          "effect": "controller.backgroundLive.requestBatteryOptimizationExemption() (opens the Android battery-optimisation exemption prompt). Inert with a check icon once batteryOptimizationIgnored.",
+          "gates": [
+            "platformCapabilities.supportsBackgroundService",
+            "controller.keepLiveInBackground",
+            "onTap only when !controller.backgroundLive.batteryOptimizationIgnored"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "background-settings-status-row",
+          "type": "list-tile",
+          "label": "Stopped by Android \u2014 tap to restart / Running now / Starting\u2026 / Off",
+          "key": "background-status-row",
+          "line": 502,
+          "action": "toggle-setting",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Tappable only when live.stoppedByAndroidTimeout: onRestart -> _toggleBackground(true) restarting the service. Otherwise a status display.",
+          "gates": [
+            "platformCapabilities.supportsBackgroundService",
+            "onTap only when live.stoppedByAndroidTimeout && !controller.backgroundLive.busy"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "notifications-settings-monitor-server",
+          "type": "toggle",
+          "label": "<server name> \u2014 Monitor this server",
+          "key": "monitor-enabled-<profile id>",
+          "line": 437,
+          "action": "toggle-setting",
+          "target": null,
+          "targetWidget": null,
+          "effect": "profileMonitor.setRules(profile.id, rules.copyWith(enabled: value)). One row per readable saved server; disabled with \"unsupported\" when monitor.supportsProfile is false.",
+          "gates": [
+            "!controller.isIsolated",
+            "controller.isProfileReadable(profile.id)"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "notifications-settings-monitor-notify",
+          "type": "toggle",
+          "label": "Notify when attention is needed",
+          "key": "monitor-notify-<profile id>",
+          "line": 452,
+          "action": "toggle-setting",
+          "target": null,
+          "targetWidget": null,
+          "effect": "profileMonitor.setRules(profile.id, rules.copyWith(notifications: value)).",
+          "gates": [
+            "supported && rules.enabled",
+            "platformCapabilities.supportsNotifications"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "notifications-settings-wifi-only",
+          "type": "toggle",
+          "label": "Check in the background on Wi-Fi only",
+          "key": "notify-wifi-only",
+          "line": 311,
+          "action": "toggle-setting",
+          "target": null,
+          "targetWidget": null,
+          "effect": "controller.updateSharedNotifyRules(wifiOnly: value): the ONE Wi-Fi-only rule (oc.notify.wifiOnly) read by ProfileMonitor._run and ProviderQuotaMonitor.wifiOnlyFor.",
+          "gates": [
+            "platformCapabilities.supportsBackgroundService"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "notifications-settings-keep-running",
+          "type": "card",
+          "label": "Keep running in the background",
+          "key": "notifications-section-keep-running",
+          "line": 110,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Section of this page (was the Keep running page): the phone-specific steps that keep Android from closing the app, the heat pause and the daily limit. Reached by the app-closed notice's Keep running action, which scrolls here.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "notifications-settings-automation",
+          "type": "card",
+          "label": "What runs by itself",
+          "key": "notifications-section-automation",
+          "line": 110,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Last section of this page (was the What runs by itself page): the answers asked in flow, the AI Team's supervision level and the door to Always allowed actions.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "notifications-settings-quiet-time-dialog",
+      "title": "[Quiet hours time picker]",
+      "kind": "dialog",
+      "file": "lib/ui/screens/settings/notifications_settings_screen.dart",
+      "widget": "_quietTime",
+      "presentedBy": [
+        "_quietTime"
+      ],
+      "line": 79,
+      "purpose": "Material time picker for the shared quiet-hours start or end.",
+      "reachedFrom": [
+        {
+          "page": "notifications-settings",
+          "element": "notifications-settings-quiet-start"
+        },
+        {
+          "page": "notifications-settings",
+          "element": "notifications-settings-quiet-end"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "notifications-settings-quiet-time-dialog-ok",
+          "type": "button",
+          "label": "OK",
+          "key": null,
+          "line": 79,
+          "action": "toggle-setting",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Returns the TimeOfDay; controller.updateSharedNotifyRules(quietStart|quietEnd: minutes).",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "notifications-settings-quiet-time-dialog-cancel",
+          "type": "button",
+          "label": "Cancel",
+          "key": null,
+          "line": 79,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Closes the picker without saving.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "usage-hub",
+      "title": "Usage",
+      "kind": "screen",
+      "file": "lib/ui/screens/usage_hub_screen.dart",
+      "widget": "UsageHubScreen",
+      "presentedBy": [],
+      "line": 23,
+      "purpose": "The one Usage screen: \"Spent\" (usage statistics) and \"Remaining\" (provider quota and quota monitoring) as two tabs; a section the connection cannot serve is absent, and one section alone shows no tab bar.",
+      "reachedFrom": [
+        {
+          "page": "settings",
+          "element": "settings-category-usage"
+        },
+        {
+          "page": "system",
+          "element": null,
+          "trigger": "quota alert notification tap: quotaMonitor.resolveRoute(...) then push UsageHubScreen(initialSection: remaining) (lib/main.dart)"
+        }
+      ],
+      "gates": [
+        "controller.supportsUsageStatistics || controller.profile != null"
+      ],
+      "elements": [
+        {
+          "id": "usage-hub-tab-spent",
+          "type": "tab",
+          "label": "Spent",
+          "key": "usage-tab-spent",
+          "line": 88,
+          "action": "other",
+          "target": "usage",
+          "targetWidget": "UsageScreen",
+          "effect": "Shows the embedded UsageScreen body.",
+          "gates": [
+            "controller.supportsUsageStatistics",
+            "tab bar only when both sections apply"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "usage-hub-tab-remaining",
+          "type": "tab",
+          "label": "Remaining",
+          "key": "usage-tab-remaining",
+          "line": 88,
+          "action": "other",
+          "target": "usage-plans",
+          "targetWidget": "ProviderQuotaScreen",
+          "effect": "Shows the embedded ProviderQuotaScreen body.",
+          "gates": [
+            "controller.profile != null",
+            "tab bar only when both sections apply"
+          ],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "coding-settings-shell-sheet",
+      "title": "Default shell",
+      "kind": "sheet",
+      "file": "lib/ui/screens/settings/default_shell_row.dart",
+      "widget": "_chooseShell",
+      "presentedBy": [],
+      "line": 82,
+      "purpose": "Radio-style list of server shells (Automatic + server-reported options) for the default shell.",
+      "reachedFrom": [
+        {
+          "page": "settings",
+          "element": "settings-default-shell"
+        }
+      ],
+      "gates": [
+        "controller.capabilities.shellSettings",
+        "_shellSettings != null"
+      ],
+      "elements": [
+        {
+          "id": "coding-settings-shell-sheet-option",
+          "type": "list-tile",
+          "label": "Automatic (server default) | <shell name or path>",
+          "key": "server-shell-<choice.id>",
+          "line": 101,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Pops the sheet with choice.value; _chooseShell then calls repository.selectTerminalShell(selected) (server-side setting via controller.prepareActionRepository()), reloads shell settings and shows snackbar \"Default shell updated\". Options flagged terminalOnly show subtitle \"Terminal only; OpenCode uses a compatible fallback for shell tools.\".",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "appearance-settings",
+      "title": "Appearance",
+      "kind": "screen",
+      "file": "lib/ui/screens/settings/appearance_screen.dart",
+      "widget": "AppearanceSettingsScreen",
+      "presentedBy": [],
+      "line": 24,
+      "purpose": "Appearance. A first visit (or Guide me again) is guided, one decision at a time (KitGuide): four chips (Colours, Style, Background, Text & motion) showing their values, each opening its questions, with a Next bar. A returning visit is one scrolling page with every question and its control in place under the four headings (two columns on wide windows), then Guide me again and Reset to defaults.",
+      "reachedFrom": [
+        {
+          "page": "settings",
+          "element": "settings-category-appearance"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "appearance-settings-group",
+          "type": "chip",
+          "label": "Colours | Style | Background | Text & motion",
+          "key": "appearance-group-<colours|style|background|comfort>",
+          "line": 335,
+          "action": "other",
+          "target": null,
+          "targetWidget": "KitGuide",
+          "effect": "Guided visit: opens the group's questions with its first question open; after Finish, opens the one page at that section. Style and Background read Off in Saver. On the one page the same keys are the section headings (the tour's anchors).",
+          "gates": [],
+          "destructive": false,
+          "file": "lib/ui/screens/settings/appearance_screen.dart"
+        },
+        {
+          "id": "appearance-settings-question",
+          "type": "chip",
+          "label": "Mode | Theme | Accent | Style | Shape | Look | Strength | Text size | Motion | Reply glow",
+          "key": "appearance-question-<id>",
+          "line": 343,
+          "action": "other",
+          "target": null,
+          "targetWidget": "KitGuide",
+          "effect": "Guided visit: opens that one question.",
+          "gates": [],
+          "destructive": false,
+          "file": "lib/ui/screens/settings/appearance_screen.dart"
+        },
+        {
+          "id": "appearance-settings-one-page",
+          "type": "card",
+          "label": "Colours \u00b7 Style \u00b7 Background \u00b7 Text & motion, every question in place",
+          "key": "appearance-one-page",
+          "line": 59,
+          "action": "toggle-setting",
+          "target": null,
+          "targetWidget": "KitSectionLabel",
+          "effect": "Returning visit: each question's control (segments, theme and look cards, accent swatches, style tiles, text-size slider, glow cards) changes its choice with one tap; Strength shows only while a look is on; Saver explains per section why Style and Background wait.",
+          "gates": [
+            "returning visit (oc.appearanceGuide done)"
+          ],
+          "destructive": false,
+          "file": "lib/ui/screens/settings/appearance_one_page.dart"
+        },
+        {
+          "id": "appearance-settings-mode",
+          "type": "toggle",
+          "label": "Light or dark (Auto \u00b7 Light \u00b7 Dark \u00b7 Saver)",
+          "key": "appearance-settings-entry",
+          "line": 859,
+          "action": "toggle-setting",
+          "target": null,
+          "targetWidget": "KitSegmented",
+          "effect": "Inline segments; a tap calls controller.setAppearance(value) at once.",
+          "gates": [],
+          "destructive": false,
+          "file": "lib/ui/screens/settings/appearance_screen.dart"
+        },
+        {
+          "id": "appearance-settings-language",
+          "type": "list-tile",
+          "label": "Language",
+          "key": null,
+          "file": "lib/ui/widgets/language_picker.dart",
+          "line": 16,
+          "action": "open-sheet",
+          "target": "language-sheet",
+          "targetWidget": "_LanguageSheet",
+          "effect": "LanguageSettingsTile: showModalBottomSheet(_LanguageSheet) \u2014 the sheet writes controller.setAppLocale(locale). Subtitle is System / English / Arabic.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "appearance-settings-theme-pack",
+          "type": "card",
+          "label": "<theme pack name>: eight picks, then See all 31 themes",
+          "key": "theme-pack-<id.name>",
+          "line": 0,
+          "action": "toggle-setting",
+          "target": null,
+          "targetWidget": "KitOptionCard.theme",
+          "effect": "controller.setThemePack(id) at once.",
+          "gates": [
+            "dynamic pack disabled unless harvestedDynamicPack.value != null"
+          ],
+          "destructive": false,
+          "file": "lib/ui/screens/settings/appearance_screen.dart"
+        },
+        {
+          "id": "appearance-settings-live-style",
+          "type": "card",
+          "label": "Look: Off, eight looks, then See all 21 looks",
+          "key": "live-style-<id>",
+          "line": 0,
+          "action": "toggle-setting",
+          "target": null,
+          "targetWidget": "KitOptionCard.look",
+          "effect": "Off stores liveBackground=false and keeps the look; a look turns the background on with it.",
+          "gates": [
+            "held by Saver"
+          ],
+          "destructive": false,
+          "file": "lib/ui/screens/settings/appearance_screen.dart"
+        },
+        {
+          "id": "appearance-settings-next",
+          "type": "button",
+          "label": "Start with Colours | Next: <question or chip> | Finish",
+          "key": "appearance-guide-next",
+          "line": 584,
+          "action": "other",
+          "target": null,
+          "targetWidget": "KitGuide",
+          "effect": "Guided visit only: opens the next question, skipping those Saver holds; Finish ends the guide (oc.appearanceGuide).",
+          "gates": [
+            "first visit or Guide me again"
+          ],
+          "destructive": false,
+          "file": "lib/ui/screens/settings/appearance_screen.dart"
+        },
+        {
+          "id": "appearance-settings-reset",
+          "type": "button",
+          "label": "Reset to defaults",
+          "key": "appearance-reset",
+          "line": 713,
+          "action": "other",
+          "target": null,
+          "targetWidget": "KitNotice",
+          "effect": "Asks in the page, naming what resets; Reset puts light or dark, theme, accent, style, background, text size, motion and the glow back.",
+          "gates": [
+            "returning visit"
+          ],
+          "destructive": true,
+          "file": "lib/ui/screens/settings/appearance_screen.dart"
+        }
+      ]
+    },
+    {
+      "id": "theme-pack-preview-sheet",
+      "title": "<theme pack name>",
+      "kind": "sheet",
+      "file": "lib/ui/widgets/appearance_picker.dart",
+      "widget": "_AppearancePreviewSheet",
+      "presentedBy": [
+        "showThemePackPreview"
+      ],
+      "line": 71,
+      "purpose": "Preview-then-apply sheet for one theme pack (pack != null), with a light/dark preview switch.",
+      "reachedFrom": [
+        {
+          "page": "appearance-settings",
+          "element": "appearance-settings-theme-pack"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "theme-pack-preview-sheet-mode-chips",
+          "type": "chip",
+          "label": "Light | Dark",
+          "key": null,
+          "line": 176,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "ChoiceChips set the local preview brightness (_appearance); not persisted \u2014 the note \"Your light or dark setting stays {mode}.\" says the saved mode stays.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "theme-pack-preview-sheet-apply",
+          "type": "button",
+          "label": "Apply / Current appearance / Saving\u2026",
+          "key": null,
+          "line": 207,
+          "action": "toggle-setting",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_apply(): await controller.setThemePack(pack) then pops; on error shows \"Could not save the appearance. Your previous setting is unchanged. Try again.\".",
+          "gates": [
+            "enabled only when pack != controller.themePack.value && (pack != ThemePackId.dynamic || harvestedDynamicPack.value != null) && !_saving"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "theme-pack-preview-sheet-close",
+          "type": "button",
+          "label": "Close",
+          "key": null,
+          "line": 217,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Navigator.pop without saving.",
+          "gates": [],
+          "destructive": false
+        }
+      ],
+      "sheetKey": "appearance-picker"
+    },
+    {
+      "id": "language-sheet",
+      "title": "Language",
+      "kind": "sheet",
+      "file": "lib/ui/widgets/language_picker.dart",
+      "widget": "_LanguageSheet",
+      "presentedBy": [
+        "LanguageSettingsTile"
+      ],
+      "line": 41,
+      "purpose": "Chooses the app language: system, English or Arabic.",
+      "reachedFrom": [
+        {
+          "page": "appearance-settings",
+          "element": "appearance-settings-language"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "language-sheet-close",
+          "type": "icon-button",
+          "label": "Close",
+          "key": null,
+          "line": 93,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Navigator.pop (disabled while _saving; sheet has enableDrag: false).",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "language-sheet-option",
+          "type": "list-tile",
+          "label": "Use system language | English | \u0627\u0644\u0639\u0631\u0628\u064a\u0629",
+          "key": null,
+          "line": 109,
+          "action": "toggle-setting",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_select(locale) -> await controller.setAppLocale(locale) (null = follow system) then pops; on failure shows \"Language could not be saved. Your previous choice is still active. Select a language to try again.\".",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "privacy-settings",
+      "title": "Privacy and data",
+      "kind": "screen",
+      "file": "lib/ui/screens/settings/personal_settings_screens.dart",
+      "widget": "PrivacySettingsScreen",
+      "presentedBy": [],
+      "line": 135,
+      "purpose": "Privacy: share-session-views preference and on-device unsent work (queued prompts, drafts). \"Always allowed actions\" lives in the hub under Conversation defaults.",
+      "reachedFrom": [
+        {
+          "page": "settings",
+          "element": "settings-category-privacy"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "privacy-settings-share-session-views",
+          "type": "toggle",
+          "label": "Sync read state",
+          "key": "share-session-views",
+          "line": 211,
+          "action": "toggle-setting",
+          "target": null,
+          "targetWidget": null,
+          "effect": "await controller.setShareSessionViews(value); on throw shows \"Could not save this preference. Read-state sharing is off on this device for now.\". Disabled while controller.savingReadPrivacy.",
+          "gates": [
+            "controller.supportsSessionReadState"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "privacy-settings-clear-queued",
+          "type": "list-tile",
+          "label": "Clear queued prompts",
+          "key": "clear-queued-prompts",
+          "line": 283,
+          "action": "open-sheet",
+          "target": "privacy-settings-clear-queued-sheet",
+          "targetWidget": "showConfirmSheet",
+          "effect": "_confirmAndClear(...) opens the destructive confirm sheet; on confirm runs controller.clearAllQueuedPrompts().",
+          "gates": [
+            "enabled: (queued > 0 || !controller.queuedPromptStorageReadable) && !_busy"
+          ],
+          "destructive": true
+        },
+        {
+          "id": "privacy-settings-clear-drafts",
+          "type": "list-tile",
+          "label": "Clear drafts",
+          "key": "clear-session-drafts",
+          "line": 228,
+          "action": "open-sheet",
+          "target": "privacy-settings-clear-drafts-sheet",
+          "targetWidget": "showConfirmSheet",
+          "effect": "_confirmAndClear(...) opens the destructive confirm sheet; on confirm runs controller.clearAllSessionDrafts().",
+          "gates": [
+            "enabled: drafts > 0 && !_busy"
+          ],
+          "destructive": true
+        },
+        {
+          "id": "privacy-settings-policy",
+          "type": "list-tile",
+          "label": "Privacy policy",
+          "key": "privacy-policy",
+          "line": 256,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "showPrivacyPolicy(context): the privacy policy (PRIVACY.md, Arabic when the app is) in the viewer; About's old Privacy tab.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "privacy-settings-clear-queued-sheet",
+      "title": "Delete queued prompts?",
+      "kind": "sheet",
+      "file": "lib/ui/screens/settings/personal_settings_screens.dart",
+      "widget": "_confirmAndClear",
+      "presentedBy": [
+        "showConfirmSheet"
+      ],
+      "line": 165,
+      "purpose": "Destructive confirmation before deleting locally held unsent work.",
+      "reachedFrom": [
+        {
+          "page": "privacy-settings",
+          "element": "privacy-settings-clear-queued"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "privacy-settings-clear-queued-sheet-confirm",
+          "type": "button",
+          "label": "Delete",
+          "key": null,
+          "line": 169,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Returns true; _confirmAndClear awaits controller.clearAllQueuedPrompts() and shows snackbar \"Queued prompts deleted\" or (error-coloured) \"Could not delete the queued prompts. Check device storage and try again.\".",
+          "gates": [],
+          "destructive": true
+        },
+        {
+          "id": "privacy-settings-clear-queued-sheet-cancel",
+          "type": "button",
+          "label": "Cancel",
+          "key": null,
+          "line": 165,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "showConfirmSheet default cancel; pops false.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "privacy-settings-clear-drafts-sheet",
+      "title": "Delete drafts?",
+      "kind": "sheet",
+      "file": "lib/ui/screens/settings/personal_settings_screens.dart",
+      "widget": "_confirmAndClear",
+      "presentedBy": [
+        "showConfirmSheet"
+      ],
+      "line": 165,
+      "purpose": "Destructive confirmation before deleting locally held unsent work.",
+      "reachedFrom": [
+        {
+          "page": "privacy-settings",
+          "element": "privacy-settings-clear-drafts"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "privacy-settings-clear-drafts-sheet-confirm",
+          "type": "button",
+          "label": "Delete",
+          "key": null,
+          "line": 169,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Returns true; _confirmAndClear awaits controller.clearAllSessionDrafts() and shows snackbar \"Drafts deleted\" or (error-coloured) \"Could not delete the drafts. Check device storage and try again.\".",
+          "gates": [],
+          "destructive": true
+        },
+        {
+          "id": "privacy-settings-clear-drafts-sheet-cancel",
+          "type": "button",
+          "label": "Cancel",
+          "key": null,
+          "line": 165,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "showConfirmSheet default cancel; pops false.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "title": "About",
+      "kind": "screen",
+      "file": "lib/ui/screens/about_screen.dart",
+      "widget": "AboutScreen",
+      "presentedBy": [],
+      "line": 30,
+      "purpose": "Build identity (version, update check, Details), non-affiliation and build notices, Tips and shortcuts (Show tips again; keyboard shortcuts on a desktop) and Open source (all package licences, the voice models' licences on Android as a Voice licenses group, the third-party notices). The privacy policy moved to Privacy and data (slice-P3.10).",
+      "reachedFrom": [
+        {
+          "page": "settings",
+          "element": "settings-about-notices"
+        },
+        {
+          "page": "?",
+          "element": null,
+          "widget": "ServersScreen (Navigator.pushNamed '/about')",
+          "file": "lib/ui/screens/servers_screen.dart",
+          "line": 420
+        },
+        {
+          "page": "system",
+          "element": null,
+          "trigger": "named route '/about' (lib/main.dart:1238)"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "about-report-bug",
+          "type": "icon-button",
+          "label": "Report a bug",
+          "key": "about-report-bug",
+          "line": 67,
+          "action": "external-link",
+          "target": null,
+          "targetWidget": "openBugReport",
+          "effect": "openBugReport(context): launches the prefilled GitHub issue form, or copies the link.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "about-show-tips-again",
+          "type": "list-tile",
+          "label": "Show tips again",
+          "key": "settings-show-tips-again",
+          "line": 261,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "controller.nudges.reset() and controller.tips.reset(): every one-time card, tip and mini tutorial shows again at its moment; the row then says so.",
+          "gates": [
+            "a ConnectionController is passed"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "about-keyboard-shortcuts",
+          "type": "list-tile",
+          "label": "Keyboard shortcuts",
+          "key": "library-keyboard-shortcuts",
+          "line": 278,
+          "action": "open-dialog",
+          "target": "shortcuts-help-dialog",
+          "targetWidget": null,
+          "effect": "showShortcutsHelp(context).",
+          "gates": [
+            "desktopInteractions"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "about-voice-licence-row",
+          "type": "list-tile",
+          "label": "<voice component name> / <maker \u00b7 license>",
+          "key": "voice-notice-<id>",
+          "line": 304,
+          "action": "open-sheet",
+          "target": null,
+          "targetWidget": null,
+          "effect": "showVoiceNoticeLicense: opens the part's license text in the kit viewer, with an Open website action (openExternalLink). The four rows form the Voice licenses group under Open source (FG6: the Voice licenses page is gone).",
+          "gates": [
+            "platformCapabilities.supportsVoice"
+          ],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "about-open-source-tab",
+      "title": "Open source",
+      "kind": "tab",
+      "file": "lib/ui/screens/about_screen.dart",
+      "widget": "_openLicences",
+      "presentedBy": [],
+      "line": 185,
+      "purpose": "About's Open source section: all package licences in the viewer, the voice models' licences on Android, and the third-party notices markdown.",
+      "reachedFrom": [
+        {
+          "page": "about",
+          "element": "about-tab-open-source"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "about-open-source-tab-alpha-report-bug",
+          "type": "button",
+          "label": "Report a bug",
+          "key": "about-alpha-report-bug",
+          "line": 169,
+          "action": "external-link",
+          "target": null,
+          "targetWidget": "openBugReport",
+          "effect": "_BuildProvenanceNotice button: openBugReport(context).",
+          "gates": [],
+          "destructive": false,
+          "file": "lib/ui/screens/about_screen.dart"
+        }
+      ],
+      "instantiatedAtLine": 112
+    },
+    {
+      "id": "guide",
+      "title": "Setup guide",
+      "kind": "screen",
+      "file": "lib/ui/screens/guide_screen.dart",
+      "widget": "GuideScreen",
+      "presentedBy": [],
+      "line": 14,
+      "purpose": "Setup guide: three-step pairing story, link to connection help and an Advanced disclosure with copyable commands. With embedded: true it renders only the body inside a host.",
+      "reachedFrom": [
+        {
+          "page": "settings",
+          "element": "settings-setup-guide"
+        },
+        {
+          "page": "?",
+          "element": null,
+          "widget": "ServersScreen (Navigator.pushNamed '/guide')",
+          "file": "lib/ui/screens/servers_screen.dart",
+          "line": 425
+        },
+        {
+          "page": "?",
+          "element": null,
+          "widget": "ServersScreen onGuide",
+          "file": "lib/ui/screens/servers_screen.dart",
+          "line": 443
+        },
+        {
+          "page": "?",
+          "element": null,
+          "widget": "ServersScreen onGuide",
+          "file": "lib/ui/screens/servers_screen.dart",
+          "line": 717
+        },
+        {
+          "page": "?",
+          "element": null,
+          "widget": "ServersScreen",
+          "file": "lib/ui/screens/servers_screen.dart",
+          "line": 2354
+        },
+        {
+          "page": "system",
+          "element": null,
+          "trigger": "named route '/guide' (lib/main.dart:1237)"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "guide-copy-pair-command",
+          "type": "icon-button",
+          "label": "Copy command",
+          "key": null,
+          "line": 335,
+          "action": "copy",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Cmd widget: Clipboard.setData(\"opencode2 pair\") then snackbar \"Copied\".",
+          "gates": [
+            "Cmd keyed guide-pair-command"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "guide-add-server",
+          "type": "button",
+          "label": "Add server",
+          "key": "guide-add-server",
+          "line": 73,
+          "action": "navigate",
+          "target": "profile-editor",
+          "targetWidget": "_ProfileEditorScreen",
+          "effect": "Opens '/servers' with ServersRouteRequest.add(): Add server itself, the same flow as the Servers page (P3.9).",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "guide-advanced",
+          "type": "list-tile",
+          "label": "Advanced",
+          "key": "guide-advanced",
+          "line": 85,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "ExpansionTile: expands HTTPS/SSH, older-server, Termux and security sections.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "guide-copy-serve-command",
+          "type": "icon-button",
+          "label": "Copy command",
+          "key": null,
+          "line": 335,
+          "action": "copy",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Cmd (line 119): copies the OPENCODE_SERVER_PASSWORD=... opencode serve command.",
+          "gates": [
+            "inside expanded Advanced"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "guide-copy-termux-commands",
+          "type": "icon-button",
+          "label": "Copy command",
+          "key": null,
+          "line": 335,
+          "action": "copy",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Cmd (line 148): copies the proot-distro manual install script.",
+          "gates": [
+            "inside expanded Advanced",
+            "platformCapabilities.supportsTermux (section keyed guide-termux-section)"
+          ],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "app-diagnostics",
+      "title": "App diagnostics",
+      "kind": "screen",
+      "file": "lib/ui/screens/app_diagnostics_screen.dart",
+      "widget": "AppDiagnosticsScreen",
+      "presentedBy": [],
+      "line": 14,
+      "purpose": "Process-local handled-error log with send-to-server, copy and clear.",
+      "reachedFrom": [
+        {
+          "page": "settings",
+          "element": "settings-app-diagnostics"
+        },
+        {
+          "page": "?",
+          "element": null,
+          "widget": "_executeMobileCommand",
+          "file": "lib/ui/screens/chat_screen.dart",
+          "line": 5280
+        },
+        {
+          "page": "system",
+          "element": null,
+          "trigger": "named route '/debug' via desktop command \"Diagnostics\" (lib/main.dart:1150, route at 1244)"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "app-diagnostics-send",
+          "type": "button",
+          "label": "Send / Sending\u2026",
+          "key": "send-app-diagnostics",
+          "line": 125,
+          "action": "submit",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_send(): controller.prepareActionRepository() then repository.writeClientLog(message:, extra: diagnostics.reportJson()); snackbar \"Diagnostics sent to OpenCode\" or the send error.",
+          "gates": [
+            "disabled when entries.isEmpty || _sending || !controller.capabilities.clientDiagnostics (explainer keyed gated-client-diagnostics shown beneath)"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "app-diagnostics-copy",
+          "type": "button",
+          "label": "Copy",
+          "key": "copy-app-diagnostics",
+          "line": 152,
+          "action": "copy",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_copy(): Clipboard.setData(diagnostics.reportText()); snackbar \"Diagnostics copied\".",
+          "gates": [
+            "disabled when entries.isEmpty"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "app-diagnostics-clear",
+          "type": "button",
+          "label": "Clear",
+          "key": "clear-app-diagnostics",
+          "line": 158,
+          "action": "open-sheet",
+          "target": "app-diagnostics-clear-sheet",
+          "targetWidget": "showConfirmSheet",
+          "effect": "_clear() opens the destructive confirm sheet.",
+          "gates": [
+            "disabled when entries.isEmpty"
+          ],
+          "destructive": true
+        },
+        {
+          "id": "app-diagnostics-entry",
+          "type": "list-tile",
+          "label": "<error message>",
+          "key": "diagnostic-entry-<entry.id>",
+          "line": 221,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "ExpansionTile: expands the selectable message + stack trace.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "app-diagnostics-perf-copy",
+          "type": "button",
+          "label": "Copy report",
+          "key": "perf-trace-copy",
+          "file": "lib/ui/screens/perf_trace_section.dart",
+          "line": 55,
+          "action": "copy",
+          "target": null,
+          "targetWidget": null,
+          "effect": "PerfTraceSection._copy(): Clipboard.setData(PerfTrace.reportText()); snackbar perfTraceCopied. The 'Performance' block under the error log (where time went in this run, grouped steps and recent steps).",
+          "gates": [
+            "disabled when PerfTrace.recent(...) is empty"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "app-diagnostics-perf-clear",
+          "type": "button",
+          "label": "Clear",
+          "key": "perf-trace-clear",
+          "file": "lib/ui/screens/perf_trace_section.dart",
+          "line": 63,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "PerfTrace.clear(): drops the recorded performance trace with no confirmation.",
+          "gates": [
+            "disabled when PerfTrace.recent(...) is empty"
+          ],
+          "destructive": true
+        },
+        {
+          "id": "app-diagnostics-kept",
+          "type": "link",
+          "label": "App diagnostics",
+          "key": "report-problem-kept",
+          "file": "lib/ui/screens/app_diagnostics_screen.dart",
+          "line": 351,
+          "action": "navigate",
+          "target": "app-diagnostics-kept",
+          "targetWidget": null,
+          "effect": "Opens what this phone kept (errors, crash reports, exits, timings).",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "app-diagnostics-clear-sheet",
+      "title": "Clear diagnostics?",
+      "kind": "sheet",
+      "file": "lib/ui/screens/app_diagnostics_screen.dart",
+      "widget": "_clear",
+      "presentedBy": [
+        "showConfirmSheet"
+      ],
+      "line": 71,
+      "purpose": "Confirms clearing the diagnostics ring.",
+      "reachedFrom": [
+        {
+          "page": "app-diagnostics",
+          "element": "app-diagnostics-clear"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "app-diagnostics-clear-sheet-confirm",
+          "type": "button",
+          "label": "Clear",
+          "key": null,
+          "line": 75,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Returns true; _clear calls controller.diagnostics.clear().",
+          "gates": [],
+          "destructive": true
+        },
+        {
+          "id": "app-diagnostics-clear-sheet-cancel",
+          "type": "button",
+          "label": "Cancel",
+          "key": null,
+          "line": 71,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "showConfirmSheet default cancel; pops false.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "saved-permissions",
+      "title": "Always allowed actions",
+      "kind": "screen",
+      "file": "lib/ui/screens/saved_permissions_screen.dart",
+      "widget": "SavedPermissionsScreen",
+      "presentedBy": [],
+      "line": 16,
+      "purpose": "Lists the durable \"always allow\" grants for the current project and lets the user revoke them.",
+      "reachedFrom": [],
+      "gates": [],
+      "elements": [
+        {
+          "id": "saved-permissions-refresh",
+          "type": "icon-button",
+          "label": "Refresh always allowed actions",
+          "key": null,
+          "line": 253,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_load() -> repository.listSavedPermissions() (via controller.prepareActionRepository()). Disabled while loading or removing.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "saved-permissions-pull-refresh",
+          "type": "gesture",
+          "label": "[pull to refresh]",
+          "key": null,
+          "line": 267,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "RefreshIndicator.onRefresh -> _load().",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "saved-permissions-retry",
+          "type": "button",
+          "label": "[ProductErrorState retry]",
+          "key": null,
+          "line": 282,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "ProductErrorState(onRetry: _load).",
+          "gates": [
+            "permissions empty/null && _error != null"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "saved-permissions-item",
+          "type": "list-tile",
+          "label": "<permission action title>",
+          "key": "saved-permission-<permission.id>",
+          "line": 312,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Display row (no onTap); resource shown as SelectableText.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "saved-permissions-revoke",
+          "type": "icon-button",
+          "label": "Revoke {detail1} access",
+          "key": "revoke-saved-permission-<permission.id>",
+          "line": 336,
+          "action": "open-dialog",
+          "target": "saved-permissions-revoke-dialog",
+          "targetWidget": "_revoke",
+          "effect": "_revoke(permission) opens the revoke confirmation dialog.",
+          "gates": [
+            "replaced by a spinner while _removing.contains(permission.id)"
+          ],
+          "destructive": true
+        }
+      ]
+    },
+    {
+      "id": "saved-permissions-revoke-dialog",
+      "title": "Revoke access?",
+      "kind": "dialog",
+      "file": "lib/ui/screens/saved_permissions_screen.dart",
+      "widget": "_revoke",
+      "presentedBy": [],
+      "line": 155,
+      "purpose": "Shows the action and resource of a grant and confirms revoking it.",
+      "reachedFrom": [
+        {
+          "page": "saved-permissions",
+          "element": "saved-permissions-revoke"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "saved-permissions-revoke-dialog-keep",
+          "type": "button",
+          "label": "Keep access",
+          "key": null,
+          "line": 192,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Pops false.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "saved-permissions-revoke-dialog-revoke",
+          "type": "button",
+          "label": "Revoke access",
+          "key": null,
+          "line": 196,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Pops true; _revoke then awaits repository.removeSavedPermission(permission.id), removes the row and shows snackbar \"Always allowed action revoked\" (errors via showProductError).",
+          "gates": [],
+          "destructive": true
+        }
+      ]
+    },
+    {
+      "id": "web-sources",
+      "title": "Add web source",
+      "kind": "screen",
+      "file": "lib/ui/screens/web_sources_screen.dart",
+      "widget": "WebSourcesScreen",
+      "presentedBy": [],
+      "line": 18,
+      "purpose": "Search the web through a server provider and/or enter URLs manually, review the sources and return the selected List<WebSourceSelection> to the chat composer.",
+      "reachedFrom": [
+        {
+          "page": "?",
+          "element": null,
+          "widget": "_addWebSources",
+          "file": "lib/ui/screens/chat_screen.dart",
+          "line": 2889
+        }
+      ],
+      "gates": [
+        "whole body replaced by \"Connection changed. Close and reopen Add web source.\" when _overview.scopeChanged"
+      ],
+      "elements": [
+        {
+          "id": "web-sources-refresh-providers",
+          "type": "button",
+          "label": "Refresh providers",
+          "key": null,
+          "line": 142,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_overview.discoverProviders().",
+          "gates": [
+            "_overview.supportsSearch",
+            "!(_overview.discovering || _overview.searching)"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "web-sources-provider-dropdown",
+          "type": "dropdown",
+          "label": "Search provider",
+          "key": "web-provider-<providerID>-<provider ids>",
+          "line": 149,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_overview.chooseProvider(id) (view state in WebSourcesOverview; not persisted). Disabled while busy.",
+          "gates": [
+            "_overview.supportsSearch",
+            "_overview.providers.isNotEmpty"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "web-sources-query-field",
+          "type": "text-field",
+          "label": "Search query",
+          "key": "web-search-query",
+          "line": 165,
+          "action": "submit",
+          "target": null,
+          "targetWidget": null,
+          "effect": "onSubmitted -> _overview.search(_query.text); onChanged only rebuilds. Enabled when !busy && providers.isNotEmpty.",
+          "gates": [
+            "_overview.supportsSearch"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "web-sources-search-button",
+          "type": "button",
+          "label": "Search",
+          "key": null,
+          "line": 175,
+          "action": "submit",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_overview.search(_query.text).",
+          "gates": [
+            "_overview.supportsSearch",
+            "enabled when !busy && _overview.providerID != null && query non-empty"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "web-sources-result-open",
+          "type": "button",
+          "label": "Open in browser",
+          "key": null,
+          "line": 195,
+          "action": "external-link",
+          "target": null,
+          "targetWidget": null,
+          "effect": "openExternalLink(context, result.url) only if _overview.reviewedSelection() != null (scope unchanged).",
+          "gates": [
+            "one per search result"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "web-sources-result-add",
+          "type": "button",
+          "label": "Add to review",
+          "key": null,
+          "line": 204,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_overview.add(result) adds the result to the review list (error text into _error). Disabled if already added.",
+          "gates": [
+            "one per search result"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "web-sources-manual-expander",
+          "type": "list-tile",
+          "label": "Or paste a source",
+          "key": null,
+          "line": 363,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "ExpansionTile: expands the manual URL entry form.",
+          "gates": [
+            "_overview.supportsSearch (otherwise the form is always shown)"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "web-sources-url-field",
+          "type": "text-field",
+          "label": "Public URL",
+          "key": "web-source-url",
+          "line": 222,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Manual source URL input.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "web-sources-title-field",
+          "type": "text-field",
+          "label": "Title (optional)",
+          "key": "web-source-title",
+          "line": 231,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Manual source label input.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "web-sources-excerpt-field",
+          "type": "text-field",
+          "label": "Pasted excerpt (optional)",
+          "key": "web-source-excerpt",
+          "line": 237,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Manual excerpt input.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "web-sources-manual-add",
+          "type": "button",
+          "label": "Add to review",
+          "key": "web-source-add",
+          "line": 251,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_add(): validates with safeExternalLinkUri, builds WebSourceSelection and _overview.add(source); clears the fields.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "web-sources-select-checkbox",
+          "type": "toggle",
+          "label": "<source title>",
+          "key": "web-source-select-<index>",
+          "line": 283,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_overview.select(source, value == true).",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "web-sources-source-open",
+          "type": "button",
+          "label": "Open in browser",
+          "key": "web-source-open-<index>",
+          "line": 297,
+          "action": "external-link",
+          "target": null,
+          "targetWidget": null,
+          "effect": "openExternalLink(context, source.url) if reviewedSelection() != null.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "web-sources-source-remove",
+          "type": "button",
+          "label": "Remove",
+          "key": "web-source-remove-<index>",
+          "line": 311,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_overview.remove(source) (removes from the local review list).",
+          "gates": [],
+          "destructive": true
+        },
+        {
+          "id": "web-sources-confirm",
+          "type": "button",
+          "label": "Use selected sources ({count})",
+          "key": "web-sources-confirm",
+          "line": 326,
+          "action": "dismiss",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_confirm(): Navigator.pop<List<WebSourceSelection>>(_overview.reviewedSelection()) back to the chat composer. Disabled when selectedCount == 0.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "model-picker-sheet",
+      "title": "Choose a model",
+      "kind": "sheet",
+      "file": "lib/ui/widgets/pickers.dart",
+      "widget": "ModelCatalogView",
+      "presentedBy": [
+        "showModelPicker"
+      ],
+      "line": 71,
+      "purpose": "The one model sheet (slice-P3.3): every door opens it through showModelPicker (composer model chip, '/model', a chat error's Choose model, Settings \u203a Model and search; the catalog screen is gone). Settings opens it for new conversations (classic scope, promoted to newSessions on a server that owns selection); the chat opens it for this conversation (session scope, subtitle 'Applies to this conversation's next turns.'). Body: notices, a 'Reload providers' row when signed-in providers are not loaded, search with its filter menu, All/Favorites/Recent, the models (the chosen one checked, its details under it). Pinned footer: 'Thinking: <level>' and 'Agent: <agent>' chips that open KitMenus; the apply action under them. No dialog opens over the sheet. On open it calls controller.refreshCatalog().",
+      "reachedFrom": [
+        {
+          "page": "?",
+          "element": null,
+          "widget": "HomeScreen PopupMenuButton item \"model\"",
+          "file": "lib/ui/screens/home_screen.dart",
+          "line": 195
+        },
+        {
+          "page": "?",
+          "element": null,
+          "widget": "_chooseModel",
+          "file": "lib/ui/screens/tools_screen.dart",
+          "line": 110
+        },
+        {
+          "page": "?",
+          "element": null,
+          "widget": "_executeMobileCommand",
+          "file": "lib/ui/screens/chat_screen.dart",
+          "line": 5206
+        },
+        {
+          "page": "?",
+          "element": null,
+          "widget": "_ChatScreenState.build",
+          "file": "lib/ui/screens/chat_screen.dart",
+          "line": 6548
+        },
+        {
+          "page": "?",
+          "element": null,
+          "widget": "_ChatScreenState.build",
+          "file": "lib/ui/screens/chat_screen.dart",
+          "line": 6833
+        },
+        {
+          "page": "?",
+          "element": null,
+          "widget": "_ChatScreenState.build",
+          "file": "lib/ui/screens/chat_screen.dart",
+          "line": 7295
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "model-picker-sheet-search",
+          "type": "text-field",
+          "label": "Search models",
+          "key": "model-picker-search",
+          "line": 356,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Sets _query; filters by model name/id/provider id/provider name.",
+          "gates": [
+            "catalog.models.isNotEmpty"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "model-picker-sheet-search-clear",
+          "type": "icon-button",
+          "label": "Clear model search",
+          "key": null,
+          "line": 367,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Clears _search and _query.",
+          "gates": [
+            "_query.isNotEmpty"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "model-picker-sheet-collection-tabs",
+          "type": "tab",
+          "label": "All models | Favorites | Recent",
+          "key": "model-collection-<section.name>",
+          "line": 386,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Sets _collection (all / controller.modelLibrary.favorites / .recent).",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "model-picker-sheet-catalog-retry",
+          "type": "button",
+          "label": "Try again",
+          "key": null,
+          "line": 420,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "controller.refreshCatalog().",
+          "gates": [
+            "controller.catalog == null && controller.catalogError != null"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "model-picker-sheet-reload-providers",
+          "type": "list-tile",
+          "label": "Reload providers",
+          "key": "picker-reload-providers",
+          "line": 566,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "A row (not a notice or dialog): says which signed-in providers the server has not loaded, in words; tap -> controller.reloadProviderRuntime(). Disabled with 'Loading model catalog' while controller.catalogLoading.",
+          "gates": [
+            "controller.unloadedProviderIDs.isNotEmpty"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "model-picker-sheet-filters-toggle",
+          "type": "button",
+          "label": "Filters / Filtered (tooltip Filter models / Edit model filters)",
+          "key": "model-picker-filters",
+          "line": 590,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Toggles _showFilters. Rendered as IconButton when AppTheme.stackedActions(context), else TextButton.icon (same key).",
+          "gates": [
+            "catalog.models.isNotEmpty"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "model-picker-sheet-refresh",
+          "type": "icon-button",
+          "label": "Refresh models",
+          "key": "model-picker-refresh",
+          "line": 615,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "controller.refreshCatalog(). Disabled while catalogLoading.",
+          "gates": [
+            "catalog.models.isNotEmpty"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "model-picker-sheet-provider-filter",
+          "type": "dropdown",
+          "label": "Provider",
+          "key": "model-picker-provider",
+          "line": 810,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Sets _provider filter (\"*\" = All providers).",
+          "gates": [
+            "_showFilters"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "model-picker-sheet-intent-chips",
+          "type": "chip",
+          "label": "Any capability | Fast modes | Reasoning | Largest context",
+          "key": null,
+          "line": 61,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Sets _intent filter/sort.",
+          "gates": [
+            "_showFilters"
+          ],
+          "destructive": false,
+          "file": "lib/ui/widgets/pickers_catalog_models.dart"
+        },
+        {
+          "id": "model-picker-sheet-clear-filters",
+          "type": "button",
+          "label": "Clear filters / Browse all models",
+          "key": null,
+          "line": 692,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Resets query, provider, intent, collection and hides filters.",
+          "gates": [
+            "filtered model list is empty"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "model-picker-sheet-model-row",
+          "type": "list-tile",
+          "label": "<model name>",
+          "key": "model-option-<providerID>-<modelID>",
+          "line": 338,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_draft(reference): stages _draftModel (variant reset unless it is the current model); nothing saved until the apply button. Disabled when !model.enabled.",
+          "gates": [],
+          "destructive": false,
+          "file": "lib/ui/widgets/pickers_catalog_models.dart"
+        },
+        {
+          "id": "model-picker-sheet-model-favorite",
+          "type": "icon-button",
+          "label": "Favorite {model} / Remove {model} from favorites",
+          "key": null,
+          "line": 927,
+          "action": "toggle-setting",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_toggleFavorite -> controller.toggleModelFavorite(model) (persisted ModelLibrary favorites); error \"Could not save favorites. Try again.\".",
+          "gates": [
+            "enabled only when model.enabled"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "model-picker-sheet-apply",
+          "type": "button",
+          "label": "Use <model> \u00b7 <agent> | Use for this conversation | Use for new conversations",
+          "key": "model-picker-apply",
+          "line": 175,
+          "action": "toggle-setting",
+          "target": null,
+          "targetWidget": null,
+          "effect": "_applyDraft(): session scope -> controller.selectModelForSession(sessionID, model, variant:) then controller.selectAgentForSession(sessionID, agent); otherwise controller.selectModel(model, variant:) then controller.selectAgent(agent) (profile defaults). Verifies the selection stuck, then onApplied (Navigator.maybePop). Errors: \"Could not confirm the model choice. Check your selection and try again.\" / \"Model saved. Agent choice was not confirmed. Try again.\" / \"This choice is no longer available. Refresh models and try again.\".",
+          "gates": [
+            "pinned in the sheet's action block, under the footer",
+            "disabled with 'Choose a model first.' while no enabled model is drafted; disabled with the locked reason while saving or after the scope changed",
+            "label by applyScope: classic / session / newSessions (classic is promoted to newSessions when controller.serverOwnsSessionSelection)"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "model-picker-sheet-thinking",
+          "type": "chip",
+          "label": "Thinking: <level>",
+          "key": "model-picker-thinking",
+          "line": null,
+          "action": "other",
+          "target": null,
+          "targetWidget": "showKitMenu",
+          "effect": "Pinned footer chip; opens a KitMenu of Default and the drafted model's levels (checked = the drafted level); choosing one stages it until the apply action.",
+          "gates": [
+            "a model is drafted and has at least one enabled variant"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "model-picker-sheet-agent",
+          "type": "chip",
+          "label": "Agent: <agent>",
+          "key": "model-picker-agent",
+          "line": null,
+          "action": "other",
+          "target": null,
+          "targetWidget": "showKitMenu",
+          "effect": "Pinned footer chip; opens a KitMenu of the primary, unhidden agents, each with a line saying what it does (Build: edits files and runs commands; Plan: reads and plans). Staged until the apply action. showModelPicker(focusAgent: true) opens this menu once the catalog has agents.",
+          "gates": [
+            "the catalog has a primary agent that is not hidden"
+          ],
+          "destructive": false
+        }
+      ],
+      "embeddedAlsoIn": [
+        {
+          "widget": "CatalogScreen",
+          "file": "lib/ui/screens/library/catalog_screen.dart",
+          "line": 108,
+          "note": "ModelCatalogView(controller, showHeader: false): same elements except the close button; apply does not pop (onApplied null -> _syncDraft)."
+        }
+      ]
+    },
+    {
+      "id": "server-capabilities",
+      "title": "Available on this server",
+      "kind": "screen",
+      "file": "lib/ui/screens/server_capabilities_screen.dart",
+      "widget": "ServerCapabilitiesScreen",
+      "presentedBy": [],
+      "line": 239,
+      "purpose": "Read-only explanation for every row rule 7 hides: lists, for the connected server and this device, what is 'Available here', 'Not available on this server' and (only when something is) 'Not available on this device', from ServerCapabilities, platformCapabilities and supportsUsageStatistics. No interactive elements besides the app bar back button.",
+      "reachedFrom": [
+        {
+          "page": "settings",
+          "element": "settings-server-capabilities"
+        }
+      ],
+      "gates": [
+        "controller.isConnected (hub row and search entry gate)"
+      ],
+      "elements": []
+    },
+    {
+      "id": "app-diagnostics-kept",
+      "title": "App diagnostics",
+      "kind": "screen",
+      "file": "lib/ui/screens/app_diagnostics_kept_screen.dart",
+      "widget": "AppDiagnosticsKeptScreen",
+      "presentedBy": [],
+      "line": 36,
+      "purpose": "Everything this phone kept, one tap under Report a problem's Details: the kept errors (with Clear), saved crash reports, recent app exits and the Performance timings.",
+      "reachedFrom": [
+        {
+          "page": "app-diagnostics",
+          "element": "app-diagnostics-kept"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "app-diagnostics-kept-clear",
+          "type": "button",
+          "label": "Clear",
+          "key": "clear-app-diagnostics",
+          "file": "lib/ui/screens/app_diagnostics_kept_screen.dart",
+          "line": 243,
+          "action": "open-dialog",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Asks \"Clear N errors?\" in place, then empties this run's list and the saved report.",
+          "gates": [],
+          "destructive": true
+        },
+        {
+          "id": "app-diagnostics-kept-entry",
+          "type": "list-tile",
+          "label": "{error in plain words}",
+          "key": "diagnostic-entry-{id}",
+          "file": "lib/ui/screens/app_diagnostics_kept_screen.dart",
+          "line": 252,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Opens the entry's Details with Copy all (masked).",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "settings-group",
+      "title": "{Connections | AI | Chat | This app | Help}",
+      "kind": "screen",
+      "file": "lib/ui/screens/settings/settings_group_page.dart",
+      "widget": "SettingsGroupScreen",
+      "presentedBy": [],
+      "line": 70,
+      "purpose": "One of the Settings hub's five words: the rows that group holds (settingsGroupRowIds), each opening its own page; a row the server hides says why.",
+      "reachedFrom": [
+        {
+          "page": "settings",
+          "element": "settings-group-door"
+        }
+      ],
+      "gates": [
+        "a group with no row left has no door on the hub"
+      ],
+      "elements": [
+        {
+          "id": "settings-group-row",
+          "type": "list-tile",
+          "label": "{row title}",
+          "key": "{row id}",
+          "file": "lib/ui/screens/settings/settings_group_page.dart",
+          "line": 391,
+          "action": "navigate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Opens the row's page (the hub's index entry).",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "settings-group-unavailable-why",
+          "type": "link",
+          "label": "Why?",
+          "key": "settings-unavailable-why",
+          "file": "lib/ui/screens/settings/settings_group_page.dart",
+          "line": 354,
+          "action": "other",
+          "target": null,
+          "targetWidget": null,
+          "effect": "Says which rows the connected server hides.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "tips-page",
+      "title": "Tips",
+      "kind": "screen",
+      "file": "lib/ui/screens/settings/tips_screen.dart",
+      "widget": "TipsScreen",
+      "presentedBy": [],
+      "line": 17,
+      "purpose": "Help \u203a Tips (teaching system, docs/ux-system/teaching.md): every registered tip and mini tutorial with Show me (a tip replays in place on its row; a tutorial opens its screen and runs there), and Show tips again.",
+      "reachedFrom": [
+        {
+          "page": "settings",
+          "element": "settings-tips"
+        }
+      ],
+      "gates": [],
+      "elements": [
+        {
+          "id": "tips-show-me",
+          "type": "button",
+          "label": "Show me",
+          "key": "tips-show-me-<id>",
+          "line": 52,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "A tip: controller.tips.replay(id) shows its KitTip on the row, counting nothing. A tutorial: replayTour opens its screen (Appearance) and runs KitTour there.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "tips-show-again",
+          "type": "list-tile",
+          "label": "Show tips again",
+          "key": "tips-show-again",
+          "line": 120,
+          "action": "mutate",
+          "target": null,
+          "targetWidget": null,
+          "effect": "controller.nudges.reset() and controller.tips.reset(); the row then says so.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    }
+  ],
+  "notPages": [
+    {
+      "file": "lib/ui/screens/send_problem_report.dart",
+      "reason": "A sheet opened from Settings > Help (openSendProblemReport), not a page: it shows the redacted report and its Send button; no separate surface in the page map."
+    },
+    {
+      "file": "lib/feedback/bug_report.dart",
+      "reason": "No surface: openBugReport() builds a prefilled GitHub issue URL and launches it externally (clipboard fallback + snackbar). Referenced as targetWidget \"openBugReport\" by more-report-bug-tile, about-report-bug and the about tab alpha buttons; also called from lib/ui/widgets/product_states.dart:250."
+    },
+    {
+      "file": "lib/ui/screens/library_screen.dart",
+      "reason": "No surface since UX phase 2: the More tab (LibraryScreen) merged into the Settings hub. The file only hosts the library part files (catalog, integrations, commands, skills, references) and defaultModelLabel()."
+    },
+    {
+      "file": "lib/ui/screens/perf_trace_section.dart",
+      "reason": "PerfTraceSection is the 'Performance' block of App diagnostics (embedded via lib/ui/screens/app_diagnostics_screen.dart:252, host page app-diagnostics), not a surface of its own; its Copy report and Clear buttons are recorded on app-diagnostics with `file` set here."
+    },
+    {
+      "file": "lib/ui/screens/usage_refresh_slot.dart",
+      "reason": "UsageRefreshSlot is a ChangeNotifier holding refresh callbacks for the Usage page, with no visual surface or gestures."
+    },
+    {
+      "file": "lib/ui/screens/automation_settings_screen.dart",
+      "reason": "Helpers and sections of merged pages; the standalone page was retired (Notifications and background; Settings > This server)."
+    },
+    {
+      "file": "lib/ui/screens/keep_running_screen.dart",
+      "reason": "Helpers and sections of merged pages; the standalone page was retired (Notifications and background; Settings > This server)."
+    },
+    {
+      "file": "lib/ui/screens/settings/plugins_screen.dart",
+      "reason": "Helpers and sections of merged pages; the standalone page was retired (Notifications and background; Settings > This server)."
+    },
+    {
+      "file": "lib/ui/screens/settings/server_plugins_section.dart",
+      "reason": "ServerPluginsSection is the 'Plugins on this server' section of the This server page (server-page); its elements keep their plugins-* ids on that page's host."
+    },
+    {
+      "file": "lib/ui/screens/crash_reports_section.dart",
+      "reason": "CrashReportsSection is the 'Crash reports' opt-in block of App diagnostics (host page app-diagnostics), not a surface of its own; its switch, Share and Delete actions belong to that page."
+    },
+    {
+      "file": "lib/ui/screens/crash_report_share.dart",
+      "reason": "Preview sheet opened from the Crash reports block of App diagnostics showing exactly what Share sends; part of the app-diagnostics page flow, no route of its own."
+    },
+    {
+      "file": "lib/ui/screens/exit_history_section.dart",
+      "reason": "ExitHistorySection is the 'Recent app exits' block of App diagnostics (host page app-diagnostics), not a surface of its own."
+    },
+    {
+      "file": "lib/ui/screens/recent_error_words.dart",
+      "reason": "Pure helpers that turn recorded error categories into plain words for App diagnostics; no visual surface or gestures."
+    }
+  ],
+  "notes": [
+    "pickers.dart contains a single picker, showModelPicker (pickers.dart:34) / ModelCatalogView; there are no other show* pickers in the file. The agent picker and variant selector are inline parts of it.",
+    "ModelCatalogView is also embedded by CatalogScreen (lib/ui/screens/library/catalog_screen.dart:108, another area); elements are recorded once on model-picker-sheet with embeddedAlsoIn rather than duplicated as an embedded-* overlay.",
+    "ServerPageScreen (lib/ui/screens/settings/server_page.dart, part of settings_screen.dart) is not in this area's assignment; only the inbound edge settings-category-server is recorded.",
+    "Targets defined elsewhere and resolved by naming rule only: termux-setup, catalog, integrations (two tiles with different IntegrationsMode), capabilities, terminal (TerminalPage), session-import, shortcuts-help-dialog (showShortcutsHelp), server-settings, usage, provider-quota, voice-notices (showVoiceNotices -> VoiceNoticesPage), connection-help, team-host-sheet, team-host-guide-sheet, team-turn-off-sheet, run-command-dialog.",
+    "plugins_screen.dart:466: after showRunCommandDialog returns a session id the screen does Navigator.pushNamed('/chat/$sessionID'); recorded in the effect of plugins-review-command.",
+    "GuideScreen Cmd copy buttons share one definition (guide_screen.dart:335); three elements are recorded, one per instantiated command (lines 49, 119, 148).",
+    "web_sources_screen.dart:76 has a hard-coded English error string (\"Enter an HTTP or HTTPS URL without credentials.\"), not from l10n.",
+    "bug_report.dart:114 snackbar text is hard-coded English.",
+    "UX phase 2: LibraryScreen (More) and the old SettingsScreen are one page, \"settings\" (kind tab; also pushed over other screens by Ctrl/Cmd+,). CodingSettingsScreen, DiagnosticsSettingsScreen and AboutSettingsScreen no longer exist; their rows are hub rows. lib/ui/screens/library_screen.dart now only hosts the library part files.",
+    "UX phase 2: one Plugins page, \"plugins-settings\". The former PluginsScreen is ServerPluginsSection (lib/ui/screens/settings/server_plugins_section.dart), embedded as the \"On the server\" section; its elements keep their plugins-* ids.",
+    "The Default shell hub row stays visible but disabled (GatedRowTile gated-shell-settings) when capabilities.shellSettings is false, per the OpenCode 2 port rule \u00a77 row 22; every other hub row the server cannot serve is absent."
+  ]
+}

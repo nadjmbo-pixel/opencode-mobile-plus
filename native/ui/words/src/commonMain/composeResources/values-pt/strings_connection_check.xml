@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated with native/tools/strings/translate; English is the source. -->
+<resources>
+    <string name="connectionCheckAction">Verificar conexão</string>
+    <string name="connectionCheckTitle">Verificação da conexão</string>
+    <string name="connectionCheckAgain">Atualizar</string>
+    <string name="connectionCheckAddress">Endereço</string>
+    <string name="connectionCheckSignIn">Login</string>
+    <string name="connectionCheckVersion">Versão do servidor</string>
+    <string name="connectionCheckLive">Atualizações ao vivo</string>
+    <string name="connectionCheckSpeed">Tempo de resposta</string>
+    <string name="connectionCheckWaiting">Aguardando</string>
+    <string name="connectionCheckRunning">Verificando…</string>
+    <string name="connectionCheckPassed">Aprovado</string>
+    <string name="connectionCheckVersionValue">Versão %1$s</string>
+    <string name="connectionCheckMillis">%1$s ms</string>
+    <string name="connectionCheckUnreachable">Não foi possível acessar o servidor. Confira o endereço e se o servidor está em execução.</string>
+    <string name="connectionCheckNotServer">Este endereço não respondeu como um servidor compatível. Confira o endereço.</string>
+    <string name="connectionCheckNeedsPassword">Digite novamente a senha ou o token do servidor salvo e tente de novo.</string>
+    <string name="connectionCheckPasswordRejected">O servidor recusou o login salvo. Atualize a senha ou o token.</string>
+    <string name="connectionCheckUnsupported">Esta versão do servidor não é compatível. Atualize o servidor.</string>
+    <string name="connectionCheckNotReady">O servidor respondeu, mas ainda não está pronto. Aguarde um instante e verifique de novo.</string>
+    <string name="connectionCheckStreamUnchecked">Conecte este servidor para verificar as atualizações ao vivo.</string>
+    <string name="connectionCheckStreamConnecting">A conexão ao vivo ainda está sendo restabelecida. Verifique de novo em instantes.</string>
+    <string name="connectionCheckStreamDown">A conexão ao vivo caiu. Reconecte este servidor.</string>
+    <string name="connectionCheckSlow">%1$s ms — o servidor está respondendo devagar. Verifique a rede ou a carga do servidor.</string>
+    <string name="connectionCheckSkipped">Não verificado porque uma etapa anterior precisa de atenção.</string>
+    <string name="connectionCheckTrust">Revise a confiança na conexão deste servidor antes de verificar de novo.</string>
+    <string name="connectionCheckChanged">O servidor salvo mudou. Feche esta verificação e abra-a de novo.</string>
+    <string name="connectionCheckOffline">Este celular está sem conexão de rede. Ative o Wi-Fi ou os dados móveis e verifique novamente.</string>
+    <string name="connectionCheckNameNotFound">O nome do servidor não foi encontrado. Confira a ortografia do endereço.</string>
+    <string name="connectionCheckTailnetName">O nome do Tailscale não foi encontrado. Verifique se o Tailscale está conectado neste celular e verifique novamente.</string>
+    <string name="connectionCheckRefused">O computador respondeu, mas nada aceitou a conexão. Inicie o servidor e confira a porta.</string>
+    <string name="connectionCheckNoRoute">Este celular não consegue alcançar esse endereço. Verifique se os dois dispositivos estão na mesma rede.</string>
+    <string name="connectionCheckTailnetUnreachable">Não foi possível alcançar este endereço do Tailscale. Verifique se o Tailscale está conectado neste celular e no computador do servidor, e se o servidor está em execução.</string>
+    <string name="connectionCheckTimedOut">O servidor não respondeu a tempo. Verifique se o computador está ligado e online.</string>
+    <string name="connectionCheckReset">A conexão foi interrompida antes de o servidor responder. Verifique novamente.</string>
+    <string name="connectionCheckCertChanged">O certificado de segurança do servidor não é o que foi confiado antes. Edite este servidor e revise-o.</string>
+    <string name="connectionCheckCertExpired">O certificado de segurança do servidor está fora do prazo de validade. Renove-o ou confira a data deste celular.</string>
+    <string name="connectionCheckCertUntrusted">Este celular não confia no certificado de segurança do servidor. Edite este servidor para revisá-lo.</string>
+    <string name="connectionCheckHostNotAllowed">O servidor não permite este nome de endereço. Adicione-o aos hosts permitidos do servidor.</string>
+    <string name="connectionCheckForbidden">O servidor recusou esta conta. Confira qual senha ou token está salvo.</string>
+    <string name="serverDetailsConnection">Conexão</string>
+    <string name="serverDetailsNotChecked">Ainda não verificado</string>
+    <string name="serverDetailsHealthy">Acessível</string>
+    <string name="serverDetailsLastChecked">Última verificação</string>
+</resources>

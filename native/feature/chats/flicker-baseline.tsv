@@ -1,0 +1,69 @@
+# Flicker findings that were there when feature/chats moved onto kitUiTest (report run, 2026-11-21). One line per
+# <Class.test> <RULE> <words> <family>. Only shrinks: a line goes with its fix, in the fix's commit. Empty at the cut.
+# Family #1 is unverified: it may be the harness (the first frame is drawn before the box's room is measured); the device read on 10114/10116 found F1b held.
+AgentUpdateChainTest.B-UPD-002 Not now leaves a Review action on Home across a restart	ABA	#kit-sheet-scrim	19
+AgentUpdateChainTest.B-UPD-002 Not now leaves a Review action on Home across a restart	ABA	Connect a computer	17
+AgentUpdateChainTest.B-UPD-002 Not now leaves a Review action on Home across a restart	BLINK	Connect a computer	17
+AgentUpdateChainTest.B-UPD-002 Not now leaves a Review action on Home across a restart	JUMP	#kit-screen-header	13
+AgentUpdateChainTest.B-UPD-005 the update button explains low space and enables when the reading fits	JUMP	Not now	17
+AllConversationsScreenTest.B12 paging control yields to loading and returns after the read	ABA	Load more conversations	13
+AllConversationsScreenTest.B12 paging control yields to loading and returns after the read	BLINK	Load more conversations	13
+AllConversationsScreenTest.SCREENS-NAV-34 reaching the end keeps asking for older pages as each one arrives without a match	ABA	Load more conversations	13
+AllConversationsScreenTest.SCREENS-NAV-34 reaching the end keeps asking for older pages as each one arrives without a match	BLINK	Refresh	13
+ChatsScreenTest.NEW-BLOCKED a computer that does not answer is one card that says nothing was started, with Try again	FIRST	No conversations yet	13
+ChatsScreenTest.NEW-BLOCKED a computer that does not answer is one card that says nothing was started, with Try again	JUMP	No conversations yet	13
+ChatsScreenTest.NEW-BLOCKED a server that is only still opening gets the small notice	FIRST	No conversations yet	13
+ChatsScreenTest.NEW-BLOCKED a server that is only still opening gets the small notice	JUMP	No conversations yet	13
+ChatsScreenTest.NEW-BLOCKED the phone's own server turned off is one card with Start, not two	FIRST	No conversations yet	13
+ChatsScreenTest.NEW-BLOCKED the phone's own server turned off is one card with Start, not two	JUMP	No conversations yet	13
+ChatsScreenTest.PARITY-B-217 the home list reads itself again on a pull, and not while its server still opens	JUMP	#kit-filter-chips	10
+ChatsScreenTest.SCREENS-NAV-27 Search, Running, the needs-you line and the project chip reach their intents	BLINK	Search	10
+EdgeDockUndoRoomTest.B-DOCK-UNDO-07 the host reports the Undo bar's height while an offer stands and 0 after	ABA	Gamma	18
+EdgeDockUndoRoomTest.B-DOCK-UNDO-07 the host reports the Undo bar's height while an offer stands and 0 after	JUMP	Beta	18
+EdgeDockUndoTapTest.B-DOCK-UNDO-01 in a conversation Undo on the bar runs Undo, not the reply's More under it	ABA	Gamma	18
+EdgeDockUndoTapTest.B-DOCK-UNDO-01 in a conversation Undo on the bar runs Undo, not the reply's More under it	FIRST	A	18
+EdgeDockUndoTapTest.B-DOCK-UNDO-01 in a conversation Undo on the bar runs Undo, not the reply's More under it	JUMP	Alpha	18
+EdgeDockUndoTapTest.B-DOCK-UNDO-01 in a conversation Undo on the bar runs Undo, not the reply's More under it	JUMP	Beta	18
+EdgeDockUndoTapTest.B-DOCK-UNDO-03 the same under Glass with full motion, as on the phone	ABA	Gamma	18
+EdgeDockUndoTapTest.B-DOCK-UNDO-03 the same under Glass with full motion, as on the phone	FIRST	A	18
+EdgeDockUndoTapTest.B-DOCK-UNDO-03 the same under Glass with full motion, as on the phone	JUMP	New conversation	13
+EdgeDockUndoTimingTest.B-DOCK-UNDO-T1 removed from its long-press card, Undo tapped in the bar's first frame brings the ring back	ABA	Gamma	18
+EdgeDockUndoTimingTest.B-DOCK-UNDO-T1 removed from its long-press card, Undo tapped in the bar's first frame brings the ring back	DOUBLE	Beta	18
+EdgeDockUndoTimingTest.B-DOCK-UNDO-T1 removed from its long-press card, Undo tapped in the bar's first frame brings the ring back	FIRST	A	18
+EdgeDockUndoTimingTest.B-DOCK-UNDO-T1 removed from its long-press card, Undo tapped in the bar's first frame brings the ring back	JUMP	New conversation	13
+EdgeDockUndoTimingTest.B-DOCK-UNDO-T1 removed from its long-press card, Undo tapped in the bar's first frame brings the ring back	JUMP	Open Alpha	18
+EdgeDockUndoTimingTest.B-DOCK-UNDO-T2 where the dock's foot lies under Undo a tap there never starts a new conversation too	ABA	#kit-undo	19
+EdgeDockUndoTimingTest.B-DOCK-UNDO-T2 where the dock's foot lies under Undo a tap there never starts a new conversation too	ABA	New conversation	13
+EdgeDockUndoTimingTest.B-DOCK-UNDO-T2 where the dock's foot lies under Undo a tap there never starts a new conversation too	FIRST	A	18
+EdgeDockUndoTimingTest.B-DOCK-UNDO-T2 where the dock's foot lies under Undo a tap there never starts a new conversation too	JUMP	New conversation	13
+FloatingHomeTest.B-HOME-FLOAT-001 under the lens the title and the chips float with no pane, and the list rests where it did	FIRST	#kit-screen-header	13
+FloatingHomeTest.B-HOME-FLOAT-001 under the lens the title and the chips float with no pane, and the list rests where it did	JUMP	#kit-screen-header	13
+HomeBackExitScreenTest.E05-S21 after the window the hint folds away and back starts over	ABA	#kit-screen-status	13
+HomeBackExitScreenTest.E05-S21 after the window the hint folds away and back starts over	JUMP	#kit-screen-header	13
+HomeBackExitScreenTest.E05-S21 first back on the list shows the hint and a second inside 2 s leaves	JUMP	#kit-screen-header	13
+HomeColdStartTapTest.COLD-TAP-010 a tap on plus at any frame of the first second opens New conversation exactly once	ABA	#kit-screen	19
+HomeColdStartTapTest.COLD-TAP-010 a tap on plus at any frame of the first second opens New conversation exactly once	JUMP	#kit-row-panel	13
+HomeColdStartTapTest.COLD-TAP-011 a tap kept while the server opens says New conversation is on its way until it opens	BLINK	#kit-notice	15
+HomeColdStartTapTest.COLD-TAP-011 a tap kept while the server opens says New conversation is on its way until it opens	JUMP	#kit-row-panel	13
+HomeColdStartTapTest.COLD-TAP-012 a tap on plus at any frame from 1 s to 2 s opens New conversation exactly once	ABA	#kit-screen	19
+HomeColdStartTapTest.COLD-TAP-012 a tap on plus at any frame from 1 s to 2 s opens New conversation exactly once	JUMP	#kit-row-panel	13
+HomeColdStartTapTest.COLD-TAP-013 a tap on plus at any frame from 2 s to 3 s, across the server's answer, opens New conversation exactly once	ABA	#kit-screen	19
+HomeColdStartTapTest.COLD-TAP-013 a tap on plus at any frame from 2 s to 3 s, across the server's answer, opens New conversation exactly once	ABA	This phone, Connecting, Switch server	14
+HomeColdStartTapTest.COLD-TAP-013 a tap on plus at any frame from 2 s to 3 s, across the server's answer, opens New conversation exactly once	BLINK	#kit-notice	15
+HomeColdStartTapTest.COLD-TAP-013 a tap on plus at any frame from 2 s to 3 s, across the server's answer, opens New conversation exactly once	JUMP	#kit-row-panel	13
+HomeEmptyActionTest.the empty home keeps New conversation on screen under a tall notice	FIRST	No conversations yet	13
+HomeEmptyActionTest.the empty home keeps New conversation on screen under a tall notice	JUMP	No conversations yet	13
+HomeGettingReadyTest.B-HOME-227 a source that did not start is said once in a notice with Try again, never on the rows	JUMP	#kit-row-panel	13
+HomeGettingReadyTest.HOME-READY-003 guard - an agent update puts no word or ring on the rows, and a failed source shows times	JUMP	#kit-row-panel	13
+HomeJankScreenTest.JANK-HOME-5 the filter chips stay put when the connection arrives beside them	JUMP	#kit-filter-chips	10
+NewConversationFastTypingTest.A1-TYPE-003 sixty letters typed fast while the page gets ready reach the New conversation field in order	JUMP	Where it runs: kept · This phone. Opens the project and conn	16
+NewConversationFillTest.one starter fills the box, a second replaces it and the clear after Start empties it	ABA	Ways to start	16
+NewConversationFillTest.one starter fills the box, a second replaces it and the clear after Start empties it	ABA	What would you like to build?	16
+NewConversationNoticeKeyboardTest.a blocking notice hands its main action to the bottom block at 400 dp, keyboard up	FIRST	#chats-new-field	16
+NewConversationNoticeKeyboardTest.a blocking notice hands its main action to the bottom block at 460 dp, keyboard up	FIRST	#chats-new-field	16
+NewConversationNoticeWholeTest.I147-NOTICE a blocking notice shares the page's scroll with the box, so the notice is not squeezed	FIRST	Ways to start	16
+NewConversationProjectTest.B07 project picker starts from the loaded project and preserves current typing	ABA	Close	19
+NewConversationProjectTest.B07 project picker starts from the loaded project and preserves current typing	JUMP	#kit-sheet	19
+NewConversationTapAuditTest.every control on the New conversation page answers its first tap in every state	FIRST	#kit-sheet	19
+NewConversationTapAuditTest.every control on the New conversation page answers its first tap in every state	JUMP	#kit-sheet	19
+OwnStopHomeRenders.renders of Home after the person's own stop	ABA	#kit-chip-chevron	10

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated with native/tools/strings/translate; English is the source. -->
+<resources>
+    <string name="stateDemoTryOffline">Experimentar sem conexão</string>
+    <string name="stateDemoTitle">Demonstração offline</string>
+    <string name="stateDemoDisclosure">Demonstração simulada. Nenhum servidor, arquivo ou configuração salva é alterado. Ao sair, a demonstração é esquecida.</string>
+    <string name="stateDemoPrompt">Deixe a mensagem de boas-vindas mais amigável.</string>
+    <string name="stateDemoReply">Vou trocar a saudação em welcome.txt de “%1$s” para “%2$s”.</string>
+    <string name="stateDemoAllowed">Pronto. O welcome.txt agora diz “%1$s”.</string>
+    <string name="stateDemoDenied">Certo, deixei o welcome.txt como estava.</string>
+    <string name="stateDemoBefore">Olá</string>
+    <string name="stateDemoAfter">Seja bem-vindo!</string>
+    <string name="stateDemoMore">A demonstração termina aqui. Conecte um servidor para trabalhar nos seus próprios projetos.</string>
+    <string name="stateDemoModel">Modelo de exemplo</string>
+    <string name="stateDemoReset">Reiniciar demonstração</string>
+    <string name="stateDemoLeave">Sair da demonstração</string>
+    <string name="stateDemoOwn">Esta demonstração não pode responder às suas próprias perguntas. Ela mostra apenas um exemplo: envie “%1$s” para vê-lo. Para fazer suas próprias perguntas, saia da demonstração e configure o aplicativo de verdade.</string>
+</resources>

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "sourceSha256": "8cfad3642cae10d94569de5a68cffe2263c976eb2cd8adc74fea7685c6ea327d",
+  "sourceRevision": "7fd89bbecbea113ed6007601b640106fff890a1c",
+  "sourceDirty": false,
+  "rustcVersion": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+  "ndkVersion": "28.2.13676358",
+  "abis": {
+    "arm64-v8a": {
+      "target": "aarch64-linux-android",
+      "api": 26,
+      "sha256": {
+        "libaiteam_engine.so": "9b49a78b5a82e9219976e7ecb7841f9735298a95955db037684c8e19a2e9227c",
+        "libaiteam_sandbox.so": "6fff880291c5f062aeccf4b17e6a9800bf6076a9b7c6f8a385e3ec48646b9911",
+        "libaiteam_boundary_probe.so": "be6b6e074c858ae32557e6011d16c0f279a55bc25c5f65a4fd536ff2cd8a8e07"
+      }
+    },
+    "x86_64": {
+      "target": "x86_64-linux-android",
+      "api": 26,
+      "sha256": {
+        "libaiteam_engine.so": "14875e7e57a5a5a2cc351101e3eca4689d319d16b36da2422b7e62bdd8b7dfec",
+        "libaiteam_sandbox.so": "ff4a5b600fa2045b58ca9c8ff891d825bc3c04c79decc221834b0e9851e02464",
+        "libaiteam_boundary_probe.so": "80812d0f3745997e2863d0f6b79976ed62231e84fd8a214c30089a45b50b88a5"
+      }
+    }
+  }
+}

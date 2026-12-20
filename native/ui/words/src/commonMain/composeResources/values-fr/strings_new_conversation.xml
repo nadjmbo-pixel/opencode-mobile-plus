@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated with native/tools/strings/translate; English is the source. -->
+<resources>
+    <string name="p12NewDefaultModel">Modèle par défaut</string>
+    <string name="p12NewDefaultAgent">Agent par défaut</string>
+    <string name="p12NewAgent">Agent</string>
+    <string name="p12NewFolder">Dossier du projet</string>
+    <string name="p12NewUseFolder">Utiliser ce dossier</string>
+    <string name="p12NewDraftFailed">Votre message n’a pas pu être enregistré sur ce téléphone. Gardez cette page ouverte et réessayez.</string>
+    <string name="p12NewCreationUnconfirmed">Le serveur n’a pas confirmé si la conversation a été créée. Consultez Conversations avant d’en démarrer une autre. Votre message reste enregistré ici.</string>
+    <string name="p12NewBoundProject">Cette connexion utilise son dossier de projet enregistré. Ajoutez une connexion pour un autre dossier.</string>
+    <string name="p12NewDeliveryUnconfirmed">Le serveur n’a pas confirmé ce message. Ouvrez la conversation créée pour le vérifier avant d’en démarrer une autre. Votre texte reste enregistré ici.</string>
+    <string name="p12NewOpenCreated">Ouvrir la conversation créée</string>
+    <string name="chatsNewFolderMissing">Le dossier de ce projet n’est plus sur le serveur. Recréez-le en tant que projet vide, ou choisissez un autre projet.</string>
+    <string name="chatsNewFolderRemake">Recréer le dossier</string>
+    <string name="chatsNewFolderChooseAnother">Choisir un autre projet</string>
+    <string name="chatSendFolderMissing">Le dossier de ce projet n’est plus sur le serveur, donc le message n’a pas été envoyé. Démarrez une nouvelle conversation pour recréer le dossier ou choisissez un autre projet.</string>
+    <string name="chatsNewPhoneFolderAccess">Les agents ne peuvent pas ouvrir les dossiers du stockage de ce téléphone tant que vous n’avez pas autorisé cette application à accéder à tous les fichiers.</string>
+    <string name="chatsNewPhoneFolderAllow">Autoriser l’accès au stockage du téléphone</string>
+    <string name="chatsNewPhoneFolderRestartServer">L’OpenCode de ce téléphone a démarré avant que vous choisissiez ce dossier, il ne le voit donc pas encore. Redémarrez-le pour travailler ici.</string>
+    <string name="chatsNewPhoneFolderRestartServerAction">Redémarrer l’OpenCode de ce téléphone</string>
+    <string name="chatsNewPhoneFolderRestartAgents">Les agents du téléphone ont démarré avant que vous choisissiez ce dossier, %1$s ne le voit donc pas encore. Redémarrez-les pour travailler ici.</string>
+    <string name="chatsNewPhoneFolderRestartAgentsAction">Redémarrer les agents du téléphone</string>
+    <string name="chatsNewPhoneFolderMissing">Ce dossier n’est plus dans le stockage du téléphone. Choisissez un autre dossier.</string>
+    <string name="chatsNewPhoneFolderDenied">%1$s ne peut ni ouvrir ni modifier les fichiers de ce dossier. Choisissez un autre dossier dans le stockage du téléphone.</string>
+    <string name="chatsNewPhoneFolderRestartFailed">Redémarrage impossible. Si un agent travaille encore, réessayez quand il aura terminé.</string>
+    <string name="chatsNewPhoneFolderWhere">Travaille dans %1$s, dans le stockage du téléphone, qui ne peut ni contenir de liens ni lancer directement des programmes.</string>
+    <string name="chatsNewPhoneFolderWhy">Pourquoi</string>
+    <string name="chatsNewPhoneFolderHelpTitle">Travailler dans le stockage du téléphone</string>
+    <string name="chatsNewPhoneFolderHelp">Android réserve le stockage du téléphone à toutes les applications, comme une carte mémoire. Il ne peut pas contenir de liens entre fichiers et ne lance pas un programme qui y est stocké.\n\nDans ce dossier, installez donc les paquets avec npm install --no-bin-links et lancez un script avec sh script.sh au lieu de ./script.sh. Ici, Git ignore les modes de fichier. Les projets du dossier propre à l’application n’ont aucune de ces limites.\n\nQuand Claude Code ou Codex démarre ici, la même chose lui est indiquée.</string>
+    <string name="chatPhoneFolderAccess">Le dossier de cette conversation se trouve dans le stockage du téléphone et l’application n’a plus accès à tous les fichiers. Rien n’est envoyé tant que vous ne l’autorisez pas de nouveau.</string>
+    <string name="chatPhoneFolderRestartServer">L’OpenCode de ce téléphone ne peut pas voir le dossier de cette conversation tant qu’il n’a pas redémarré. Rien n’est envoyé d’ici là.</string>
+    <string name="chatPhoneFolderRestartAgents">Les agents du téléphone ne peuvent pas voir le dossier de cette conversation tant qu’ils n’ont pas redémarré. Rien n’est envoyé d’ici là.</string>
+    <string name="chatPhoneFolderMissing">Le dossier de cette conversation n’est plus dans le stockage du téléphone, rien ne peut donc être envoyé ici.</string>
+    <string name="chatPhoneFolderDenied">L’agent ne peut ni ouvrir ni modifier les fichiers du dossier de cette conversation dans le stockage du téléphone, rien ne peut donc être envoyé ici.</string>
+    <string name="chatSendPhoneFolder">Non envoyé\u00A0: l’agent ne peut pas atteindre pour l’instant le dossier de cette conversation dans le stockage du téléphone. La ligne en haut indique quoi faire.</string>
+    <string name="chatsNewPhoneFolderChecking">Vérification de ce dossier dans le stockage du téléphone…</string>
+    <string name="chatsNewPhoneFolderAllowing">Activez l’accès à tous les fichiers sur la page Android, puis revenez ici.</string>
+    <string name="chatsNewPhoneFolderRestartingAgents">Redémarrage des agents du téléphone pour que %1$s puisse voir ce dossier. Cela prend environ une demi-minute.</string>
+    <string name="chatsNewPhoneFolderRestartingServer">Redémarrage de l’OpenCode de ce téléphone pour qu’il puisse voir ce dossier…</string>
+    <string name="chatsNewPhoneFolderRestartedAgents">Les agents du téléphone ont redémarré. %1$s peut maintenant voir ce dossier.</string>
+    <string name="chatsNewPhoneFolderRestartedServer">L’OpenCode de ce téléphone a redémarré et peut maintenant voir ce dossier.</string>
+    <string name="chatsNewPhoneFolderAllowed">L’accès au stockage du téléphone est activé. %1$s peut maintenant travailler dans ce dossier.</string>
+    <string name="chatsNewStorageFolderNew">Nouveau dossier ici</string>
+    <string name="chatsNewStorageFolderNewDetail">Crée un dossier vide dans %1$s et y travaille</string>
+    <string name="chatsNewStorageFolderDialogTitle">Nouveau dossier dans %1$s</string>
+    <string name="chatsNewStorageFolderDialogHelper">Un dossier vide dans le stockage du téléphone. Rien d’autre n’y est ajouté.</string>
+    <string name="chatPhoneFolderRestartingAgents">Redémarrage des agents du téléphone pour que l’agent de cette conversation puisse voir son dossier. Cela prend environ une demi-minute.</string>
+    <string name="chatsNewPhoneFolderRestartBoth">Les agents du téléphone et son OpenCode ont démarré avant que vous choisissiez ce dossier, %1$s ne le voit donc pas encore. Redémarrez-les pour travailler ici.</string>
+    <string name="chatsNewPhoneFolderRestartBothAction">Redémarrer les agents du téléphone et OpenCode</string>
+    <string name="chatsNewPhoneFolderRestartingBoth">Redémarrage des agents du téléphone et d’OpenCode pour que chaque agent puisse voir ce dossier. Cela prend environ une demi-minute.</string>
+    <string name="chatsNewPhoneFolderRestartedBoth">Les agents du téléphone et OpenCode ont redémarré. Chaque agent peut maintenant voir ce dossier.</string>
+    <string name="chatsNewPhoneFolderWaitingServer">L’OpenCode de ce téléphone écrit une réponse, il redémarrera donc de lui-même à la fin de la réponse. Rien n’est interrompu.</string>
+    <string name="chatsNewPhoneFolderWaitingAgents">Un agent de ce téléphone travaille, les agents du téléphone redémarreront donc d’eux-mêmes quand il aura terminé. Rien n’est interrompu.</string>
+</resources>

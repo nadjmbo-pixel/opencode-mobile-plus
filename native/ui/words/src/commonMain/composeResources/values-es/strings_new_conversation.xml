@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated with native/tools/strings/translate; English is the source. -->
+<resources>
+    <string name="p12NewDefaultModel">Modelo predeterminado</string>
+    <string name="p12NewDefaultAgent">Agente predeterminado</string>
+    <string name="p12NewAgent">Agente</string>
+    <string name="p12NewFolder">Carpeta del proyecto</string>
+    <string name="p12NewUseFolder">Usar esta carpeta</string>
+    <string name="p12NewDraftFailed">No se pudo guardar tu mensaje en este teléfono. Mantén esta página abierta e inténtalo de nuevo.</string>
+    <string name="p12NewCreationUnconfirmed">El servidor no confirmó si se creó la conversación. Revisa Conversaciones antes de iniciar otra. Tu mensaje sigue guardado aquí.</string>
+    <string name="p12NewBoundProject">Esta conexión usa su carpeta de proyecto guardada. Agrega una conexión para otra carpeta.</string>
+    <string name="p12NewDeliveryUnconfirmed">El servidor no confirmó este mensaje. Abre la conversación creada para revisarlo antes de iniciar otra. Tus palabras siguen guardadas aquí.</string>
+    <string name="p12NewOpenCreated">Abrir la conversación creada</string>
+    <string name="chatsNewFolderMissing">La carpeta de este proyecto ya no está en el servidor. Vuelve a crearla como un proyecto vacío o elige otro proyecto.</string>
+    <string name="chatsNewFolderRemake">Volver a crear la carpeta</string>
+    <string name="chatsNewFolderChooseAnother">Elegir otro proyecto</string>
+    <string name="chatSendFolderMissing">La carpeta de este proyecto ya no está en el servidor, así que el mensaje no se envió. Inicia una conversación nueva para volver a crear la carpeta o elige otro proyecto.</string>
+    <string name="chatsNewPhoneFolderAccess">Los agentes no pueden abrir carpetas del almacenamiento de este teléfono hasta que permitas a esta app el acceso a todos los archivos.</string>
+    <string name="chatsNewPhoneFolderAllow">Permitir el acceso al almacenamiento del teléfono</string>
+    <string name="chatsNewPhoneFolderRestartServer">El OpenCode de este teléfono se inició antes de que eligieras esta carpeta, así que aún no la ve. Reinícialo para trabajar aquí.</string>
+    <string name="chatsNewPhoneFolderRestartServerAction">Reiniciar el OpenCode de este teléfono</string>
+    <string name="chatsNewPhoneFolderRestartAgents">Los agentes del teléfono se iniciaron antes de que eligieras esta carpeta, así que %1$s aún no la ve. Reinícialos para trabajar aquí.</string>
+    <string name="chatsNewPhoneFolderRestartAgentsAction">Reiniciar los agentes del teléfono</string>
+    <string name="chatsNewPhoneFolderMissing">Esta carpeta ya no está en el almacenamiento del teléfono. Elige otra carpeta.</string>
+    <string name="chatsNewPhoneFolderDenied">%1$s no puede abrir ni cambiar archivos en esta carpeta. Elige otra carpeta del almacenamiento del teléfono.</string>
+    <string name="chatsNewPhoneFolderRestartFailed">No se pudo reiniciar. Si un agente sigue trabajando, inténtalo de nuevo cuando termine.</string>
+    <string name="chatsNewPhoneFolderWhere">Trabaja en %1$s, en el almacenamiento del teléfono, que no puede guardar enlaces ni iniciar programas directamente.</string>
+    <string name="chatsNewPhoneFolderWhy">Por qué</string>
+    <string name="chatsNewPhoneFolderHelpTitle">Trabajar en el almacenamiento del teléfono</string>
+    <string name="chatsNewPhoneFolderHelp">Android mantiene el almacenamiento del teléfono para todas las apps, como una tarjeta de memoria. No puede guardar enlaces entre archivos y no inicia un programa que esté guardado en él.\n\nPor eso, en esta carpeta instala paquetes con npm install --no-bin-links y ejecuta un script con sh script.sh en lugar de ./script.sh. Aquí Git ignora los modos de archivo. Los proyectos de la carpeta propia de la app no tienen ninguno de estos límites.\n\nCuando Claude Code o Codex se inicia aquí, se le dice lo mismo.</string>
+    <string name="chatPhoneFolderAccess">La carpeta de esta conversación está en el almacenamiento del teléfono y la app ya no tiene acceso a todos los archivos. No se envía nada hasta que lo permitas de nuevo.</string>
+    <string name="chatPhoneFolderRestartServer">El OpenCode de este teléfono no puede ver la carpeta de esta conversación hasta que se reinicie. No se envía nada hasta entonces.</string>
+    <string name="chatPhoneFolderRestartAgents">Los agentes del teléfono no pueden ver la carpeta de esta conversación hasta que se reinicien. No se envía nada hasta entonces.</string>
+    <string name="chatPhoneFolderMissing">La carpeta de esta conversación ya no está en el almacenamiento del teléfono, así que aquí no se puede enviar nada.</string>
+    <string name="chatPhoneFolderDenied">El agente no puede abrir ni cambiar archivos en la carpeta de esta conversación en el almacenamiento del teléfono, así que aquí no se puede enviar nada.</string>
+    <string name="chatSendPhoneFolder">No enviado: el agente no puede llegar ahora a la carpeta de esta conversación en el almacenamiento del teléfono. La línea de arriba dice qué hacer.</string>
+    <string name="chatsNewPhoneFolderChecking">Comprobando esta carpeta en el almacenamiento del teléfono…</string>
+    <string name="chatsNewPhoneFolderAllowing">Activa el acceso a todos los archivos en la página de Android y vuelve aquí.</string>
+    <string name="chatsNewPhoneFolderRestartingAgents">Reiniciando los agentes del teléfono para que %1$s pueda ver esta carpeta. Tarda alrededor de medio minuto.</string>
+    <string name="chatsNewPhoneFolderRestartingServer">Reiniciando el OpenCode de este teléfono para que pueda ver esta carpeta…</string>
+    <string name="chatsNewPhoneFolderRestartedAgents">Los agentes del teléfono se reiniciaron. %1$s ya puede ver esta carpeta.</string>
+    <string name="chatsNewPhoneFolderRestartedServer">El OpenCode de este teléfono se reinició y ya puede ver esta carpeta.</string>
+    <string name="chatsNewPhoneFolderAllowed">El acceso al almacenamiento del teléfono está activado. %1$s ya puede trabajar en esta carpeta.</string>
+    <string name="chatsNewStorageFolderNew">Nueva carpeta aquí</string>
+    <string name="chatsNewStorageFolderNewDetail">Crea una carpeta vacía dentro de %1$s y trabaja en ella</string>
+    <string name="chatsNewStorageFolderDialogTitle">Nueva carpeta en %1$s</string>
+    <string name="chatsNewStorageFolderDialogHelper">Una carpeta vacía en el almacenamiento del teléfono. No se le añade nada más.</string>
+    <string name="chatPhoneFolderRestartingAgents">Reiniciando los agentes del teléfono para que el agente de esta conversación pueda ver su carpeta. Tarda alrededor de medio minuto.</string>
+    <string name="chatsNewPhoneFolderRestartBoth">Los agentes del teléfono y su OpenCode se iniciaron antes de que eligieras esta carpeta, así que %1$s aún no la ve. Reinícialos para trabajar aquí.</string>
+    <string name="chatsNewPhoneFolderRestartBothAction">Reiniciar los agentes del teléfono y OpenCode</string>
+    <string name="chatsNewPhoneFolderRestartingBoth">Reiniciando los agentes del teléfono y OpenCode para que todos los agentes puedan ver esta carpeta. Tarda alrededor de medio minuto.</string>
+    <string name="chatsNewPhoneFolderRestartedBoth">Los agentes del teléfono y OpenCode se reiniciaron. Todos los agentes ya pueden ver esta carpeta.</string>
+    <string name="chatsNewPhoneFolderWaitingServer">El OpenCode de este teléfono está escribiendo una respuesta, así que se reiniciará solo cuando termine. No se interrumpe nada.</string>
+    <string name="chatsNewPhoneFolderWaitingAgents">Un agente de este teléfono está trabajando, así que los agentes del teléfono se reiniciarán solos cuando termine. No se interrumpe nada.</string>
+</resources>

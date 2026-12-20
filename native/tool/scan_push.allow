@@ -1,0 +1,11 @@
+# Exact values scan_push.sh lets through: "<rule> <value>  # reason". Keep this list short; every line needs a reason.
+private-ip 10.0.2.2  # the Android emulator's fixed alias for the host's loopback, not a real network address
+@path native/config/detekt/baseline/*.xml private-ip  # detekt copies source lines into finding ids; the source was scanned on its own push (E02-S03)
+@path native/config/detekt/baseline/*.xml private-host  # as above: test fixtures such as example tailnet hosts, mirrored from scanned sources
+@path native/config/detekt/baseline/*.xml url-credential  # as above: the LinksTest credentials-in-URL fixture
+@path native/tools/strings/frozen/arb/*.arb private-ip  # frozen copy of the published Flutter ARB: example addresses in UI copy, no real host
+@path native/tools/strings/frozen/arb/*.arb private-host  # frozen copy of the published Flutter ARB: example tailnet names in UI copy
+private-ip 100.64.0.1  # the example Tailscale address shown in UI copy, the same in every language's hint
+private-ip 100.101.102.103  # the example address in the Settings help text, the same in English
+private-host name.ts.net  # the placeholder tailnet name in the team help text, the same in English
+url-credential 127.0.0.1:4098  # #192 synthetic loopback authority in rejection test, no real credentials

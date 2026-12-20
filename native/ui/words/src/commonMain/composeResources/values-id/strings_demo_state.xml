@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated with native/tools/strings/translate; English is the source. -->
+<resources>
+    <string name="stateDemoTryOffline">Coba secara offline</string>
+    <string name="stateDemoTitle">Demo offline</string>
+    <string name="stateDemoDisclosure">Percakapan simulasi. Tidak ada server, file, atau pengaturan tersimpan yang diubah. Keluar akan menghapus demo ini.</string>
+    <string name="stateDemoPrompt">Buat pesan sambutan lebih ramah.</string>
+    <string name="stateDemoReply">Saya akan mengubah sapaan di welcome.txt dari “%1$s” menjadi “%2$s”.</string>
+    <string name="stateDemoAllowed">Selesai. welcome.txt sekarang berbunyi “%1$s”.</string>
+    <string name="stateDemoDenied">Baik, welcome.txt saya biarkan seperti semula.</string>
+    <string name="stateDemoBefore">Hello</string>
+    <string name="stateDemoAfter">Welcome aboard!</string>
+    <string name="stateDemoMore">Demo berakhir di sini. Hubungkan server untuk mengerjakan proyek Anda sendiri.</string>
+    <string name="stateDemoModel">Model contoh</string>
+    <string name="stateDemoReset">Atur ulang demo</string>
+    <string name="stateDemoLeave">Keluar dari demo</string>
+    <string name="stateDemoOwn">Demo ini tidak dapat menjawab pertanyaan Anda sendiri. Demo hanya memainkan satu contoh: kirim “%1$s” untuk melihatnya. Untuk mengajukan pertanyaan sendiri, keluar dari demo dan siapkan aplikasi untuk penggunaan nyata.</string>
+</resources>

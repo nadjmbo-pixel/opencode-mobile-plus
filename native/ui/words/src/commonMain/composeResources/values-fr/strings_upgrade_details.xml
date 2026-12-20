@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated with native/tools/strings/translate; English is the source. -->
+<resources>
+    <string name="tipMessageDetailsTitle">Détails du message</string>
+    <string name="tipMessageDetails"
+    >Touchez un message puis Détails pour voir son modèle et sa durée. Maintenez le texte pour le sélectionner.</string>
+    <string name="tipBackReturnsTo">Retour ramène à %1$s, là où vous l’aviez laissée.</string>
+</resources>

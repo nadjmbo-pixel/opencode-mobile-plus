@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A1 Conversations home (2026-11-08): the two sections and a waiting request's line. -->
+    <string name="chatsHomeRightNow">الآن</string>
+    <string name="chatsHomeRecent">الأحدث</string>
+    <string name="chatsHomeAsksToRun">يطلب تشغيل: %1$s</string>
+    <string name="chatsHomeAsksToEdit">يطلب تعديل: %1$s</string>
+    <string name="chatsHomeAsksToRead">يطلب قراءة: %1$s</string>
+    <string name="chatsHomeAsksOther">يطلب إذنًا: %1$s</string>
+</resources>

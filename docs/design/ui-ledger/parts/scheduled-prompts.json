@@ -1,0 +1,313 @@
+{
+  "area": "scheduled-prompts",
+  "pages": [
+    {
+      "id": "scheduled-prompts",
+      "title": "Scheduled prompts",
+      "kind": "screen",
+      "file": "lib/ui/screens/scheduling/scheduled_prompts_screen.dart",
+      "widget": "ScheduledPromptsScreen",
+      "presentedBy": [
+        "openScheduledPrompts",
+        "openStoredScheduledPrompts"
+      ],
+      "line": 13,
+      "purpose": "One calm row per scheduled prompt (its words, one state line with the rule and the last result, a quiet switch), the morning summary, and one New scheduled prompt at the thumb.",
+      "reachedFrom": [],
+      "gates": [],
+      "elements": [
+        {
+          "id": "scheduled-create",
+          "type": "button",
+          "label": "New scheduled prompt",
+          "key": "schedule-new",
+          "file": "lib/ui/screens/scheduling/scheduled_prompts_screen.dart",
+          "line": 337,
+          "action": "open-sheet",
+          "target": "scheduled-prompt-editor",
+          "effect": "Open the creation sheet with the captured profile, project, agent and optional conversation.",
+          "gates": [
+            "platformStatus.supported"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "scheduled-row",
+          "type": "list-tile",
+          "label": "{prompt} / {rule} · {last result}",
+          "key": null,
+          "file": "lib/ui/screens/scheduling/scheduled_prompts_screen.dart",
+          "line": 229,
+          "action": "open-sheet",
+          "target": "scheduled-prompt-editor",
+          "effect": "Open the same sheet to change the selected schedule.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "scheduled-switch",
+          "type": "toggle",
+          "label": "{prompt}",
+          "key": null,
+          "file": "lib/ui/screens/scheduling/scheduled_prompts_screen.dart",
+          "line": 237,
+          "action": "toggle-setting",
+          "target": null,
+          "effect": "Pause or resume: persist enabled state and replace the native timing index.",
+          "gates": [
+            "!finished"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "scheduled-delete",
+          "type": "icon-button",
+          "label": "Delete schedule",
+          "key": null,
+          "file": "lib/ui/screens/scheduling/scheduled_prompts_screen.dart",
+          "line": 188,
+          "action": "open-dialog",
+          "target": "scheduled-prompt-delete",
+          "effect": "A finished one-time schedule: ask before deleting it and its local history.",
+          "gates": [
+            "finished"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "scheduled-digest",
+          "type": "toggle",
+          "label": "Morning summary",
+          "key": "schedule-digest",
+          "file": "lib/ui/screens/scheduling/scheduled_prompts_screen.dart",
+          "line": 286,
+          "action": "toggle-setting",
+          "target": "scheduled-prompt-time",
+          "effect": "Persist the optional morning summary; while on, a tap on the row opens its time.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "scheduled-exact",
+          "type": "button",
+          "label": "Allow exact timing",
+          "key": null,
+          "file": "lib/ui/screens/scheduling/scheduled_prompts_screen.dart",
+          "line": 320,
+          "action": "other",
+          "target": null,
+          "effect": "Open Android exact-alarm access settings. Approximate scheduling keeps working.",
+          "gates": [
+            "!platformStatus.exactAllowed"
+          ],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "scheduled-prompt-editor",
+      "title": "New scheduled prompt",
+      "kind": "sheet",
+      "file": "lib/ui/screens/scheduling/schedule_sheet.dart",
+      "widget": "showScheduleSheet",
+      "presentedBy": [],
+      "line": 31,
+      "purpose": "The prompt first, then when (Once / Every day / Weekdays / Custom on a wheel), then where, and one main action that names the moment.",
+      "reachedFrom": [],
+      "gates": [],
+      "elements": [
+        {
+          "id": "scheduled-editor-prompt",
+          "type": "text-field",
+          "label": "What should it do?",
+          "key": "schedule-prompt",
+          "file": "lib/ui/screens/scheduling/schedule_sheet.dart",
+          "line": 352,
+          "action": "other",
+          "target": null,
+          "effect": "Edit the user-authored scheduled prompt.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "scheduled-editor-repeat",
+          "type": "tab",
+          "label": "When",
+          "key": null,
+          "file": "lib/ui/screens/scheduling/schedule_sheet.dart",
+          "line": 364,
+          "action": "other",
+          "target": null,
+          "effect": "Choose once, every day, weekdays or every few hours.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "scheduled-editor-time",
+          "type": "slider",
+          "label": "Time / Day / How often",
+          "key": null,
+          "file": "lib/ui/screens/scheduling/schedule_sheet.dart",
+          "line": 386,
+          "action": "other",
+          "target": null,
+          "effect": "Roll to a time (quarter hours), a day for a one-time run, or an interval of 1 to 24 hours.",
+          "gates": [],
+          "destructive": false
+        },
+        {
+          "id": "scheduled-editor-target",
+          "type": "list-tile",
+          "label": "{project} · {server}",
+          "key": "schedule-where",
+          "file": "lib/ui/screens/scheduling/schedule_sheet.dart",
+          "line": 398,
+          "action": "other",
+          "target": null,
+          "effect": "Choose this conversation or a new conversation each run (only when opened from a conversation).",
+          "gates": [
+            "canChooseConversation"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "scheduled-editor-last-run",
+          "type": "list-tile",
+          "label": "{last result}",
+          "key": "schedule-last-run",
+          "file": "lib/ui/screens/scheduling/schedule_sheet.dart",
+          "line": 421,
+          "action": "navigate",
+          "target": "chat",
+          "effect": "Say what the last run did and why; open its conversation.",
+          "gates": [
+            "existing && lastRun"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "scheduled-editor-delete",
+          "type": "button",
+          "label": "Delete schedule",
+          "key": null,
+          "file": "lib/ui/screens/scheduling/schedule_sheet.dart",
+          "line": 70,
+          "action": "open-dialog",
+          "target": "scheduled-prompt-delete",
+          "effect": "Close the sheet and ask before deleting the schedule.",
+          "gates": [
+            "existing"
+          ],
+          "destructive": false
+        },
+        {
+          "id": "scheduled-editor-save",
+          "type": "button",
+          "label": "Schedule for {time}",
+          "key": "schedule-save",
+          "file": "lib/ui/screens/scheduling/schedule_sheet.dart",
+          "line": 52,
+          "action": "submit",
+          "target": null,
+          "effect": "Validate the prompt and the moment, save atomically, then sync native triggers.",
+          "gates": [],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "scheduled-prompt-delete",
+      "title": "Delete this schedule?",
+      "kind": "dialog",
+      "file": "lib/ui/screens/scheduling/scheduled_prompts_screen.dart",
+      "widget": "showKitConfirm",
+      "presentedBy": [],
+      "line": 180,
+      "purpose": "Confirm removal of future triggers and local run history while retaining conversations already created.",
+      "reachedFrom": [],
+      "gates": [],
+      "elements": [
+        {
+          "id": "scheduled-delete-confirm",
+          "type": "button",
+          "label": "Delete schedule",
+          "key": null,
+          "file": "lib/ui/screens/scheduling/scheduled_prompts_screen.dart",
+          "line": 184,
+          "action": "mutate",
+          "target": null,
+          "effect": "Delete schedule and its local history, then replace pending triggers.",
+          "gates": [],
+          "destructive": true
+        }
+      ]
+    },
+    {
+      "id": "scheduled-prompt-time",
+      "title": "Time",
+      "kind": "sheet",
+      "file": "lib/ui/kit/kit_date_time_picker.dart",
+      "widget": "_PickerBody",
+      "presentedBy": [],
+      "line": 527,
+      "purpose": "The kit time picker for the morning summary's time.",
+      "reachedFrom": [],
+      "gates": [],
+      "elements": []
+    },
+    {
+      "id": "chat",
+      "elements": [
+        {
+          "id": "scheduled-entry-chat",
+          "type": "menu-item",
+          "label": "Schedule a prompt",
+          "key": null,
+          "file": "lib/ui/screens/chat/chat_session_menu.dart",
+          "line": 147,
+          "action": "navigate",
+          "target": "scheduled-prompts",
+          "effect": "Open scheduled prompts with the current saved profile and project; chat also captures its conversation.",
+          "gates": [
+            "canSchedulePrompts(connection)"
+          ],
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "project-hub",
+      "elements": [
+        {
+          "id": "scheduled-entry-project-hub",
+          "type": "menu-item",
+          "label": "Scheduled prompts",
+          "key": null,
+          "file": "lib/ui/screens/project_hub_screen.dart",
+          "line": 622,
+          "action": "navigate",
+          "target": "scheduled-prompts",
+          "effect": "Open scheduled prompts with the current saved profile and project; chat also captures its conversation.",
+          "gates": [
+            "canSchedulePrompts(connection)"
+          ],
+          "destructive": false
+        }
+      ]
+    }
+  ],
+  "notPages": [
+    {
+      "file": "lib/ui/screens/scheduling/schedule_copy.dart",
+      "reason": "Localized fixed error-code mapping, with no independent surface."
+    },
+    {
+      "file": "lib/ui/screens/scheduling/schedule_routes.dart",
+      "reason": "Capability-gated navigation and revalidated conversation routing; the destination screens are registered above."
+    }
+  ],
+  "notes": [
+    "Scheduled prompt timing is approximate without Android exact-alarm access. Background acceptance is labelled Started; it does not claim AI task success.",
+    "This inventory is source evidence, not emulator or background execution qualification."
+  ]
+}

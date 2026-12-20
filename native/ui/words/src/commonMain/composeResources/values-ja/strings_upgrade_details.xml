@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated with native/tools/strings/translate; English is the source. -->
+<resources>
+    <string name="tipMessageDetailsTitle">メッセージの詳細</string>
+    <string name="tipMessageDetails">メッセージをタップして「詳細」を選ぶと、モデルとタイミングを確認できます。テキストは長押しで選択できます。</string>
+    <string name="tipBackReturnsTo">「戻る」で前回の続きの%1$sに戻ります。</string>
+</resources>

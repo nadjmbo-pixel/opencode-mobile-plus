@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stateStorageAppTitle">Allow access to this phone’s files</string>
+    <string name="stateStorageAppBody">This project is in shared storage. Turn on All files access for OpenCode Mobile, then return here.</string>
+    <string name="stateStorageAppAction">Open file access settings</string>
+</resources>
