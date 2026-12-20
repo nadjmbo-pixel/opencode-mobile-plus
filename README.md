@@ -56,3 +56,8 @@ Use [GitHub Issues](https://github.com/Eslamasabry/opencode-mobile-next/issues) 
 ## License
 
 [MIT License](LICENSE), third-party notices in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). OpenCode Mobile is an independent community project, not built, maintained, endorsed by, or affiliated with the official OpenCode team, Anthropic, OpenAI or Google.
+
+
+## OpenCode Mobile Plus development task
+
+For the repository-specific implementation brief, read **[OPENCODE_TASK.md](OPENCODE_TASK.md)** before making changes. It directs OpenCode to inspect the architecture, implement and test real HTTP/HTTPS/SOCKS5 proxy support, display and verify the public egress IP, improve local limit and rate-limit handling within provider rules, and build an Android APK through GitHub Actions. Work from a development branch based on `upstream-source`, preserve existing features, and report only verified results.
