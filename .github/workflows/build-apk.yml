@@ -43,8 +43,12 @@ jobs:
       - name: Install Android SDK packages
         run: sdkmanager --install "platform-tools" "platforms;android-37.1" "build-tools;37.0.0"
       - uses: gradle/actions/setup-gradle@v4
+      - name: Fetch vendored artifacts (hash-pinned)
+        run: ./tools/vendor/fetch.sh
       - name: Build debug APK (preview flavor)
         run: ./gradlew --stacktrace :androidApp:assemblePreviewDebug
+      - name: Test the proxy and Auto IP systems
+        run: ./gradlew --stacktrace :core:net:desktopTest --tests "io.github.eslamasabry.oc.core.net.proxy.*"
       - name: List APKs
         run: find androidApp/build/outputs/apk -name "*.apk" -exec ls -lh {} \;
       - uses: actions/upload-artifact@v4

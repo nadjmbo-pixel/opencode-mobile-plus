@@ -10,6 +10,10 @@ import io.github.eslamasabry.oc.core.net.TerminalSocketSpec
 import io.github.eslamasabry.oc.core.net.TransportError
 import io.github.eslamasabry.oc.core.net.TransportSpec
 import io.github.eslamasabry.oc.core.net.TrustRefusal
+import io.github.eslamasabry.oc.core.net.proxy.ProxyKind
+import io.github.eslamasabry.oc.core.net.proxy.ProxyRouter
+import io.github.eslamasabry.oc.core.net.proxy.proxyAuthenticatorFor
+import io.github.eslamasabry.oc.core.net.proxy.toJavaProxy
 import io.github.eslamasabry.oc.core.net.ws.WsSession
 import io.github.eslamasabry.oc.core.net.ws.WsSpec
 import io.ktor.client.engine.HttpClientEngine
@@ -150,8 +154,11 @@ public class OkHttpEngineFactory(
  * Plan 04 §3.2's settings; the trust parts (gate, pin) are added by [OkHttpEngineFactory.create] on
  * top of any base.
  */
-public fun hardenedBaseClient(spec: TransportSpec): OkHttpClient =
-    OkHttpClient.Builder()
+public fun hardenedBaseClient(spec: TransportSpec): OkHttpClient {
+    // The proxy system (Settings > Network): Direct unless a person configured a server. The route is
+    // read once per client, so a change applies to the next connection, never mid-call.
+    val route = ProxyRouter.activeEndpoint()?.takeIf { it.usable }
+    return OkHttpClient.Builder()
         // QA wave 4 B2: the OpenCode 2 server closes an idle keep-alive socket after 6 s, so a
         // pooled socket must be
         // dropped before that (Flutter's 15 s reused sockets the server had already closed).
@@ -162,7 +169,18 @@ public fun hardenedBaseClient(spec: TransportSpec): OkHttpClient =
                 maxRequestsPerHost = 10
             }
         )
-        .proxy(Proxy.NO_PROXY) // Flutter: findProxy = DIRECT
+        .apply {
+            if (route == null) {
+                proxy(Proxy.NO_PROXY) // Flutter: findProxy = DIRECT
+            } else {
+                proxy(route.toJavaProxy())
+                // OkHttp answers a proxy's 407 itself; SOCKS5 credentials are the JDK's own
+                // business, so no authenticator is installed for them here.
+                if (route.kind != ProxyKind.Socks5) {
+                    proxyAuthenticatorFor(route)?.let { proxyAuthenticator(it) }
+                }
+            }
+        }
         .retryOnConnectionFailure(false) // never resend a POST
         .followRedirects(false)
         .followSslRedirects(false)
@@ -170,6 +188,7 @@ public fun hardenedBaseClient(spec: TransportSpec): OkHttpClient =
         .readTimeout(spec.readTimeoutMs, TimeUnit.MILLISECONDS) // per read: inactivity, not a total
         .writeTimeout(spec.readTimeoutMs, TimeUnit.MILLISECONDS)
         .build()
+}
 
 /**
  * Reuses a socket after a 4 s reading pause, but drops it before the server's 6 s idle close
