@@ -15,6 +15,6 @@ public data class ProxyProbeResult(
  * SOCKS5), then closing. Implemented where sockets exist (`JvmProxyProber`); blocking by design,
  * so callers run it off the main thread.
  */
-public fun interface ProxyProber {
-    public fun probe(endpoint: ProxyEndpoint, timeoutMs: Long = 6_000): ProxyProbeResult
+public interface ProxyProber {
+    public fun probe(endpoint: ProxyEndpoint, timeoutMs: Long): ProxyProbeResult
 }

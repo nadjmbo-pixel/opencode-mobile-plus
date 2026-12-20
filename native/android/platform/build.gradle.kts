@@ -21,6 +21,8 @@ dependencies {
     // The developer recorder's frame rules (HiccupFrames) for MainThreadHiccupSampler.
     implementation(project(":engine:diagnostics"))
     implementation(libs.androidx.core.ktx)
+    // The VPN system: WireGuard's userspace engine (wireguard-go) behind a real Android VpnService.
+    implementation("com.wireguard.android:tunnel:1.0.20230706")
     // ActivityResultRegistry and the contracts (plan 12 N-51: activity-compose for
     // :android:platform's ActivityResults).
     implementation(libs.androidx.activity.compose)
