@@ -42,18 +42,25 @@ class AppEntryContractTest {
         val preview = RepoFiles.native("androidApp/src/preview/res/xml/shortcuts.xml")
         val shortcuts = xml(stable).all("shortcut")
         val ids = shortcuts.map { it.getAttributeNS(ns, "shortcutId") }
-        assertEquals(listOf("connect", "new_task"), ids)
+        assertEquals(listOf("connect", "new_task", "plus_network"), ids)
         for (shortcut in shortcuts) {
+            val id = shortcut.getAttributeNS(ns, "shortcutId")
             val intent = shortcut.all("intent").single()
             assertEquals("android.intent.action.MAIN", intent.getAttributeNS(ns, "action"))
             assertEquals("io.github.eslamasabry.opencode_mobile", intent.getAttributeNS(ns, "targetPackage"))
-            assertEquals("io.github.eslamasabry.opencode_mobile.MainActivity", intent.getAttributeNS(ns, "targetClass"))
-            val extra = intent.all("extra").single()
-            assertEquals(LaunchActions.EXTRA, extra.getAttributeNS(ns, "name"))
-            assertEquals(shortcut.getAttributeNS(ns, "shortcutId"), extra.getAttributeNS(ns, "value"))
+            if (id == "plus_network") {
+                // OpenCode Mobile Plus opens its own native settings screen directly; no MainActivity whitelist id.
+                assertEquals("io.github.eslamasabry.opencode_mobile.PlusSettingsActivity", intent.getAttributeNS(ns, "targetClass"))
+                assertTrue(intent.all("extra").isEmpty())
+            } else {
+                assertEquals("io.github.eslamasabry.opencode_mobile.MainActivity", intent.getAttributeNS(ns, "targetClass"))
+                val extra = intent.all("extra").single()
+                assertEquals(LaunchActions.EXTRA, extra.getAttributeNS(ns, "name"))
+                assertEquals(id, extra.getAttributeNS(ns, "value"))
+                // The native whitelist MainActivity reads (LaunchActions in :android:tiles) accepts every declared id.
+                assertEquals(id, LaunchActions.parse(id)?.wire)
+            }
         }
-        // The native whitelist MainActivity reads (LaunchActions in :android:tiles) accepts every declared id.
-        for (id in ids) assertEquals(id, LaunchActions.parse(id)?.wire)
         assertEquals(
             stable.readText(),
             preview.readText().replace("io.github.eslamasabry.opencode_mobile.native\"", "io.github.eslamasabry.opencode_mobile\""),
@@ -73,6 +80,8 @@ class AppEntryContractTest {
         assertEquals(
             setOf(
                 ".MainActivity",
+                // Plus screen: native Views, inherits NativeAppTheme which turns the focus highlight off.
+                ".PlusSettingsActivity",
                 ".IdleStartActivity",
                 ".ManageSpaceActivity",
                 ".WidgetRouteActivity",

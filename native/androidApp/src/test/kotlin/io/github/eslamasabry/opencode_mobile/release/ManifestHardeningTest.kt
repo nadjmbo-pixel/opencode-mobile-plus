@@ -70,6 +70,7 @@ class ManifestHardeningTest {
     fun `E15-S01 the hardening adds no component`() {
         val app = application()
         val components = listOf("activity", "activity-alias", "service", "receiver", "provider").sumOf { app.children(it).size }
-        assertEquals(14, components, "the app manifest's component count changed; update this only with a component story")
+        // 15 = 14 original + PlusSettingsActivity (OpenCode Mobile Plus network/model screen).
+        assertEquals(15, components, "the app manifest's component count changed; update this only with a component story")
     }
 }

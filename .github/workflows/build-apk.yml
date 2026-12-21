@@ -63,6 +63,13 @@ jobs:
           ./gradlew --stacktrace
           -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1536m -XX:+UseParallelGC -Dfile.encoding=UTF-8"
           :core:model:desktopTest --tests "io.github.eslamasabry.oc.core.model.ModelPriorityTest"
+      - name: Test the app entry and manifest contracts
+        run: >-
+          ./gradlew --stacktrace
+          -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1536m -XX:+UseParallelGC -Dfile.encoding=UTF-8"
+          :androidApp:testPreviewDebugUnitTest
+          --tests "io.github.eslamasabry.opencode_mobile.release.AppEntryContractTest"
+          --tests "io.github.eslamasabry.opencode_mobile.release.ManifestHardeningTest"
       - name: List APKs
         run: find androidApp/build/outputs/apk -name "*.apk" -exec ls -lh {} \;
       - uses: actions/upload-artifact@v4
