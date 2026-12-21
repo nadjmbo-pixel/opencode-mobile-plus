@@ -45,10 +45,24 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Fetch vendored artifacts (hash-pinned)
         run: ./tools/vendor/fetch.sh
+      # The 2 GB default heap in gradle.properties is tuned for a phone-sized PC. This runner builds
+      # the whole app at once (Kotlin in-process + R8 dexing) and ran out of heap at ~2.5 h; 6 GB is
+      # the smallest that finished every task in the CI log without an OutOfMemoryError.
       - name: Build debug APK (preview flavor)
-        run: ./gradlew --stacktrace :androidApp:assemblePreviewDebug
+        run: >-
+          ./gradlew --stacktrace
+          -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1536m -XX:+UseParallelGC -Dfile.encoding=UTF-8"
+          :androidApp:assemblePreviewDebug
       - name: Test the proxy and Auto IP systems
-        run: ./gradlew --stacktrace :core:net:desktopTest --tests "io.github.eslamasabry.oc.core.net.proxy.*"
+        run: >-
+          ./gradlew --stacktrace
+          -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1536m -XX:+UseParallelGC -Dfile.encoding=UTF-8"
+          :core:net:desktopTest --tests "io.github.eslamasabry.oc.core.net.proxy.*"
+      - name: Test the Model Priority fallback order
+        run: >-
+          ./gradlew --stacktrace
+          -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1536m -XX:+UseParallelGC -Dfile.encoding=UTF-8"
+          :core:model:desktopTest --tests "io.github.eslamasabry.oc.core.model.ModelPriorityTest"
       - name: List APKs
         run: find androidApp/build/outputs/apk -name "*.apk" -exec ls -lh {} \;
       - uses: actions/upload-artifact@v4

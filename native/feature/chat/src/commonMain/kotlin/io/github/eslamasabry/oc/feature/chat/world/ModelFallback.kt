@@ -1,5 +1,6 @@
 package io.github.eslamasabry.oc.feature.chat.world
 
+import io.github.eslamasabry.oc.core.model.ModelPriority
 import io.github.eslamasabry.oc.engine.transcript.state.FooterRow
 import io.github.eslamasabry.oc.engine.transcript.state.TranscriptRow
 import io.github.eslamasabry.oc.feature.chat.presentation.ReplyBlock
@@ -45,15 +46,38 @@ public object ModelFallback {
         models: List<ComposerModel>,
         refused: Set<ModelKey> = emptySet(),
     ): ComposerModel? {
-        val enabled = models.filter { it.enabled && ModelKey(it.providerId, it.modelId) !in refused }
+        val priority = ModelPriority.state()
+        val listed = models.filter { it.enabled && ModelKey(it.providerId, it.modelId) !in refused }
+        // The person's Model Manager can disable a model or let it cool down after repeated
+        // failures; if that leaves nothing at all, the list stays usable rather than empty.
+        val allowed = listed.filter { priority.allows(it.providerId, it.modelId) }
+        val enabled = allowed.ifEmpty { listed }
+        // Among answered models, the person's fallback order wins; unlisted models keep their
+        // newest-first order (stable sort).
         val fromAnswered =
-            answered.firstNotNullOfOrNull { key ->
-                if (key == gone || key in refused) null
-                else enabled.firstOrNull { it.providerId == key.providerId && it.modelId == key.modelId }
+            answered
+                .filter { it != gone && it !in refused }
+                .sortedBy { priority.rankOf(it.providerId, it.modelId) }
+                .firstNotNullOfOrNull { key ->
+                    enabled.firstOrNull { it.providerId == key.providerId && it.modelId == key.modelId }
+                }
+        if (fromAnswered != null) return fromAnswered
+        // The gone model's provider first, in priority order.
+        val sameProvider =
+            gone?.let { g ->
+                enabled
+                    .filter { it.providerId == g.providerId && it.modelId != g.modelId }
+                    .sortedBy { priority.rankOf(it.providerId, it.modelId) }
+                    .firstOrNull()
             }
-        return fromAnswered
-            ?: gone?.let { g ->
-                enabled.firstOrNull { it.providerId == g.providerId && it.modelId != g.modelId }
-            }
+        if (sameProvider != null) return sameProvider
+        // Cross-provider auto fallback happens only for models the person explicitly put in their
+        // Model Manager priority list (never a provider they did not choose).
+        return gone?.let { _ ->
+            enabled
+                .filter { priority.rankOf(it.providerId, it.modelId) != Int.MAX_VALUE }
+                .sortedBy { priority.rankOf(it.providerId, it.modelId) }
+                .firstOrNull()
+        } ?: enabled.sortedBy { priority.rankOf(it.providerId, it.modelId) }.firstOrNull { priority.rankOf(it.providerId, it.modelId) != Int.MAX_VALUE }
     }
 }

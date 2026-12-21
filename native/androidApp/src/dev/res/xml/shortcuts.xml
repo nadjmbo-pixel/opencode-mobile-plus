@@ -28,4 +28,15 @@
             <extra android:name="oc.shortcut" android:value="new_task" />
         </intent>
     </shortcut>
+    <shortcut
+        android:shortcutId="plus_network"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_connect"
+        android:shortcutShortLabel="@string/shortcut_plus_short"
+        android:shortcutLongLabel="@string/shortcut_plus_long">
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetPackage="io.github.eslamasabry.opencode_mobile.native.dev"
+            android:targetClass="io.github.eslamasabry.opencode_mobile.PlusSettingsActivity" />
+    </shortcut>
 </shortcuts>

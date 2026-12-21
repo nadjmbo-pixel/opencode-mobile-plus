@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OpenCode Mobile Plus: labels for the long-press launcher shortcut to the Network & Models screen. -->
+<resources>
+    <string name="shortcut_plus_short">Network &amp; Models</string>
+    <string name="shortcut_plus_long">OpenCode Mobile Plus: VPN, proxy, Auto IP and model manager</string>
+</resources>

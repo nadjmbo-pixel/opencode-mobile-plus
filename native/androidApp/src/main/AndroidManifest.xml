@@ -64,6 +64,11 @@
         <meta-data android:name="google_analytics_default_allow_analytics_storage" android:value="false" />
         <meta-data android:name="google_analytics_automatic_screen_reporting_enabled" android:value="false" />
         <uses-library android:name="android.ext.adservices" android:required="false" tools:node="remove" />
+        <!-- OpenCode Mobile Plus: real VPN, proxy/failover, Auto IP and model manager screen. -->
+        <activity
+            android:name=".PlusSettingsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

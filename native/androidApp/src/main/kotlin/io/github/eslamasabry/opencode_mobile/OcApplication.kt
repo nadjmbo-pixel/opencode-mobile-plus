@@ -9,6 +9,7 @@ import android.os.SystemClock
 import android.os.Trace
 import dev.zacsweers.metro.createGraphFactory
 import io.github.eslamasabry.oc.android.platform.NativeCrashStore
+import io.github.eslamasabry.oc.android.platform.plus.PlusRuntime
 import io.github.eslamasabry.oc.core.common.AppBuildInfo
 import io.github.eslamasabry.oc.core.common.AppLog
 import io.github.eslamasabry.oc.core.common.Channel
@@ -65,6 +66,8 @@ class OcApplication : Application(), GraphOwner {
         // throws and kills the process before it can answer, so every PDF showed "could not be displayed". It needs
         // none of the product below, so any process but the main one stops here.
         if (!isMainProcess()) return
+        // OpenCode Mobile Plus: load the saved proxy route and Model Priority before any request.
+        PlusRuntime.install(this)
         // 1. B-SEC-043, as the Flutter OcApplication: the category-only handler goes in before
         // anything else can crash; it stores nothing until crash capture is turned on.
         // Crash reports go through the vendor-neutral Reporting layer (consent + redaction) before any vendor sees them.
