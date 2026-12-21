@@ -51,7 +51,12 @@ public data class ProxyRouteState(
         when (mode) {
             ProxyMode.Direct -> null
             ProxyMode.Selected -> selected
-            ProxyMode.Auto -> orderedByHealth().firstOrNull()
+            // Auto uses the first healthy server, then an unprobed one, and only gives up (null =
+            // direct) when every configured server is known to have failed.
+            ProxyMode.Auto ->
+                orderedByHealth().firstOrNull { endpoint ->
+                    health[endpoint.id]?.status != ProxyHealthStatus.Failed
+                }
         }
 }
 
