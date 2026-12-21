@@ -631,10 +631,11 @@ class PlusSettingsActivity : ComponentActivity() {
                         "via ${info.provider}",
                         "at ${formatTime(info.checkedAtEpochMs)}",
                     ).joinToString(" · ")
+                val previous = check.previous
                 val change =
                     when {
-                        check.changed && check.previous != null -> "Changed from ${check.previous.ip}"
-                        check.previous != null -> "Same address as before"
+                        check.changed && previous != null -> "Changed from ${previous.ip}"
+                        previous != null -> "Same address as before"
                         else -> "First check this session"
                     }
                 "$line1\n$line2\n$change"
